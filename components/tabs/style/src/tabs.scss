@@ -1,3 +1,17 @@
+$rvo-tabs-panel-paddings: (
+  none: 0,
+  sm: var(--rvo-space-sm),
+  md: var(--rvo-space-md),
+  lg: var(--rvo-space-lg),
+  xl: var(--rvo-space-xl),
+);
+$rvo-tabs-panel-padding-sides: (
+  top: padding-block-start,
+  right: padding-inline-end,
+  bottom: padding-block-end,
+  left: padding-inline-start,
+);
+
 .rvo-tabs {
   --rvo-tabs-padding-block: var(--rvo-tabs-padding-block-start) var(--rvo-tabs-padding-block-end);
   --rvo-tabs-padding-inline: var(--rvo-tabs-padding-inline-start) var(--rvo-tabs-padding-inline-end);
@@ -26,7 +40,8 @@
     }
   }
 
-  &__item, // Deprecated from v1.
+  &__item,
+  // Deprecated from v1.
   &__tab {
     align-items: center;
     appearance: none;
@@ -102,9 +117,12 @@
       --rvo-tabs-panel-border-width: 0;
     }
 
-    &--no-padding {
-      --rvo-tabs-panel-padding-inline: 0;
-      --rvo-tabs-panel-padding-block: 0;
+    @each $side, $property in $rvo-tabs-panel-padding-sides {
+      @each $size, $value in $rvo-tabs-panel-paddings {
+        &--padding-#{$side}-#{$size} {
+          #{$property}: $value;
+        }
+      }
     }
   }
 

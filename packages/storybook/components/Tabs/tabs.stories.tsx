@@ -1,6 +1,13 @@
 import { Tabs, TabItem, LayoutFlow, Icon, PageNumberNavigation } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
+const panelPaddingOptions = ['none', 'sm', 'md', 'lg', 'xl'];
+
+const panelPaddingArgType = {
+  control: 'select' as const,
+  options: panelPaddingOptions,
+};
+
 const defaultArgs = {
   items: [
     {
@@ -16,6 +23,7 @@ const defaultArgs = {
       panel: 'Panel 3 Content',
     },
   ],
+  panelPadding: 'md',
 };
 
 export default {
@@ -35,6 +43,11 @@ export default {
         disable: true,
       },
     },
+    panelPadding: panelPaddingArgType,
+    panelPaddingTop: panelPaddingArgType,
+    panelPaddingRight: panelPaddingArgType,
+    panelPaddingBottom: panelPaddingArgType,
+    panelPaddingLeft: panelPaddingArgType,
   },
 } satisfies Meta<typeof Tabs>;
 
@@ -80,7 +93,7 @@ export const WithTableInPanel: Story = {
   name: 'Tabs met tabel inhoud',
   args: {
     items: undefined,
-    panelPadding: false,
+    panelPadding: 'none',
     panelBorder: false,
   },
   render: (args) => (

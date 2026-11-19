@@ -6,7 +6,7 @@ import clsx from 'clsx';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { handleTabsKeyDown } from './keyboard';
 import '@nl-rvo/css-tabs/tabs.css';
-import { TabItemProps, TabsItem, TabsProps } from './Tabs.types';
+import { TabItemProps, TabsItem, TabsPanelPadding, TabsProps } from './Tabs.types';
 
 export const TabItem: React.FC<TabItemProps> = () => null;
 
@@ -17,6 +17,9 @@ const isTabItemElement = (child: React.ReactNode): child is React.ReactElement<T
 
 const clamp = (value: number, max: number): number => Math.max(0, Math.min(value, max - 1));
 
+const panelPaddingClass = (side: 'top' | 'right' | 'bottom' | 'left', value: TabsPanelPadding): string =>
+  `rvo-tabs__panel--padding-${side}-${value}`;
+
 export const Tabs = ({
   items,
   tabs,
@@ -26,7 +29,11 @@ export const Tabs = ({
   ariaLabel = 'Tabs',
   activationMode = 'auto',
   size = 'md',
-  panelPadding = true,
+  panelPadding = 'md',
+  panelPaddingTop,
+  panelPaddingRight,
+  panelPaddingBottom,
+  panelPaddingLeft,
   panelBorder = true,
   children,
   className,
@@ -165,7 +172,10 @@ export const Tabs = ({
             id={`panel-${item.id}`}
             className={clsx(
               'rvo-tabs__panel',
-              !panelPadding && 'rvo-tabs__panel--no-padding',
+              panelPaddingClass('top', panelPaddingTop ?? panelPadding),
+              panelPaddingClass('right', panelPaddingRight ?? panelPadding),
+              panelPaddingClass('bottom', panelPaddingBottom ?? panelPadding),
+              panelPaddingClass('left', panelPaddingLeft ?? panelPadding),
               !panelBorder && 'rvo-tabs__panel--no-border',
             )}
             role="tabpanel"

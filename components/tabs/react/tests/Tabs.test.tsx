@@ -31,4 +31,53 @@ describe('Tabs', () => {
     const element = screen.getByTestId('tabs-test');
     expect(element).toHaveClass('rvo-tabs');
   });
+
+  describe('panel padding', () => {
+    const items = [{ label: 'Tab 1', panel: 'Panel 1 Content' }];
+    const getPanel = () => screen.getByRole('tabpanel');
+    const paddingClasses = () =>
+      Array.from(getPanel().classList)
+        .filter((c) => c.startsWith('rvo-tabs__panel--padding-'))
+        .sort();
+
+    it('uses md padding on all sides by default', () => {
+      render(<Tabs items={items} />);
+      expect(paddingClasses()).toEqual([
+        'rvo-tabs__panel--padding-bottom-md',
+        'rvo-tabs__panel--padding-left-md',
+        'rvo-tabs__panel--padding-right-md',
+        'rvo-tabs__panel--padding-top-md',
+      ]);
+    });
+
+    it('removes the padding on all sides with panelPadding="none"', () => {
+      render(<Tabs items={items} panelPadding="none" />);
+      expect(paddingClasses()).toEqual([
+        'rvo-tabs__panel--padding-bottom-none',
+        'rvo-tabs__panel--padding-left-none',
+        'rvo-tabs__panel--padding-right-none',
+        'rvo-tabs__panel--padding-top-none',
+      ]);
+    });
+
+    it('sets a size on all sides with panelPadding', () => {
+      render(<Tabs items={items} panelPadding="lg" />);
+      expect(paddingClasses()).toEqual([
+        'rvo-tabs__panel--padding-bottom-lg',
+        'rvo-tabs__panel--padding-left-lg',
+        'rvo-tabs__panel--padding-right-lg',
+        'rvo-tabs__panel--padding-top-lg',
+      ]);
+    });
+
+    it('lets the side-specific props override panelPadding', () => {
+      render(<Tabs items={items} panelPadding="xl" panelPaddingTop="sm" panelPaddingBottom="none" />);
+      expect(paddingClasses()).toEqual([
+        'rvo-tabs__panel--padding-bottom-none',
+        'rvo-tabs__panel--padding-left-xl',
+        'rvo-tabs__panel--padding-right-xl',
+        'rvo-tabs__panel--padding-top-sm',
+      ]);
+    });
+  });
 });
