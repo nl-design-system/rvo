@@ -38,6 +38,8 @@ export default function Design(): ReactElement {
                 <div className={styles.row}>
                   <span className="rvo-tag">{design.tag}</span>
                   {design.experimental && <span className="rvo-tag rvo-tag--warning">Experimenteel</span>}
+                  {/* Plain anchor: the link leaves Docusaurus and opens the Storybook iframe. */}
+                  {/* eslint-disable-next-line @docusaurus/no-html-links */}
                   <a
                     className="rvo-link rvo-link--no-underline"
                     href={`${base}/iframe.html?id=${design.id}&viewMode=story`}
