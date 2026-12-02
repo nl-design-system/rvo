@@ -726,24 +726,35 @@ const MilieuEnEnergielijst = () => {
                       }
                       errorText={vraagError ? 'Vul een vraag in om door te gaan.' : undefined}
                     >
-                      <FormField.TextArea
-                        key={inputKey}
-                        rows={hasAdvice ? 3 : 6}
-                        maxLengthIndicator={false}
-                        defaultValue={hasAdvice ? '' : DEFAULT_VRAAG}
-                        invalid={vraagError}
-                        onKeyDown={(event) => {
-                          // Enter submits the question, Shift+Enter adds a new line
-                          if (event.key === 'Enter' && !event.shiftKey) {
-                            event.preventDefault();
-                            event.currentTarget.form?.requestSubmit();
-                          }
-                        }}
-                        onChange={(event) => {
-                          setQuestion(event.currentTarget.value);
-                          if (vraagError) setVraagError(false);
-                        }}
-                      />
+                      {hasAdvice ? (
+                        <FormField.Text
+                          key={inputKey}
+                          invalid={vraagError}
+                          onChange={(event) => {
+                            setQuestion(event.currentTarget.value);
+                            if (vraagError) setVraagError(false);
+                          }}
+                        />
+                      ) : (
+                        <FormField.TextArea
+                          key={inputKey}
+                          rows={6}
+                          maxLengthIndicator={false}
+                          defaultValue={DEFAULT_VRAAG}
+                          invalid={vraagError}
+                          onKeyDown={(event) => {
+                            // Enter submits the question, Shift+Enter adds a new line
+                            if (event.key === 'Enter' && !event.shiftKey) {
+                              event.preventDefault();
+                              event.currentTarget.form?.requestSubmit();
+                            }
+                          }}
+                          onChange={(event) => {
+                            setQuestion(event.currentTarget.value);
+                            if (vraagError) setVraagError(false);
+                          }}
+                        />
+                      )}
                     </FormField>
                     <ActionGroup>
                       <Button kind="primary" type="submit" size="md">
