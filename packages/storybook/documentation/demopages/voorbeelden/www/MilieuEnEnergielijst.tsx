@@ -3,11 +3,13 @@
  * Copyright (c) 2022 Community for NL Design System
  */
 import {
+  ActionGroup,
   Alert,
   Button,
+  Card,
   CheckBoxFilter,
-  Feedback,
   Fieldset,
+  FormField,
   Footer,
   Grid,
   Header,
@@ -20,14 +22,11 @@ import {
   Select,
   StatusIcon,
   Tag,
-  Textarea,
   TextInput,
 } from '@nl-rvo/component-library-react';
-import React, { useState } from 'react';
+import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { defaultFooterItems } from '../../../demopages/common/defaultFooterItems';
 import { defaultSecondaryFooterItems } from '../../../demopages/common/defaultSecondaryFooterItems';
-
-const noop = () => {};
 
 const bedrijfsmiddelen = [
   { title: '(Biologische) ontzwavelingsinstallatie', code: 'D 4325', regeling: 'MIA\\Vamil' },
@@ -192,10 +191,21 @@ const regelingOpties = [
   { id: 'mia-vamil', label: 'MIA\\Vamil', checked: false },
 ];
 
-const adviseurResultaten = [
+interface IResultaat {
+  title: string;
+  code: string;
+  regeling: string;
+  sectoren: string[];
+  doelen: string[];
+  verantwoording?: string;
+}
+
+const adviseurResultaten: IResultaat[] = [
   {
     title: 'Adiabatische luchtkoeling in stallen',
     code: '210208',
+    sectoren: ['agro-visserij'],
+    doelen: ['energie'],
     regeling: 'EIA',
     verantwoording:
       'Deze luchtkoelingstechniek verlaagt het energieverbruik voor klimaatbeheersing, wat aansluit bij uw doel om energie te besparen. Daarom valt dit bedrijfsmiddel onder de EIA.',
@@ -203,6 +213,8 @@ const adviseurResultaten = [
   {
     title: 'Apparatuur voor het afvangen van CO₂ voor nuttige toepassing',
     code: 'F 4101',
+    sectoren: ['agro-visserij', 'industrie'],
+    doelen: ['broeikasgassen'],
     regeling: 'MIA\\Vamil',
     verantwoording:
       'Deze apparatuur legt CO₂ vast voor hergebruik, bijvoorbeeld als meststof voor uw tomatenteelt, en draagt direct bij aan het verminderen van broeikasgassen. Daarom valt dit bedrijfsmiddel onder de MIA\\Vamil.',
@@ -210,6 +222,8 @@ const adviseurResultaten = [
   {
     title: 'Apparatuur voor het binden van CO₂',
     code: 'F 4103',
+    sectoren: ['agro-visserij', 'industrie', 'milieusector'],
+    doelen: ['broeikasgassen'],
     regeling: 'MIA\\Vamil',
     verantwoording:
       'Deze apparatuur bindt CO₂ structureel, wat bijdraagt aan de reductie van broeikasgassen in uw bedrijfsvoering. Daarom valt dit bedrijfsmiddel onder de MIA\\Vamil.',
@@ -217,6 +231,8 @@ const adviseurResultaten = [
   {
     title: 'Apparatuur voor het voorkomen van CO₂-vorming',
     code: 'F 4100',
+    sectoren: ['agro-visserij', 'industrie'],
+    doelen: ['broeikasgassen'],
     regeling: 'MIA\\Vamil',
     verantwoording:
       'Deze apparatuur voorkomt het ontstaan van CO₂-uitstoot bij uw processen, wat aansluit bij uw doel om broeikasgassen te reduceren. Daarom valt dit bedrijfsmiddel onder de MIA\\Vamil.',
@@ -225,6 +241,8 @@ const adviseurResultaten = [
     title:
       'Apparatuur voor verminderd gebruik van grondwater als gietwater in de glastuinbouw (aanpassing bestaande situatie)',
     code: 'D 2812',
+    sectoren: ['agro-visserij'],
+    doelen: ['water'],
     regeling: 'MIA\\Vamil',
     verantwoording:
       'Deze apparatuur is specifiek ontwikkeld voor de glastuinbouw en vermindert het gebruik van grondwater als gietwater, passend bij uw sector en milieudoelen. Daarom valt dit bedrijfsmiddel onder de MIA\\Vamil.',
@@ -232,6 +250,8 @@ const adviseurResultaten = [
   {
     title: 'Belichtingssysteem voor tuinbouwgewassen [W]',
     code: '220503',
+    sectoren: ['agro-visserij'],
+    doelen: ['energie'],
     regeling: 'EIA',
     verantwoording:
       'Dit energiezuinige belichtingssysteem is specifiek bedoeld voor tuinbouwgewassen zoals tomaten en verlaagt uw energieverbruik. Daarom valt dit bedrijfsmiddel onder de EIA.',
@@ -239,6 +259,8 @@ const adviseurResultaten = [
   {
     title: 'Beregeningsboom met lage waterdruk voor het beregenen van gewassen [W]',
     code: '221228',
+    sectoren: ['agro-visserij'],
+    doelen: ['energie', 'water'],
     regeling: 'EIA',
     verantwoording:
       'Dit systeem beregent gewassen met lage waterdruk, wat energie bespaart bij de watervoorziening van uw tomatenteelt. Daarom valt dit bedrijfsmiddel onder de EIA.',
@@ -246,63 +268,290 @@ const adviseurResultaten = [
   {
     title: 'Besparingssysteem voor klimaatinstallaties [W]',
     code: '210906',
+    sectoren: ['agro-visserij'],
+    doelen: ['energie'],
     regeling: 'EIA',
     verantwoording:
       'Dit besparingssysteem verlaagt het energieverbruik van klimaatinstallaties in uw kas, wat direct bijdraagt aan uw doel om energie te besparen. Daarom valt dit bedrijfsmiddel onder de EIA.',
+  },
+  {
+    title: 'Accu (batterij) voor opslag van duurzaam opgewekte elektriciteit [W]',
+    code: '251118',
+    regeling: 'EIA',
+    sectoren: ['agro-visserij', 'bouw-infra', 'industrie'],
+    doelen: ['energie', 'energietransitie'],
+  },
+  {
+    title: 'Aerodynamische aanhanger [W]',
+    code: '241228',
+    regeling: 'EIA',
+    sectoren: ['vervoer'],
+    doelen: ['energie', 'broeikasgassen'],
+  },
+  {
+    title: 'Aerodynamische vrachtwagencabine [W]',
+    code: '241229',
+    regeling: 'EIA',
+    sectoren: ['vervoer'],
+    doelen: ['energie', 'broeikasgassen'],
+  },
+  {
+    title: 'Bandenspanningregelsysteem [W]',
+    code: '240906',
+    regeling: 'EIA',
+    sectoren: ['vervoer'],
+    doelen: ['energie'],
+  },
+  {
+    title: '(Biologische) ontzwavelingsinstallatie',
+    code: 'D 4325',
+    regeling: 'MIA\\Vamil',
+    sectoren: ['industrie', 'milieusector'],
+    doelen: ['lucht'],
+  },
+  {
+    title: 'Akoestische afschrikkingsapparatuur aan visnetten',
+    code: 'F 2510',
+    regeling: 'MIA\\Vamil',
+    sectoren: ['agro-visserij'],
+    doelen: ['natuur'],
+  },
+  {
+    title: 'Apparatuur voor demontage ten behoeve van hergebruik of recycling',
+    code: 'F 1301',
+    regeling: 'MIA\\Vamil',
+    sectoren: ['industrie', 'milieusector'],
+    doelen: ['circulair', 'grondstoffen'],
   },
 ];
 
 const DEFAULT_VRAAG =
   'Wij zijn een glastuinbouwbedrijf gespecialiseerd in tomatenteelt. We zoeken mogelijkheden om energie te besparen en onze CO₂-uitstoot te verminderen.';
 
-const MilieuEnEnergielijst = () => {
-  const [vraagValue, setVraagValue] = useState(DEFAULT_VRAAG);
-  const [ingediendVraag, setIngediendVraag] = useState<string | null>(null);
-  const [vraagError, setVraagError] = useState(false);
-  const [investeerInState, setInvesteerInState] = useState(investeerInOpties);
-  const [milieudoelState, setMilieudoelState] = useState(milieudoelOpties);
-  const [sorteerValue, setSorteerValue] = useState('title-asc');
+interface ISelectedFilters {
+  investeer: string[];
+  milieu: string[];
+  regeling: string[];
+}
 
-  const handleStart = () => {
-    if (!vraagValue.trim()) {
+interface IMessage {
+  id: number;
+  sender: 'gebruiker' | 'assistent';
+  text: string;
+}
+
+const noFilters: ISelectedFilters = { investeer: [], milieu: [], regeling: [] };
+
+// Keywords the assistant recognises in a question, per filter option
+const investeerKeywords: Record<string, string[]> = {
+  'agro-visserij': [
+    'agro',
+    'landbouw',
+    'tuinbouw',
+    'glastuinbouw',
+    'kas',
+    'tomaat',
+    'tomaten',
+    'teelt',
+    'vee',
+    'stal',
+    'visserij',
+    'vis',
+  ],
+  'bouw-infra': ['bouw', 'infrastructuur', 'aannemer'],
+  'groot-detail': ['groothandel', 'detailhandel', 'winkel', 'handel'],
+  industrie: ['industrie', 'fabriek', 'productie'],
+  milieusector: ['milieusector', 'afvalverwerking', 'recycling'],
+  toerisme: ['toerisme', 'recreatie', 'horeca', 'hotel', 'restaurant'],
+  vervoer: ['vervoer', 'transport', 'logistiek', 'vrachtwagen', 'chauffeur'],
+};
+
+const milieuKeywords: Record<string, string[]> = {
+  afvalwater: ['afvalwater', 'afval verwerken'],
+  bodem: ['bodem'],
+  broeikasgassen: ['broeikas', 'co2', 'co₂', 'uitstoot', 'emissie'],
+  circulair: ['circulair', 'hergebruik', 'recycl'],
+  energie: ['energie', 'stroom', 'zuinig', 'besparen op energie'],
+  energietransitie: ['energietransitie', 'duurzame energie', 'zonnepanelen'],
+  veiligheid: ['veiligheid'],
+  geluid: ['geluid'],
+  grondstoffen: ['grondstof'],
+  hernieuwbaar: ['hernieuwbare', 'biobased'],
+  klimaatadaptatie: ['klimaatadaptatie'],
+  lucht: ['lucht', 'stikstof', 'ammoniak', 'fijnstof'],
+  natuur: ['natuur', 'biodiversiteit'],
+  water: ['water'],
+};
+
+const regelingKeywords: Record<string, string[]> = {
+  eia: ['eia', 'energie-investeringsaftrek'],
+  'mia-vamil': ['mia', 'vamil', 'milieu-investeringsaftrek'],
+};
+
+const findMatches = (text: string, keywords: Record<string, string[]>): string[] =>
+  Object.keys(keywords).filter((id) =>
+    keywords[id].some((keyword) =>
+      // Keywords match at the start of a word, so "bouw" does not match "glastuinbouw".
+      // Short keywords must match a whole word, so "vis" does not match "visueel".
+      new RegExp(`(^|[^a-zà-ÿ0-9])${keyword}${keyword.length <= 3 ? '($|[^a-zà-ÿ0-9])' : ''}`).test(text),
+    ),
+  );
+
+const joinLabels = (labels: string[]): string =>
+  labels.length > 1 ? `${labels.slice(0, -1).join(', ')} en ${labels[labels.length - 1]}` : labels[0];
+
+const filterResultaten = (selected: ISelectedFilters): IResultaat[] =>
+  adviseurResultaten.filter(
+    (item) =>
+      (selected.investeer.length === 0 || item.sectoren.some((id) => selected.investeer.includes(id))) &&
+      (selected.milieu.length === 0 || item.doelen.some((id) => selected.milieu.includes(id))) &&
+      (selected.regeling.length === 0 || selected.regeling.includes(item.regeling === 'EIA' ? 'eia' : 'mia-vamil')),
+  );
+
+const hasFilters = (selected: ISelectedFilters): boolean =>
+  selected.investeer.length > 0 || selected.milieu.length > 0 || selected.regeling.length > 0;
+
+// Splits a message on blank lines; only paragraphs followed by another paragraph get a bottom margin
+const MessageText = ({ text }: { text: string }) => {
+  const paragraphs = text.split('\n\n');
+  return (
+    <div>
+      {paragraphs.map((paragraph, index) => (
+        <p
+          key={index}
+          className={`rvo-paragraph rvo-paragraph--lg rvo-margin-block-start--none ${
+            index < paragraphs.length - 1 ? 'rvo-margin-block-end--md' : 'rvo-margin-block-end--none'
+          }`}
+        >
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  );
+};
+
+const MilieuEnEnergielijst = () => {
+  const [selected, setSelected] = useState<ISelectedFilters>(noFilters);
+  const [messages, setMessages] = useState<IMessage[]>([]);
+  const [question, setQuestion] = useState(DEFAULT_VRAAG);
+  const [inputKey, setInputKey] = useState(0);
+  const [vraagError, setVraagError] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+  const [sorteerValue, setSorteerValue] = useState('title-asc');
+  const nextId = useRef(0);
+  const timeoutRef = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
+
+  const hasAdvice = messages.length > 0;
+  const filtersActive = hasFilters(selected);
+  const showAdviceResults = hasAdvice || filtersActive;
+  const resultaten = showAdviceResults ? filterResultaten(selected) : [];
+
+  const addMessage = (sender: IMessage['sender'], text: string) => {
+    setMessages((previous) => [...previous, { id: nextId.current++, sender, text }]);
+  };
+
+  // Applies the filters found in the question. The first question sets the filters, a follow-up adds to them
+  // unless it says "alleen" (only), which replaces the matching filter group.
+  const applyQuestion = (text: string): { next: ISelectedFilters; answer: string } => {
+    const lowerCaseText = text.toLowerCase();
+    const found: ISelectedFilters = {
+      investeer: findMatches(lowerCaseText, investeerKeywords),
+      milieu: findMatches(lowerCaseText, milieuKeywords),
+      regeling: findMatches(lowerCaseText, regelingKeywords),
+    };
+    const isFirstQuestion = !hasAdvice;
+    const replace = isFirstQuestion || /\b(alleen|enkel|in plaats van)\b/.test(lowerCaseText);
+    const merge = (current: string[], matches: string[]) =>
+      replace ? (matches.length > 0 || isFirstQuestion ? matches : current) : [...new Set([...current, ...matches])];
+    const next: ISelectedFilters = {
+      investeer: merge(selected.investeer, found.investeer),
+      milieu: merge(selected.milieu, found.milieu),
+      regeling: merge(selected.regeling, found.regeling),
+    };
+
+    if (!hasFilters(found)) {
+      return {
+        next: isFirstQuestion ? noFilters : selected,
+        answer:
+          'Ik kon uit uw vraag geen filters afleiden. Noem bijvoorbeeld uw sector en wat u wilt bereiken, zoals "energie besparen in de glastuinbouw".',
+      };
+    }
+
+    const label = (options: typeof investeerInOpties, ids: string[]) =>
+      joinLabels(ids.map((id) => options.find((option) => option.id === id)!.label));
+    const parts = [
+      next.investeer.length > 0 && `de sector ${label(investeerInOpties, next.investeer)}`,
+      next.milieu.length > 0 && `de milieudoelen ${label(milieudoelOpties, next.milieu)}`,
+      next.regeling.length > 0 && `de regeling ${label(regelingOpties, next.regeling)}`,
+    ].filter(Boolean) as string[];
+    const count = filterResultaten(next).length;
+    const result =
+      count > 0
+        ? count === 1
+          ? 'Hieronder ziet u het bedrijfsmiddel dat mogelijk voor u in aanmerking komt.'
+          : `Hieronder ziet u de ${count} bedrijfsmiddelen die mogelijk voor u in aanmerking komen.`
+        : 'Er zijn geen bedrijfsmiddelen die aan al deze filters voldoen. Verwijder een filter of stel een andere vraag.';
+    return {
+      next,
+      answer: `Ik heb de filters ingesteld op ${joinLabels(parts)}. ${result}`,
+    };
+  };
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = question.trim();
+    if (!trimmed) {
       setVraagError(true);
       return;
     }
     setVraagError(false);
-    setIngediendVraag(vraagValue);
-    setInvesteerInState((prev) => prev.map((o) => ({ ...o, checked: o.id === 'agro-visserij' })));
-    setMilieudoelState((prev) => prev.map((o) => ({ ...o, checked: o.id === 'energie' || o.id === 'broeikasgassen' })));
-    setSorteerValue('relevance');
+    addMessage('gebruiker', trimmed);
+    setQuestion('');
+    // The Textarea component does not support a controlled value, so it is remounted to clear it
+    setInputKey((previous) => previous + 1);
+    setIsTyping(true);
+    const { next, answer } = applyQuestion(trimmed);
+    timeoutRef.current = window.setTimeout(() => {
+      setIsTyping(false);
+      setSelected(next);
+      setSorteerValue('relevance');
+      addMessage('assistent', answer);
+    }, 800);
   };
 
-  const handleOpnieuw = () => {
-    setIngediendVraag(null);
-    setInvesteerInState(investeerInOpties);
-    setMilieudoelState(milieudoelOpties);
-    setSorteerValue('title-asc');
-  };
-
-  const removeTag = (group: 'investeer' | 'milieu', id: string) => {
-    if (group === 'investeer') {
-      setInvesteerInState((prev) => prev.map((o) => (o.id === id ? { ...o, checked: false } : o)));
-    } else {
-      setMilieudoelState((prev) => prev.map((o) => (o.id === id ? { ...o, checked: false } : o)));
-    }
+  const removeTag = (group: keyof ISelectedFilters, id: string) => {
+    setSelected((previous) => ({ ...previous, [group]: previous[group].filter((item) => item !== id) }));
   };
 
   const resetFilters = (e: React.MouseEvent) => {
     e.preventDefault();
-    setInvesteerInState(investeerInOpties);
-    setMilieudoelState(milieudoelOpties);
+    setSelected(noFilters);
   };
 
+  const withChecked = (options: typeof investeerInOpties, ids: string[]) =>
+    options.map((option) => ({ ...option, checked: ids.includes(option.id) }));
+
   const activeTags = [
-    ...investeerInState
-      .filter((o) => o.checked)
-      .map((o) => ({ id: o.id, label: o.label, group: 'investeer' as const, prefix: 'Ik wil duurzaam investeren in' })),
-    ...milieudoelState
-      .filter((o) => o.checked)
-      .map((o) => ({ id: o.id, label: o.label, group: 'milieu' as const, prefix: 'Mijn milieudoel is' })),
+    ...selected.investeer.map((id) => ({
+      id,
+      label: investeerInOpties.find((o) => o.id === id)!.label,
+      group: 'investeer' as const,
+      prefix: 'Ik wil duurzaam investeren in',
+    })),
+    ...selected.milieu.map((id) => ({
+      id,
+      label: milieudoelOpties.find((o) => o.id === id)!.label,
+      group: 'milieu' as const,
+      prefix: 'Mijn milieudoel is',
+    })),
+    ...selected.regeling.map((id) => ({
+      id,
+      label: regelingOpties.find((o) => o.id === id)!.label,
+      group: 'regeling' as const,
+      prefix: 'Regeling',
+    })),
   ];
 
   return (
@@ -389,98 +638,75 @@ const MilieuEnEnergielijst = () => {
         <MaxWidthLayout size="md">
           <div className="rvo-padding-inline-start--md rvo-padding-inline-end--md">
             <Grid gap="xl" division="1fr 2fr" columns="two">
-              <LayoutFlow gap="xl">
-                <form onSubmit={(e) => e.preventDefault()}>
-                  <Fieldset legend="Op maat advies">
-                    <LayoutFlow gap="sm" className="rvo-margin-block-start--sm">
-                      <div className="utrecht-form-field utrecht-form-field--text rvo-form-field" role="group">
-                        <div className="rvo-form-field__label">
-                          {/* <Label htmlFor="bedrijfsactiviteiten">Omschrijf uw bedrijfsactiviteiten</Label> */}
-                          <div className="utrecht-form-field-description">
-                            Vul zo compleet mogelijk in wat uw bedrijf doet en wij helpen u met het instellen van de
-                            filters om bedrijfsmiddelen te tonen die mogelijk in aanmerking komen.
-                          </div>
-                          {vraagError && (
-                            <Feedback type="foutmelding">"Vul een omschrijving in om door te gaan.</Feedback>
-                          )}
-                        </div>
-                        {React.createElement(Textarea as React.FC<any>, {
-                          id: 'bedrijfsactiviteiten',
-                          rows: 9,
-                          value: DEFAULT_VRAAG,
-                          disabled: ingediendVraag !== null,
-                          invalid: vraagError,
-                          onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-                            setVraagValue(e.target.value);
-                            if (vraagError) setVraagError(false);
-                          },
-                        })}
-                      </div>
-                      <div>
-                        {ingediendVraag ? (
-                          <Button
-                            type="button"
-                            kind="warning"
-                            size="md"
-                            icon="refresh"
-                            iconPlacement="left"
-                            onClick={handleOpnieuw}
-                          >
-                            Opnieuw advies krijgen
-                          </Button>
-                        ) : (
-                          <Button type="button" kind="primary" size="md" onClick={handleStart}>
-                            Geef advies
-                          </Button>
-                        )}
-                      </div>
+              <form onSubmit={(e) => e.preventDefault()}>
+                <Fieldset legend="Filters">
+                  <div className="rvo-margin-block-start--sm rvo-margin-block-end--md">
+                    <LayoutFlow gap="xs" row={true}>
+                      <TextInput placeholder="Zoeken" />
+                      <Button kind="primary" size="md">
+                        Zoek
+                      </Button>
                     </LayoutFlow>
-                  </Fieldset>
-                </form>
-
-                <form>
-                  <Fieldset legend="Filters">
-                    <div className="rvo-margin-block-start--sm rvo-margin-block-end--md">
-                      <LayoutFlow gap="xs" row={true}>
-                        <TextInput placeholder="Zoeken" />
-                        <Button kind="primary" size="md">
-                          Zoek
-                        </Button>
-                      </LayoutFlow>
-                    </div>
-                    <LayoutFlow gap="md">
-                      <CheckBoxFilter
-                        key={`investeer-${investeerInState.map((o) => o.checked).join('')}`}
-                        label="Ik wil duurzaam investeren in"
-                        options={investeerInState}
-                        optionsOnChange={noop}
-                        limit={20}
-                      />
-                      <CheckBoxFilter
-                        key={`milieu-${milieudoelState.map((o) => o.checked).join('')}`}
-                        label="Mijn milieudoel is"
-                        options={milieudoelState}
-                        optionsOnChange={noop}
-                        limit={20}
-                      />
-                      <CheckBoxFilter label="Regeling" options={regelingOpties} optionsOnChange={noop} />
-                    </LayoutFlow>
-                  </Fieldset>
-                </form>
-              </LayoutFlow>
+                  </div>
+                  <LayoutFlow gap="md">
+                    <CheckBoxFilter
+                      label="Ik wil duurzaam investeren in"
+                      options={withChecked(investeerInOpties, selected.investeer)}
+                      optionsOnChange={(ids: string[]) => setSelected((previous) => ({ ...previous, investeer: ids }))}
+                      limit={20}
+                    />
+                    <CheckBoxFilter
+                      label="Mijn milieudoel is"
+                      options={withChecked(milieudoelOpties, selected.milieu)}
+                      optionsOnChange={(ids: string[]) => setSelected((previous) => ({ ...previous, milieu: ids }))}
+                      limit={20}
+                    />
+                    <CheckBoxFilter
+                      label="Regeling"
+                      options={withChecked(regelingOpties, selected.regeling)}
+                      optionsOnChange={(ids: string[]) => setSelected((previous) => ({ ...previous, regeling: ids }))}
+                    />
+                  </LayoutFlow>
+                </Fieldset>
+              </form>
 
               <div>
-                {ingediendVraag !== null && (
-                  <div className="rvo-margin-block-end--lg">
-                    <LayoutFlow gap="sm">
-                      <Alert kind="info" heading="Uw advies op maat (met AI gemaakt)" padding="md">
-                        <p className="rvo-paragraph rvo-paragraph--no-spacing">
-                          U bent actief in de agrarische sector en richt zich op energiebesparing en reductie van
-                          broeikasgassen. Wij hebben de filters ingesteld op <strong>Agro en visserij</strong> en
-                          milieudoelen <strong>Energie besparen</strong> en <strong>Broeikasgassen reduceren</strong>.
-                          Hieronder ziet u de bedrijfsmiddelen die mogelijk voor u in aanmerking komen.
-                        </p>
-                      </Alert>
+                <form onSubmit={handleSubmit} aria-label="Zoek assistent" className="rvo-margin-block-end--lg">
+                  <LayoutFlow gap="md">
+                    {hasAdvice && (
+                      <section aria-label="Gesprek met de Zoek assistent">
+                        <div aria-live="polite">
+                          <LayoutFlow gap="md">
+                            {messages.map((message) =>
+                              message.sender === 'assistent' ? (
+                                <Card key={message.id} background="color" backgroundColor="grijs-100" padding="md">
+                                  <LayoutFlow gap="sm">
+                                    <span className="rvo-text--bold">
+                                      <Icon icon="ster" size="sm" color="hemelblauw" /> Zoek assistent
+                                    </span>
+                                    <MessageText text={message.text} />
+                                  </LayoutFlow>
+                                </Card>
+                              ) : (
+                                <Card key={message.id} background="color" backgroundColor="lichtblauw-150" padding="md">
+                                  <LayoutFlow gap="sm">
+                                    <span className="rvo-text--bold">U</span>
+                                    <MessageText text={message.text} />
+                                  </LayoutFlow>
+                                </Card>
+                              ),
+                            )}
+                            {isTyping && (
+                              <p className="rvo-paragraph rvo-text--subtle rvo-text--italic">De Zoek assistent typt…</p>
+                            )}
+                          </LayoutFlow>
+                        </div>
+                      </section>
+                    )}
+                    {!hasAdvice && isTyping && (
+                      <p className="rvo-paragraph rvo-text--subtle rvo-text--italic">De Zoek assistent typt…</p>
+                    )}
+                    {hasAdvice && (
                       <Alert kind="warning" padding="md">
                         <p className="rvo-paragraph rvo-paragraph--no-spacing">
                           Dit advies is met AI gemaakt.{' '}
@@ -489,9 +715,54 @@ const MilieuEnEnergielijst = () => {
                           </a>
                         </p>
                       </Alert>
-                    </LayoutFlow>
-                  </div>
-                )}
+                    )}
+                    <FormField
+                      id="vraag"
+                      label={hasAdvice ? 'Stel een vraag over dit advies' : 'Omschrijf uw bedrijfsactiviteiten'}
+                      helperText={
+                        hasAdvice
+                          ? undefined
+                          : 'Vul zo compleet mogelijk in wat uw bedrijf doet en wij helpen u met het instellen van de filters om bedrijfsmiddelen te tonen die mogelijk in aanmerking komen.'
+                      }
+                      errorText={vraagError ? 'Vul een vraag in om door te gaan.' : undefined}
+                    >
+                      {hasAdvice ? (
+                        <FormField.Text
+                          key={inputKey}
+                          invalid={vraagError}
+                          onChange={(event) => {
+                            setQuestion(event.currentTarget.value);
+                            if (vraagError) setVraagError(false);
+                          }}
+                        />
+                      ) : (
+                        <FormField.TextArea
+                          key={inputKey}
+                          rows={6}
+                          maxLengthIndicator={false}
+                          defaultValue={DEFAULT_VRAAG}
+                          invalid={vraagError}
+                          onKeyDown={(event) => {
+                            // Enter submits the question, Shift+Enter adds a new line
+                            if (event.key === 'Enter' && !event.shiftKey) {
+                              event.preventDefault();
+                              event.currentTarget.form?.requestSubmit();
+                            }
+                          }}
+                          onChange={(event) => {
+                            setQuestion(event.currentTarget.value);
+                            if (vraagError) setVraagError(false);
+                          }}
+                        />
+                      )}
+                    </FormField>
+                    <ActionGroup>
+                      <Button kind="primary" type="submit" size="md">
+                        {hasAdvice ? 'Verstuur' : 'Geef advies'}
+                      </Button>
+                    </ActionGroup>
+                  </LayoutFlow>
+                </form>
 
                 {activeTags.length > 0 && (
                   <div className="rvo-margin-block-end--md">
@@ -509,7 +780,7 @@ const MilieuEnEnergielijst = () => {
                       <LayoutFlow gap="md" row={true} wrap={true}>
                         {activeTags.map((tag) => (
                           <Tag
-                            key={tag.id}
+                            key={`${tag.group}-${tag.id}`}
                             type="info"
                             icon="kruis"
                             iconPlacement="right"
@@ -526,7 +797,8 @@ const MilieuEnEnergielijst = () => {
                 <div className="rvo-margin-block-end--sm">
                   <LayoutFlow row={true} justifyContent="space-between" alignItems="center">
                     <p className="rvo-paragraph rvo-paragraph--no-spacing">
-                      <strong>{ingediendVraag ? adviseurResultaten.length : 347}</strong> resultaten gevonden
+                      <strong>{showAdviceResults ? resultaten.length : 347}</strong>{' '}
+                      {showAdviceResults && resultaten.length === 1 ? 'resultaat' : 'resultaten'} gevonden
                     </p>
                     <LayoutFlow gap="2xs">
                       <label htmlFor="sorteer" className="rvo-text--md rvo-text--bold">
@@ -549,8 +821,12 @@ const MilieuEnEnergielijst = () => {
                   </LayoutFlow>
                 </div>
 
+                {showAdviceResults && resultaten.length === 0 && (
+                  <p className="rvo-paragraph">Er zijn geen bedrijfsmiddelen die aan alle filters voldoen.</p>
+                )}
+
                 <LayoutFlow gap="sm">
-                  {(ingediendVraag ? adviseurResultaten : bedrijfsmiddelen).map((item, i) => (
+                  {(showAdviceResults ? resultaten : bedrijfsmiddelen).map((item, i) => (
                     <div key={i}>
                       <div className="rvo-card rvo-card--outline rvo-card--padding-md">
                         <div className="rvo-card--with-link-indicator">
@@ -567,14 +843,14 @@ const MilieuEnEnergielijst = () => {
                           <Icon icon="delta-naar-rechts" size="md" color="hemelblauw" />
                         </div>
                       </div>
-                      {ingediendVraag && (item as { verantwoording?: string }).verantwoording && (
+                      {hasAdvice && (item as IResultaat).verantwoording && (
                         <div
                           className="rvo-margin-block-start--custom rvo-margin-block-end--sm"
                           style={{ '--space-block-start': 'calc(var(--rvo-space-sm) / 2)' } as React.CSSProperties}
                         >
-                          <Alert kind="info" heading="Waarom dit middel? (Met AI gemaakt)" padding="md">
+                          <Alert kind="info" heading="Waarom dit middel?" padding="md">
                             <p className="rvo-paragraph rvo-paragraph--no-spacing">
-                              {(item as { verantwoording?: string }).verantwoording}
+                              {(item as IResultaat).verantwoording}
                             </p>
                           </Alert>
                         </div>
@@ -583,7 +859,7 @@ const MilieuEnEnergielijst = () => {
                   ))}
                 </LayoutFlow>
 
-                {!ingediendVraag && (
+                {!showAdviceResults && (
                   <div className="rvo-margin-block-start--xl">
                     <PageNumberNavigation numberOfPages={7} activePage={1} nextLabel="Volgende" />
                   </div>
