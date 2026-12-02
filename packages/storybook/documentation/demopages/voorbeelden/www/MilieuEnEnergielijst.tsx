@@ -718,7 +718,7 @@ const MilieuEnEnergielijst = () => {
                     )}
                     <FormField
                       id="vraag"
-                      label={hasAdvice ? 'Uw vraag' : 'Omschrijf uw bedrijfsactiviteiten'}
+                      label={hasAdvice ? 'Stel een vraag over dit advies' : 'Omschrijf uw bedrijfsactiviteiten'}
                       helperText={
                         hasAdvice
                           ? undefined
