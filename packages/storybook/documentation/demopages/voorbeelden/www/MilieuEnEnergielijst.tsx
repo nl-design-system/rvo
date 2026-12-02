@@ -419,7 +419,7 @@ const MessageText = ({ text }: { text: string }) => {
       {paragraphs.map((paragraph, index) => (
         <p
           key={index}
-          className={`rvo-paragraph rvo-paragraph--lg rvo-margin-block-start--none ${
+          className={`rvo-paragraph rvo-margin-block-start--none ${
             index < paragraphs.length - 1 ? 'rvo-margin-block-end--md' : 'rvo-margin-block-end--none'
           }`}
         >
