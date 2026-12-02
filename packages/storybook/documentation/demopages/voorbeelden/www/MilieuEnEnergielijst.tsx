@@ -328,9 +328,6 @@ const adviseurResultaten: IResultaat[] = [
 const DEFAULT_VRAAG =
   'Wij zijn een glastuinbouwbedrijf gespecialiseerd in tomatenteelt. We zoeken mogelijkheden om energie te besparen en onze CO₂-uitstoot te verminderen.';
 
-const GREETING_HELP =
-  'Stel een vervolgvraag om het advies te verfijnen, bijvoorbeeld "Ook water besparen" of "Alleen EIA".';
-
 interface ISelectedFilters {
   investeer: string[];
   milieu: string[];
@@ -495,12 +492,10 @@ const MilieuEnEnergielijst = () => {
         ? count === 1
           ? 'Hieronder ziet u het bedrijfsmiddel dat mogelijk voor u in aanmerking komt.'
           : `Hieronder ziet u de ${count} bedrijfsmiddelen die mogelijk voor u in aanmerking komen.`
-        : 'Er zijn geen bedrijfsmiddelen die aan al deze filters voldoen. Verwijder een filter of stel een andere vervolgvraag.';
+        : 'Er zijn geen bedrijfsmiddelen die aan al deze filters voldoen. Verwijder een filter of stel een andere vraag.';
     return {
       next,
-      answer: `Ik heb de filters ingesteld op ${joinLabels(parts)}. ${result}${
-        isFirstQuestion ? `\n\n${GREETING_HELP}` : ''
-      }`,
+      answer: `Ik heb de filters ingesteld op ${joinLabels(parts)}. ${result}`,
     };
   };
 
@@ -524,17 +519,6 @@ const MilieuEnEnergielijst = () => {
       setSorteerValue('relevance');
       addMessage('assistent', answer);
     }, 800);
-  };
-
-  const handleOpnieuw = () => {
-    window.clearTimeout(timeoutRef.current);
-    setMessages([]);
-    setSelected(noFilters);
-    setQuestion(DEFAULT_VRAAG);
-    setVraagError(false);
-    setInputKey((previous) => previous + 1);
-    setIsTyping(false);
-    setSorteerValue('title-asc');
   };
 
   const removeTag = (group: keyof ISelectedFilters, id: string) => {
@@ -734,10 +718,10 @@ const MilieuEnEnergielijst = () => {
                     )}
                     <FormField
                       id="vraag"
-                      label={hasAdvice ? 'Uw vervolgvraag' : 'Omschrijf uw bedrijfsactiviteiten'}
+                      label={hasAdvice ? 'Uw vraag' : 'Omschrijf uw bedrijfsactiviteiten'}
                       helperText={
                         hasAdvice
-                          ? 'Vraag door om het advies te verfijnen. De filters worden aangepast aan uw vraag.'
+                          ? undefined
                           : 'Vul zo compleet mogelijk in wat uw bedrijf doet en wij helpen u met het instellen van de filters om bedrijfsmiddelen te tonen die mogelijk in aanmerking komen.'
                       }
                       errorText={vraagError ? 'Vul een vraag in om door te gaan.' : undefined}
@@ -758,18 +742,6 @@ const MilieuEnEnergielijst = () => {
                       <Button kind="primary" type="submit" size="md">
                         {hasAdvice ? 'Verstuur' : 'Geef advies'}
                       </Button>
-                      {hasAdvice && (
-                        <Button
-                          type="button"
-                          kind="warning"
-                          size="md"
-                          icon="refresh"
-                          iconPlacement="left"
-                          onClick={handleOpnieuw}
-                        >
-                          Opnieuw advies krijgen
-                        </Button>
-                      )}
                     </ActionGroup>
                   </LayoutFlow>
                 </form>
