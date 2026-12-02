@@ -830,7 +830,7 @@ const MilieuEnEnergielijst = () => {
                           className="rvo-margin-block-start--custom rvo-margin-block-end--sm"
                           style={{ '--space-block-start': 'calc(var(--rvo-space-sm) / 2)' } as React.CSSProperties}
                         >
-                          <Alert kind="info" heading="Waarom dit middel? (Met AI gemaakt)" padding="md">
+                          <Alert kind="info" heading="Waarom dit middel?" padding="md">
                             <p className="rvo-paragraph rvo-paragraph--no-spacing">
                               {(item as IResultaat).verantwoording}
                             </p>
