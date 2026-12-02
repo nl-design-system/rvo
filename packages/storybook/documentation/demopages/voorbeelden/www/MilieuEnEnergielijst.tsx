@@ -732,6 +732,13 @@ const MilieuEnEnergielijst = () => {
                         maxLengthIndicator={false}
                         defaultValue={hasAdvice ? '' : DEFAULT_VRAAG}
                         invalid={vraagError}
+                        onKeyDown={(event) => {
+                          // Enter submits the question, Shift+Enter adds a new line
+                          if (event.key === 'Enter' && !event.shiftKey) {
+                            event.preventDefault();
+                            event.currentTarget.form?.requestSubmit();
+                          }
+                        }}
                         onChange={(event) => {
                           setQuestion(event.currentTarget.value);
                           if (vraagError) setVraagError(false);
