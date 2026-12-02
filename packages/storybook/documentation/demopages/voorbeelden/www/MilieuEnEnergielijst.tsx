@@ -687,98 +687,91 @@ const MilieuEnEnergielijst = () => {
               </form>
 
               <div>
-                <form onSubmit={handleSubmit} className="rvo-margin-block-end--lg">
-                  <Fieldset legend="Op maat advies">
-                    <LayoutFlow gap="md" className="rvo-margin-block-start--sm">
+                <form onSubmit={handleSubmit} aria-label="Zoek assistent" className="rvo-margin-block-end--lg">
+                  <LayoutFlow gap="md">
+                    {hasAdvice && (
+                      <section aria-label="Gesprek met de Zoek assistent">
+                        <div aria-live="polite">
+                          <LayoutFlow gap="md">
+                            {messages.map((message) =>
+                              message.sender === 'assistent' ? (
+                                <Card key={message.id} background="color" backgroundColor="grijs-100" padding="md">
+                                  <LayoutFlow gap="sm">
+                                    <span className="rvo-text--bold">
+                                      <Icon icon="ster" size="sm" color="hemelblauw" /> Zoek assistent
+                                    </span>
+                                    <MessageText text={message.text} />
+                                  </LayoutFlow>
+                                </Card>
+                              ) : (
+                                <Card key={message.id} background="color" backgroundColor="lichtblauw-150" padding="md">
+                                  <LayoutFlow gap="sm">
+                                    <span className="rvo-text--bold">U</span>
+                                    <MessageText text={message.text} />
+                                  </LayoutFlow>
+                                </Card>
+                              ),
+                            )}
+                            {isTyping && (
+                              <p className="rvo-paragraph rvo-text--subtle rvo-text--italic">De Zoek assistent typt…</p>
+                            )}
+                          </LayoutFlow>
+                        </div>
+                      </section>
+                    )}
+                    {!hasAdvice && isTyping && (
+                      <p className="rvo-paragraph rvo-text--subtle rvo-text--italic">De Zoek assistent typt…</p>
+                    )}
+                    {hasAdvice && (
+                      <Alert kind="warning" padding="md">
+                        <p className="rvo-paragraph rvo-paragraph--no-spacing">
+                          Dit advies is met AI gemaakt.{' '}
+                          <a href="#" className="rvo-link rvo-link--lintblauw">
+                            Lees de volledige disclaimer
+                          </a>
+                        </p>
+                      </Alert>
+                    )}
+                    <FormField
+                      id="vraag"
+                      label={hasAdvice ? 'Uw vervolgvraag' : 'Omschrijf uw bedrijfsactiviteiten'}
+                      helperText={
+                        hasAdvice
+                          ? 'Vraag door om het advies te verfijnen. De filters worden aangepast aan uw vraag.'
+                          : 'Vul zo compleet mogelijk in wat uw bedrijf doet en wij helpen u met het instellen van de filters om bedrijfsmiddelen te tonen die mogelijk in aanmerking komen.'
+                      }
+                      errorText={vraagError ? 'Vul een vraag in om door te gaan.' : undefined}
+                    >
+                      <FormField.TextArea
+                        key={inputKey}
+                        rows={hasAdvice ? 3 : 6}
+                        maxLengthIndicator={false}
+                        defaultValue={hasAdvice ? '' : DEFAULT_VRAAG}
+                        invalid={vraagError}
+                        onChange={(event) => {
+                          setQuestion(event.currentTarget.value);
+                          if (vraagError) setVraagError(false);
+                        }}
+                      />
+                    </FormField>
+                    <ActionGroup>
+                      <Button kind="primary" type="submit" size="md">
+                        {hasAdvice ? 'Verstuur' : 'Geef advies'}
+                      </Button>
                       {hasAdvice && (
-                        <section aria-label="Gesprek met de digitale assistent">
-                          <div aria-live="polite">
-                            <LayoutFlow gap="md">
-                              {messages.map((message) =>
-                                message.sender === 'assistent' ? (
-                                  <Card key={message.id} background="color" backgroundColor="grijs-100" padding="md">
-                                    <LayoutFlow gap="sm">
-                                      <span className="rvo-text--bold">
-                                        <Icon icon="ster" size="sm" color="hemelblauw" /> Digitale assistent
-                                      </span>
-                                      <MessageText text={message.text} />
-                                    </LayoutFlow>
-                                  </Card>
-                                ) : (
-                                  <Card
-                                    key={message.id}
-                                    background="color"
-                                    backgroundColor="lichtblauw-150"
-                                    padding="md"
-                                  >
-                                    <LayoutFlow gap="sm">
-                                      <span className="rvo-text--bold">U</span>
-                                      <MessageText text={message.text} />
-                                    </LayoutFlow>
-                                  </Card>
-                                ),
-                              )}
-                              {isTyping && (
-                                <p className="rvo-paragraph rvo-text--subtle rvo-text--italic">De assistent typt…</p>
-                              )}
-                            </LayoutFlow>
-                          </div>
-                        </section>
-                      )}
-                      {!hasAdvice && isTyping && (
-                        <p className="rvo-paragraph rvo-text--subtle rvo-text--italic">De assistent typt…</p>
-                      )}
-                      {hasAdvice && (
-                        <Alert kind="warning" padding="md">
-                          <p className="rvo-paragraph rvo-paragraph--no-spacing">
-                            Dit advies is met AI gemaakt.{' '}
-                            <a href="#" className="rvo-link rvo-link--lintblauw">
-                              Lees de volledige disclaimer
-                            </a>
-                          </p>
-                        </Alert>
-                      )}
-                      <FormField
-                        id="vraag"
-                        label={hasAdvice ? 'Uw vervolgvraag' : 'Omschrijf uw bedrijfsactiviteiten'}
-                        helperText={
-                          hasAdvice
-                            ? 'Vraag door om het advies te verfijnen. De filters worden aangepast aan uw vraag.'
-                            : 'Vul zo compleet mogelijk in wat uw bedrijf doet en wij helpen u met het instellen van de filters om bedrijfsmiddelen te tonen die mogelijk in aanmerking komen.'
-                        }
-                        errorText={vraagError ? 'Vul een vraag in om door te gaan.' : undefined}
-                      >
-                        <FormField.TextArea
-                          key={inputKey}
-                          rows={hasAdvice ? 3 : 6}
-                          maxLengthIndicator={false}
-                          defaultValue={hasAdvice ? '' : DEFAULT_VRAAG}
-                          invalid={vraagError}
-                          onChange={(event) => {
-                            setQuestion(event.currentTarget.value);
-                            if (vraagError) setVraagError(false);
-                          }}
-                        />
-                      </FormField>
-                      <ActionGroup>
-                        <Button kind="primary" type="submit" size="md">
-                          {hasAdvice ? 'Verstuur' : 'Geef advies'}
+                        <Button
+                          type="button"
+                          kind="warning"
+                          size="md"
+                          icon="refresh"
+                          iconPlacement="left"
+                          onClick={handleOpnieuw}
+                        >
+                          Opnieuw advies krijgen
                         </Button>
-                        {hasAdvice && (
-                          <Button
-                            type="button"
-                            kind="warning"
-                            size="md"
-                            icon="refresh"
-                            iconPlacement="left"
-                            onClick={handleOpnieuw}
-                          >
-                            Opnieuw advies krijgen
-                          </Button>
-                        )}
-                      </ActionGroup>
-                    </LayoutFlow>
-                  </Fieldset>
+                      )}
+                    </ActionGroup>
+                  </LayoutFlow>
                 </form>
 
                 {activeTags.length > 0 && (
