@@ -1,5 +1,12 @@
 # @nl-rvo/react-loader
 
+## 1.0.5
+
+### Patch Changes
+
+- @nl-rvo/react-icon@1.0.3
+  - @nl-rvo/react-button@1.0.5
+
 ## 1.0.4
 
 ### Patch Changes

@@ -1,5 +1,59 @@
 # @nl-rvo/component-library-css
 
+## 5.2.0
+
+### Minor Changes
+
+- 55ed806: feat(menubar): bring back the active state of a menu item
+
+  The menu item for the current page had no visible state since a fix in May 2025, so users could not see where they were. A menu item now accepts `active`. It gets an underline of 1px that becomes 2px on hover and focus, and the link gets `aria-current="page"` so screen readers announce it too. The hover and focus thickness now come from component tokens and the unused `topnav.item.active.font-weight` token is replaced by `topnav.item.active.text-decoration` and `topnav.item.active.text-decoration-thickness`.
+
+### Patch Changes
+
+- 70e6648: Roll-up build doesnt generate @import in index.css
+- 0f6f4bb: style(alert): cap the content of an alert at 608px and centre it
+
+  On a wide screen the lines of text in an alert became too long to read. The icon, text and close button are now centred as one group with a maximum width of 608px, from the new token `--rvo-alert-container-max-inline-size`. The background of the alert still spans the full width, and the `maxWidth` property of the component still sets a different width.
+
+- 6f4a666: style(button): give subtle buttons a white background and rounded corners
+
+  Subtle and warning-subtle buttons had no background, so their rounded corners were not visible and they lost contrast on coloured backgrounds. They now have a white background in every state. The secondary button also keeps its white background on focus instead of turning transparent.
+
+- d98d6a8: fix(form-feedback): keep the icon at the top of a multi-line message
+
+  When a message in a form field ran over multiple lines, the icon was centred vertically next to the text. The icon now stays at the top, with a margin of 4px from the new token `--rvo-form-feedback-icon-margin-block-start`.
+
+- 8283147: fix(list): keep inline content in an icon list item together
+
+  A list item of an unordered list with an icon (`rvo-ul--icon`) was a flex container, so text next to an inline element such as a link was split into separate columns. The list item is now a normal list item with the icon positioned in the padding, so mixed text and inline elements stay in one piece and long lines wrap under the text instead of under the icon. The icon looks the same as before.
+
+- Updated dependencies [55ed806]
+- Updated dependencies [70e6648]
+- Updated dependencies [70e6648]
+- Updated dependencies [0f6f4bb]
+- Updated dependencies [d98d6a8]
+- Updated dependencies [8283147]
+  - @nl-rvo/css-menubar@1.8.0
+  - @nl-rvo/css-form-fieldset@1.8.1
+  - @nl-rvo/css-form-radio-button@1.5.3
+  - @nl-rvo/css-form-select@1.6.2
+  - @nl-rvo/css-form-text-input@1.0.2
+  - @nl-rvo/css-form-textarea@1.6.3
+  - @nl-rvo/css-heading@2.4.2
+  - @nl-rvo/css-icon@1.7.2
+  - @nl-rvo/css-accordion@1.4.4
+  - @nl-rvo/css-alert@1.7.3
+  - @nl-rvo/css-button@2.2.4
+  - @nl-rvo/css-link@1.7.4
+  - @nl-rvo/css-form-feedback@1.5.2
+  - @nl-rvo/css-ordered-unordered-list@1.5.2
+  - @nl-rvo/utility-background@1.1.2
+  - @nl-rvo/utility-border@1.2.0
+  - @nl-rvo/utility-text@1.1.2
+  - @nl-rvo/utility-margin@2.1.1
+  - @nl-rvo/utility-padding@2.1.1
+  - @nl-rvo/utility-text-types@2.1.1
+
 ## 5.1.0
 
 ### Minor Changes

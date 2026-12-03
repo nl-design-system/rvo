@@ -1,5 +1,12 @@
 # @nl-rvo/react-form-feedback
 
+## 1.0.4
+
+### Patch Changes
+
+- Updated dependencies [d98d6a8]
+  - @nl-rvo/css-form-feedback@1.5.2
+
 ## 1.0.3
 
 ### Patch Changes

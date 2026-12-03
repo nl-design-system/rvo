@@ -1,5 +1,11 @@
 # `@nl-rvo/css-icon`
 
+## 1.7.2
+
+### Patch Changes
+
+- 70e6648: Change @import to @use for styling from dependencies
+
 ## 1.7.1
 
 ### Patch Changes

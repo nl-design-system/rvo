@@ -1,5 +1,12 @@
 # @nl-rvo/react-form-autocomplete
 
+## 1.0.6
+
+### Patch Changes
+
+- @nl-rvo/react-form-text-input@1.0.4
+  - @nl-rvo/react-link@1.0.5
+
 ## 1.0.5
 
 ### Patch Changes

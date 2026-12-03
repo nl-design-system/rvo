@@ -1,5 +1,11 @@
 # `@nl-rvo/css-heading`
 
+## 2.4.2
+
+### Patch Changes
+
+- 70e6648: Change @import to @use for styling from dependencies
+
 ## 2.4.1
 
 ### Patch Changes

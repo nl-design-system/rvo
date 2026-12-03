@@ -1,5 +1,14 @@
 # `@nl-rvo/css-alert`
 
+## 1.7.3
+
+### Patch Changes
+
+- 70e6648: Remove css imports from depedencies which are no longer used
+- 0f6f4bb: style(alert): cap the content of an alert at 608px and centre it
+
+  On a wide screen the lines of text in an alert became too long to read. The icon, text and close button are now centred as one group with a maximum width of 608px, from the new token `--rvo-alert-container-max-inline-size`. The background of the alert still spans the full width, and the `maxWidth` property of the component still sets a different width.
+
 ## 1.7.2
 
 ### Patch Changes

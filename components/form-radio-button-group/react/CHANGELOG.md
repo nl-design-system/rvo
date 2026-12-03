@@ -1,5 +1,11 @@
 # @nl-rvo/react-form-radio-button-group
 
+## 1.0.4
+
+### Patch Changes
+
+- @nl-rvo/react-form-radio-button@1.0.4
+
 ## 1.0.3
 
 ### Patch Changes
