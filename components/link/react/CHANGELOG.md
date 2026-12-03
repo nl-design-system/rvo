@@ -1,5 +1,12 @@
 # @nl-rvo/react-link
 
+## 1.0.5
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-link@1.7.4
+
 ## 1.0.4
 
 ### Patch Changes

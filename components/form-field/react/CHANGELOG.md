@@ -1,5 +1,17 @@
 # @nl-rvo/react-form-field
 
+## 1.0.6
+
+### Patch Changes
+
+- @nl-rvo/react-form-radio-button@1.0.4
+  - @nl-rvo/react-form-select@1.0.3
+  - @nl-rvo/react-form-text-input@1.0.4
+  - @nl-rvo/react-form-textarea@1.0.4
+  - @nl-rvo/react-form-feedback@1.0.4
+  - @nl-rvo/react-form-radio-button-group@1.0.4
+  - @nl-rvo/react-expandable-content@1.0.3
+
 ## 1.0.5
 
 ### Patch Changes

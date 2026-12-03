@@ -1,5 +1,12 @@
 # @nl-rvo/react-ordered-unordered-list
 
+## 1.0.4
+
+### Patch Changes
+
+- Updated dependencies [8283147]
+  - @nl-rvo/css-ordered-unordered-list@1.5.2
+
 ## 1.0.3
 
 ### Patch Changes

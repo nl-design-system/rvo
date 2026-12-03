@@ -1,5 +1,11 @@
 # `@nl-rvo/css-form-fieldset`
 
+## 1.8.1
+
+### Patch Changes
+
+- 70e6648: Change @import to @use for styling from dependencies
+
 ## 1.8.0
 
 ### Minor Changes

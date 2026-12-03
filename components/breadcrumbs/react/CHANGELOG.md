@@ -1,5 +1,12 @@
 # @nl-rvo/react-breadcrumbs
 
+## 1.0.5
+
+### Patch Changes
+
+- @nl-rvo/react-icon@1.0.3
+  - @nl-rvo/react-link@1.0.5
+
 ## 1.0.4
 
 ### Patch Changes
