@@ -630,9 +630,6 @@ importers:
 
   components/icon/react:
     dependencies:
-      '@nl-rvo/assets':
-        specifier: workspace:*
-        version: link:../../../proprietary/assets
       '@nl-rvo/css-icon':
         specifier: workspace:*
         version: link:../style
@@ -672,6 +669,9 @@ importers:
       '@nl-rvo/css-link':
         specifier: workspace:*
         version: link:../style
+      '@nl-rvo/react-icon':
+        specifier: workspace:*
+        version: link:../../icon/react
 
   components/link/style: {}
 

@@ -1,2 +1,2 @@
-export { Icon, iconColors, iconNames, iconOptions } from './Icon';
+export { Icon, iconColors } from './Icon';
 export type { IconType, IIconProps } from './Icon.types';
