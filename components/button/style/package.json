@@ -1,5 +1,5 @@
 {
-  "version": "2.2.2",
+  "version": "2.2.4",
   "author": "Community for NL Design System",
   "license": "CC0-1.0",
   "name": "@nl-rvo/css-button",
@@ -35,8 +35,5 @@
     "build": "sass --pkg-importer=node --style=compressed ./src/:./dist/",
     "watch": "sass --pkg-importer=node --style=compressed --watch ./src/:./dist/",
     "clean": "rimraf ./dist/"
-  },
-  "dependencies": {
-    "@nl-rvo/css-layout-flow": "workspace:*"
   }
 }

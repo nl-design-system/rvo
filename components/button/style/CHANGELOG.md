@@ -1,5 +1,19 @@
 # `@nl-rvo/css-button`
 
+## 2.2.4
+
+### Patch Changes
+
+- 70e6648: Remove css imports from depedencies which are no longer used
+
+## 2.2.3
+
+### Patch Changes
+
+- 8a4ae9a: fix(button, link): reduce icon-text gap from 12px to 8px
+
+  The gap between icon and adjacent text in the button and link components has been reduced from `--rvo-space-sm` (12px) to `--rvo-space-xs` (8px). This applies to all button variants with icons and to link elements using `.rvo-link__text` or `.rvo-link--with-icon`.
+
 ## 2.2.2
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @nl-rvo/react-icon
 
+## 1.0.3
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-icon@1.7.2
+
 ## 1.0.2
 
 ### Patch Changes

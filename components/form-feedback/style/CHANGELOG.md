@@ -1,5 +1,13 @@
 # `@nl-rvo/css-form-feedback`
 
+## 1.5.2
+
+### Patch Changes
+
+- d98d6a8: fix(form-feedback): keep the icon at the top of a multi-line message
+
+  When a message in a form field ran over multiple lines, the icon was centred vertically next to the text. The icon now stays at the top, with a margin of 4px from the new token `--rvo-form-feedback-icon-margin-block-start`.
+
 ## 1.5.1
 
 ### Patch Changes

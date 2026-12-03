@@ -27,6 +27,6 @@
     "url": "git@github.com:nl-design-system/rvo.git"
   },
   "devDependencies": {
-    "sass": "^1.69.7"
+    "sass": "^1.97.2"
   }
 }

@@ -1,5 +1,13 @@
 # @nl-rvo/react-heading
 
+## 1.0.4
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-heading@2.4.2
+  - @nl-rvo/react-icon@1.0.3
+
 ## 1.0.3
 
 ### Patch Changes

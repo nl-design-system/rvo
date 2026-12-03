@@ -1,5 +1,12 @@
 # @nl-rvo/react-form-select
 
+## 1.0.3
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-form-select@1.6.2
+
 ## 1.0.2
 
 ### Patch Changes

@@ -1,0 +1,19 @@
+.list {
+  display: grid;
+  gap: var(--rvo-space-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rvo-space-sm);
+}
+
+.date {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}

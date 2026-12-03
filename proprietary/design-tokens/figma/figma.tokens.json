@@ -666,6 +666,11 @@
   "components/alert": {
     "rvo": {
       "alert": {
+        "container": {
+          "max-inline-size": {
+            "$value": "{rvo.layout.max-width.sm}"
+          }
+        },
         "gap": {
           "$value": "calc({rvo.space.2xs} + {rvo.space.xs})"
         },
@@ -1005,7 +1010,10 @@
               "$value": "{rvo.color.hemelblauw}"
             },
             "border-color": {},
-            "border-width": {}
+            "border-width": {},
+            "background-color": {
+              "$value": "{rvo.color.wit}"
+            }
           },
           "disabled": {
             "background-color": {
@@ -1147,6 +1155,9 @@
           "active": {
             "color": {
               "$value": "{rvo.color.donkerblauw}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
           },
           "focus": {
@@ -1160,21 +1171,35 @@
             },
             "text-underline-offset": {
               "$value": "{rvo.focus.text-underline-offset}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
           },
           "disabled": {
             "color": {
               "$value": "{rvo.color.grijs-300}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
           },
           "hover": {
             "color": {
               "$value": "{rvo.color.zwart}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
+          },
+          "background-color": {
+            "$value": "{rvo.color.wit}"
           }
         },
         "warning-subtle": {
-          "background-color": {},
+          "background-color": {
+            "$value": "{rvo.color.wit}"
+          },
           "border-color": {},
           "border-width": {
             "$value": "0px"
@@ -1188,16 +1213,25 @@
           "active": {
             "color": {
               "$value": "{rvo.color.rood}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
           },
           "hover": {
             "color": {
               "$value": "{rvo.color.rood}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
           },
           "disabled": {
             "color": {
               "$value": "{rvo.color.grijs-300}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
           },
           "focus": {
@@ -1209,6 +1243,9 @@
             },
             "text-underline-offset": {
               "$value": "{rvo.focus.text-underline-offset}"
+            },
+            "background-color": {
+              "$value": "{rvo.color.wit}"
             }
           }
         },
@@ -1950,6 +1987,11 @@
       "form-feedback": {
         "line-height": {
           "$value": "{rvo.line-height.md}"
+        },
+        "icon": {
+          "margin-block-start": {
+            "$value": "{rvo.space.2xs}"
+          }
         },
         "warning": {
           "color": {
@@ -2906,6 +2948,30 @@
         "gap": {
           "$value": "{rvo.space.2xs}"
         },
+        "sm": {
+          "font-size": {
+            "$value": "{rvo.font-size.sm}"
+          },
+          "gap": {
+            "$value": "{rvo.space.2xs}"
+          }
+        },
+        "md": {
+          "font-size": {
+            "$value": "{rvo.font-size.md}"
+          },
+          "gap": {
+            "$value": "{rvo.space.xs}"
+          }
+        },
+        "lg": {
+          "font-size": {
+            "$value": "{rvo.font-size.lg}"
+          },
+          "gap": {
+            "$value": "{rvo.space.xs}"
+          }
+        },
         "panel": {
           "padding-block-start": {
             "$value": "{rvo.space.md}"
@@ -3319,8 +3385,11 @@
         "item": {
           "active": {
             "background-color": {},
-            "font-weight": {
-              "$value": "{rvo.font-weight.bold}"
+            "text-decoration": {
+              "$value": "{rvo.link.text-decoration}"
+            },
+            "text-decoration-thickness": {
+              "$value": "{rvo.link.text-decoration-thickness}"
             }
           },
           "divider": {
@@ -3363,6 +3432,9 @@
               "text-decoration": {
                 "$value": "underline"
               },
+              "text-decoration-thickness": {
+                "$value": "{rvo.link.hover.text-decoration-thickness}"
+              },
               "font-weight": {
                 "$value": "{rvo.font-weight.normal}"
               }
@@ -3371,6 +3443,9 @@
               "background-color": {},
               "text-decoration": {
                 "$value": "underline"
+              },
+              "text-decoration-thickness": {
+                "$value": "{rvo.link.hover.text-decoration-thickness}"
               },
               "font-weight": {
                 "$value": "{rvo.font-weight.normal}"

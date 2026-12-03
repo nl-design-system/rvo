@@ -1,5 +1,56 @@
 # @nl-rvo/design-tokens
 
+## 2.6.0
+
+### Minor Changes
+
+- 55ed806: feat(menubar): bring back the active state of a menu item
+
+  The menu item for the current page had no visible state since a fix in May 2025, so users could not see where they were. A menu item now accepts `active`. It gets an underline of 1px that becomes 2px on hover and focus, and the link gets `aria-current="page"` so screen readers announce it too. The hover and focus thickness now come from component tokens and the unused `topnav.item.active.font-weight` token is replaced by `topnav.item.active.text-decoration` and `topnav.item.active.text-decoration-thickness`.
+
+### Patch Changes
+
+- 0f6f4bb: style(alert): cap the content of an alert at 608px and centre it
+
+  On a wide screen the lines of text in an alert became too long to read. The icon, text and close button are now centred as one group with a maximum width of 608px, from the new token `--rvo-alert-container-max-inline-size`. The background of the alert still spans the full width, and the `maxWidth` property of the component still sets a different width.
+
+- 6f4a666: style(button): give subtle buttons a white background and rounded corners
+
+  Subtle and warning-subtle buttons had no background, so their rounded corners were not visible and they lost contrast on coloured backgrounds. They now have a white background in every state. The secondary button also keeps its white background on focus instead of turning transparent.
+
+- d98d6a8: fix(form-feedback): keep the icon at the top of a multi-line message
+
+  When a message in a form field ran over multiple lines, the icon was centred vertically next to the text. The icon now stays at the top, with a margin of 4px from the new token `--rvo-form-feedback-icon-margin-block-start`.
+
+## 2.5.2
+
+### Patch Changes
+
+- 38d8844: feat(form-fieldset): clean up fieldset styling and add border-radius utilities
+
+  Removes background colour, padding, and border radius from `rvo-form-fieldset`.
+  Those visual responsibilities now belong to the wrapping element, composable via
+  existing utilities (`rvo-bg--grijs-100`, `rvo-padding--xl`, `rvo-layout-column`,
+  `rvo-layout-gap--xl`, `rvo-border-start-end-radius--2xl`). Also resets browser
+  defaults (`min-inline-size`, `padding`, `margin`) and adds a `legend-gap` token
+  to control the spacing between the legend and the first field independently of the
+  field-to-field gap.
+
+  Adds `rvo-border-radius--{sm|md|lg|xl|2xl}` for uniform border radius and
+  `rvo-border-{start-start|start-end|end-start|end-end}-radius--{size}` for
+  per-corner logical-property variants to `utility-border`.
+
+  Also fixes a bug where the form-field description element was always rendered as
+  an empty `<div>` even when no `helperText` or `expandableHelperText` was provided.
+
+- be7d61a: refactor(tabs): use component tokens for sizes and remove var fallbacks
+
+  The tabs SCSS referenced common tokens directly for the sm, md and lg sizes and used invalid fallback values in `var()`. Added the component tokens `--rvo-tabs-sm-*`, `--rvo-tabs-md-*` and `--rvo-tabs-lg-*` for font size and gap, which reference the common tokens, and removed all fallbacks. Visual output is unchanged.
+
+- 8a4ae9a: fix(button, link): reduce icon-text gap from 12px to 8px
+
+  The gap between icon and adjacent text in the button and link components has been reduced from `--rvo-space-sm` (12px) to `--rvo-space-xs` (8px). This applies to all button variants with icons and to link elements using `.rvo-link__text` or `.rvo-link--with-icon`.
+
 ## 2.5.1
 
 ### Patch Changes

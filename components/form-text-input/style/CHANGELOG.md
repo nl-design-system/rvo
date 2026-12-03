@@ -1,5 +1,11 @@
 # `@nl-rvo/css-form-textinput`
 
+## 1.0.2
+
+### Patch Changes
+
+- 70e6648: Change @import to @use for styling from dependencies
+
 ## 1.0.1
 
 ### Patch Changes

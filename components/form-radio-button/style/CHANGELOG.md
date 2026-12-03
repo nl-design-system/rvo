@@ -1,5 +1,11 @@
 # `@nl-rvo/css-form-radio-button`
 
+## 1.5.3
+
+### Patch Changes
+
+- 70e6648: Change @import to @use for styling from dependencies
+
 ## 1.5.2
 
 ### Patch Changes

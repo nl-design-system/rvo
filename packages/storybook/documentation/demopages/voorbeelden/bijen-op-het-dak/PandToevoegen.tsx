@@ -17,7 +17,6 @@ import {
 } from '@nl-rvo/component-library-react';
 import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
-import { getBijenkasten } from './bijenkastenStorage';
 import { addPand } from './pandenStorage';
 import { getProject } from './projectStorage';
 import { useDemoControls } from './useDemoControls';
@@ -31,7 +30,6 @@ const URL_PAND_TOEVOEGEN =
 
 const URL_PROJECTGEGEVENS =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
-const URL_BIJENKASTEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-bijenkasten--default&viewMode=story';
 const URL_DOCUMENTEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-documenten--default&viewMode=story';
 const URL_CONTROLEREN =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleren-en-versturen--default&viewMode=story';
@@ -60,15 +58,7 @@ const PandToevoegen = () => {
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
   const projectCompleted = !!getProject();
-  const bijenkastenCompleted = getBijenkasten().length > 0;
   const progressSteps = [
-    {
-      state: 'completed' as const,
-      label: 'Voorbereiding',
-      link: URL_VOORBEREIDING,
-      size: 'md' as const,
-      line: 'straight' as const,
-    },
     {
       state: (projectCompleted ? 'completed' : 'incomplete') as 'completed' | 'incomplete',
       label: 'Projectgegevens',
@@ -89,13 +79,6 @@ const PandToevoegen = () => {
       link: URL_PAND_TOEVOEGEN,
       size: 'sm' as const,
       line: 'substep-end' as const,
-    },
-    {
-      state: (bijenkastenCompleted ? 'completed' : 'incomplete') as 'completed' | 'incomplete',
-      label: 'Bijenkasten',
-      link: URL_BIJENKASTEN,
-      size: 'md' as const,
-      line: 'straight' as const,
     },
     {
       state: 'incomplete' as const,
@@ -226,7 +209,7 @@ const PandToevoegen = () => {
             { label: 'Bijen op het dak subsidie (FSSBD)', link: URL_VOORBEREIDING },
             { align: 'right', label: 'Hulp & Contact', link: '#' },
             { align: 'right', label: 'English', icon: 'wereldbol', link: '#' },
-            { align: 'right', label: 'Rosita van der Helm', link: '#', icon: 'user' },
+            { align: 'right', label: 'Marja de Bie', link: '#', icon: 'user' },
           ]}
           size="lg"
           useIcons={true}
@@ -239,7 +222,7 @@ const PandToevoegen = () => {
       <MaxWidthLayout size="md" className="rvo-padding-block-start--2xl rvo-padding-block-end--3xl">
         <Grid
           columns={isDesktop ? 'two' : 'one'}
-          gap="xl"
+          gap="2xl"
           division={isDesktop ? '1fr 3fr' : undefined}
           className="rvo-padding-inline-start--md rvo-padding-inline-end--md"
         >
@@ -252,7 +235,7 @@ const PandToevoegen = () => {
               <LayoutFlow gap="sm">
                 <div>
                   <Link href={URL_PANDEN} iconPlacement="left" icon="terug" noUnderline={true}>
-                    Terug
+                    Vorige stap
                   </Link>
                   <Heading type="h1">Gebouw toevoegen</Heading>
                   <p className="rvo-paragraph rvo-paragraph--no-spacing rvo-paragraph--lg">
@@ -261,7 +244,7 @@ const PandToevoegen = () => {
                 </div>
 
                 <form onSubmit={handleSubmit} noValidate>
-                  <LayoutFlow>
+                  <LayoutFlow gap="xl">
                     {hasErrors && (
                       <div ref={errorSummaryRef} tabIndex={-1}>
                         <Alert kind="error" padding="md">
@@ -294,7 +277,7 @@ const PandToevoegen = () => {
                       </FormField>
                       <FormField id="huisnummer" label="Huisnummer" errorText={errors.huisnummer?.fieldText}>
                         <FormField.Text
-                          sizeInput="xs"
+                          sizeInput="sm"
                           value={huisnummer}
                           onChange={(e) => setHuisnummer(e.target.value)}
                           invalid={!!errors.huisnummer}
@@ -317,65 +300,69 @@ const PandToevoegen = () => {
                       </FormField>
                     </Fieldset>
 
-                    <Fieldset legend="Informatie over het dak">
-                      <div
-                        className="rvo-margin-block-end--xl"
-                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                          setDaktype(e.target.id === 'plat-dak' ? 'Plat dak' : 'Schuin dak')
-                        }
-                      >
-                        <FormField id="daktype" label="Type dak" errorText={errors.daktype?.fieldText}>
-                          <FormField.RadioButtonGroup
-                            name="daktype"
-                            invalid={!!errors.daktype}
-                            options={[
-                              { id: 'plat-dak', label: 'Plat dak' },
-                              { id: 'schuin-dak', label: 'Schuin dak' },
-                            ]}
-                          />
-                        </FormField>
-                      </div>
-                      <FormField
-                        id="dakoppervlak"
-                        label="Dakoppervlak (m²)"
-                        helperText="Het beschikbare dakoppervlak waarop de bijenkasten worden geplaatst."
-                        errorText={errors.dakoppervlak?.fieldText}
-                      >
-                        <FormField.Text
-                          sizeInput="sm"
-                          value={dakoppervlak}
-                          onChange={(e) => setDakoppervlak(e.target.value)}
-                          invalid={!!errors.dakoppervlak}
-                        />
-                      </FormField>
-                      <div
-                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                          setBereikbaar(e.target.id === 'bereikbaar-ja' ? 'Ja' : 'Nee')
-                        }
-                      >
-                        <FormField
-                          id="bereikbaar"
-                          label="Is het dak bereikbaar voor onderhoud?"
-                          helperText="Het dak moet minimaal 2 keer per jaar bereikbaar zijn voor de imker."
-                          errorText={errors.bereikbaar?.fieldText}
+                    <div className="rvo-layout-column rvo-layout-gap--xs">
+                      <Heading type="h2" noMargins>
+                        Informatie over het dak
+                      </Heading>
+                      <div className="rvo-layout-column rvo-layout-gap--xl">
+                        <div
+                          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                            setDaktype(e.target.id === 'plat-dak' ? 'Plat dak' : 'Schuin dak')
+                          }
                         >
-                          <FormField.RadioButtonGroup
-                            name="dak-bereikbaar"
-                            invalid={!!errors.bereikbaar}
-                            options={[
-                              { id: 'bereikbaar-ja', label: 'Ja' },
-                              { id: 'bereikbaar-nee', label: 'Nee' },
-                            ]}
+                          <FormField id="daktype" label="Type dak" errorText={errors.daktype?.fieldText}>
+                            <FormField.RadioButtonGroup
+                              name="daktype"
+                              invalid={!!errors.daktype}
+                              options={[
+                                { id: 'plat-dak', label: 'Plat dak' },
+                                { id: 'schuin-dak', label: 'Schuin dak' },
+                              ]}
+                            />
+                          </FormField>
+                        </div>
+                        <FormField
+                          id="dakoppervlak"
+                          label="Dakoppervlak (m²)"
+                          helperText="Het beschikbare dakoppervlak waarop de bijenkasten worden geplaatst."
+                          errorText={errors.dakoppervlak?.fieldText}
+                        >
+                          <FormField.Text
+                            sizeInput="sm"
+                            value={dakoppervlak}
+                            onChange={(e) => setDakoppervlak(e.target.value)}
+                            invalid={!!errors.dakoppervlak}
                           />
                         </FormField>
+                        <div
+                          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                            setBereikbaar(e.target.id === 'bereikbaar-ja' ? 'Ja' : 'Nee')
+                          }
+                        >
+                          <FormField
+                            id="bereikbaar"
+                            label="Is het dak bereikbaar voor onderhoud?"
+                            helperText="Het dak moet minimaal 2 keer per jaar bereikbaar zijn voor de imker."
+                            errorText={errors.bereikbaar?.fieldText}
+                          >
+                            <FormField.RadioButtonGroup
+                              name="dak-bereikbaar"
+                              invalid={!!errors.bereikbaar}
+                              options={[
+                                { id: 'bereikbaar-ja', label: 'Ja' },
+                                { id: 'bereikbaar-nee', label: 'Nee' },
+                              ]}
+                            />
+                          </FormField>
+                        </div>
                       </div>
-                    </Fieldset>
+                    </div>
 
                     <ActionGroup>
                       <Button kind="primary" size="md" type="submit">
-                        Gebouw opslaan
+                        Volgende stap
                       </Button>
-                      <Button kind="secondary" size="md">
+                      <Button kind="secondary" size="md" icon="plus" iconPlacement="left">
                         Opslaan en nog een gebouw toevoegen
                       </Button>
                     </ActionGroup>
