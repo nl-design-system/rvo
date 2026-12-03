@@ -2,7 +2,7 @@
  * @license CC0-1.0
  * Copyright (c) 2021 Community for NL Design System
  */
-@import "@utrecht/textarea-css/dist/index.css";
+@use "../node_modules/@utrecht/textarea-css/dist/index.css";
 
 .utrecht-textarea:disabled,
 .utrecht-textarea[aria-disabled="true"],

@@ -192,14 +192,7 @@ importers:
         specifier: workspace:*
         version: link:../../icon/react
 
-  components/accordion/style:
-    dependencies:
-      '@nl-rvo/css-layout-flow':
-        specifier: workspace:*
-        version: link:../../layout-flow/style
-      '@nl-rvo/css-link':
-        specifier: workspace:*
-        version: link:../../link/style
+  components/accordion/style: {}
 
   components/action-group/react:
     dependencies:
@@ -230,11 +223,7 @@ importers:
         specifier: workspace:*
         version: link:../../status-icon/react
 
-  components/alert/style:
-    devDependencies:
-      '@nl-rvo/css-max-width-layout':
-        specifier: workspace:*
-        version: link:../../max-width-layout/style
+  components/alert/style: {}
 
   components/breadcrumbs/react:
     dependencies:
@@ -265,11 +254,7 @@ importers:
         specifier: workspace:*
         version: link:../../icon/react
 
-  components/button/style:
-    dependencies:
-      '@nl-rvo/css-layout-flow':
-        specifier: workspace:*
-        version: link:../../layout-flow/style
+  components/button/style: {}
 
   components/card-experimental/react:
     dependencies:
@@ -688,11 +673,7 @@ importers:
         specifier: workspace:*
         version: link:../style
 
-  components/link/style:
-    devDependencies:
-      '@nl-rvo/css-layout-flow':
-        specifier: workspace:*
-        version: link:../../layout-flow/style
+  components/link/style: {}
 
   components/loader/react:
     dependencies:
@@ -751,11 +732,7 @@ importers:
         specifier: workspace:*
         version: link:../../max-width-layout/react
 
-  components/menubar/style:
-    dependencies:
-      '@nl-rvo/css-layout-flow':
-        specifier: workspace:*
-        version: link:../../layout-flow/style
+  components/menubar/style: {}
 
   components/ordered-unordered-list/react:
     dependencies:

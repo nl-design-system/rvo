@@ -1,9 +1,9 @@
-@import "@utrecht/heading-1-css/dist/index.css";
-@import "@utrecht/heading-2-css/dist/index.css";
-@import "@utrecht/heading-3-css/dist/index.css";
-@import "@utrecht/heading-4-css/dist/index.css";
-@import "@utrecht/heading-5-css/dist/index.css";
-@import "@utrecht/heading-6-css/dist/index.css";
+@use "../node_modules/@utrecht/heading-1-css/dist/index.css" as *;
+@use "../node_modules/@utrecht/heading-2-css/dist/index.css" as *;
+@use "../node_modules/@utrecht/heading-3-css/dist/index.css" as *;
+@use "../node_modules/@utrecht/heading-4-css/dist/index.css" as *;
+@use "../node_modules/@utrecht/heading-5-css/dist/index.css" as *;
+@use "../node_modules/@utrecht/heading-6-css/dist/index.css" as *;
 
 .rvo-heading {
   align-items: center;
