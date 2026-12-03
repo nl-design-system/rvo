@@ -1,5 +1,7 @@
 ---
-title: Counter Badge
+title: Counter badge
+storybook: docs/componenten-counter-badge--documentatie
+figma: https://www.figma.com/design/Sj6myBL1Fvot5M1qGxzvEo/ROOS--RVO-Design-System-?node-id=6597-159
 hide_title: false
 hide_table_of_contents: true
 slug: /counter-badge
@@ -14,9 +16,9 @@ import Usage from "@components/counter-badge/docs/documentation.mdx";
 
 ### Voorbeeld
 
-<Heading type="h2">Display of the count</Heading>
+<Heading type="h2">Weergave van het aantal</Heading>
 
-Below 99:
+Bij een aantal tot en met 99 toont de Counter badge het aantal zelf:
 {(() => {
 const props = { count: 42 };
 return (
@@ -26,7 +28,7 @@ return (
 </ComponentExample>
 ); })()}
 
-Above 99:
+Bij een aantal boven de 99 toont de Counter badge 99+:
 {(() => {
 const props = { count: 120 };
 return (

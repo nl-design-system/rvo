@@ -4,6 +4,16 @@ All instructions in this file must be written in English.
 
 Monorepo (`@nl-rvo/design-system`) built on [NL Design System](https://nldesignsystem.nl/). Provides design tokens, CSS components, and React wrappers for Dutch government applications.
 
+## ROOS Core team
+
+Last updated: 2026-11-25
+
+| Role      | GitHub username                                      |
+| --------- | ---------------------------------------------------- |
+| Lead      | [@rroose-rvo](https://github.com/rroose-rvo)         |
+| Developer | [@PLassche-dictu](https://github.com/PLassche-dictu) |
+| Developer | [@joana-dictu](https://github.com/joana-dictu)       |
+
 ## Pre-commit checklist
 
 - [ ] Separate branch created — not committing directly to `master`
@@ -13,6 +23,7 @@ Monorepo (`@nl-rvo/design-system`) built on [NL Design System](https://nldesigns
 - [ ] Commit message follows `type(scope): description` and states the problem the change solves
 - [ ] Commit message, code comments, and changeset are in English
 - [ ] If any component was touched: changeset is present and covers all affected packages
+- [ ] If a component changes visually, or is added, removed or deprecated: a Figma issue for the lead is created (see [Figma issues](#figma-issues))
 
 ## Language
 
@@ -20,13 +31,53 @@ Monorepo (`@nl-rvo/design-system`) built on [NL Design System](https://nldesigns
 - Write documentation pages in Dutch, at B1 language level, in a clear business-like style.
 - Consult the schrijfwijzer in `packages/docusaurus/pages/schrijfwijzer/` for all writing decisions.
 
+## Figma issues
+
+Code is the source of truth. Figma must match the code. Create a GitHub issue for the lead when a PR:
+
+- changes a component visually, for example through the CSS packages or design tokens;
+- adds a component;
+- removes or deprecates a component.
+
+Rules for the issue:
+
+- Write the issue in Dutch, unlike the rest of these instructions.
+- Assign the issue to the lead.
+- Leave out focus and hover states. Figma does not show them. Do not create an issue when a change only affects focus or hover states.
+- Use short, clear sentences. Keep the issue concise and business-like.
+- Add no other comments or context. The only links are the Figma link, the Storybook link and the PR link.
+- Figma link: add one line per component, `Figma <Component>: <url>`. Take the URL from the `figma.com` link in the component's story or docusaurus page. Write the URL as plain text, not as Markdown link, so it stays clickable when copied to Jira. Leave the line out when there is no Figma link.
+- Storybook link: add one line per component, directly below the Figma lines, `Storybook <Component>: <url>`, so the lead can compare Figma with the code. Use the format `https://nl-design-system.github.io/rvo/?path=/docs/componenten-<component>--documentatie`. Write it as plain text too.
+- PR link: last line of the description.
+- Title: `Toevoegen aan ROOS JIRA bord: <original title>`. The original title is a clear description of what must change in Figma, for example `Button Secondary: achtergrondkleur aanpassen in Figma`.
+- Label: add the label `JIRA chore`. The label description says: "Herinnering om een JIRA ticket te maken. Gesloten betekent overgenomen in JIRA, niet afgerond." These issues are only a reminder to create a Jira ticket for changes that also affect Figma. The content is handled further in the Jira ticket. A closed issue with this label only means the issue was taken over as a Jira ticket. It says nothing about the status of the content.
+- Description: use the template below. Start with the original title as the first line, without a label, so it is easy to copy to Jira. Add no introductory sentence. List per component what must change, as bullets, for example `Button Secondary: achtergrondkleur naar wit`.
+- The lead creates a Jira ticket on the ROOS board for the issue.
+
+```markdown
+<original title>
+
+- <Component>: <wat er aangepast moet worden>
+
+Figma <Component>: <url>
+Storybook <Component>: <url>
+
+Pull request: <link naar de PR>
+```
+
 ## Git workflow
 
 - Always create branches from `master`.
 - Never commit directly to `master`.
+- Make every commit, push, and pull request on your own branch. Create a new branch for each separate change, and do not add unrelated changes to a branch that already has a pull request.
 - Name branches using the pattern `type/short-description` in lowercase kebab-case, using the types from [Conventional Commits](#conventional-commits). Add the Jira key when there is a ticket: `fix/ROOS-123-short-description`.
-- When the PR touches components, add the ROOS core team as reviewer: [@PLassche-dictu](https://github.com/PLassche-dictu), [@joana-dictu](https://github.com/joana-dictu). PRs that only affect patterns or demopages do not require these reviewers.
+- When the PR touches components, add the ROOS Core team developers as reviewers. PRs that only affect patterns or demopages do not require these reviewers.
 - The person who opens the pull request is responsible for all committed code in that PR. A commit or PR can never have a co-author.
+- Keep the PR title and the first line of every commit at 72 characters or fewer. GitHub fills the PR title from the first commit of a single-commit PR and moves anything beyond the limit into the description. Put the reason for the change in the commit body, not in the first line.
+- Do not hard-wrap text in commit bodies, PR descriptions, issues or changesets. GitHub renders every line break, so a wrapped sentence breaks mid-sentence. Write each paragraph on one line.
+- Keep the PR description concise and to the point. Do not describe what changed ("changed", "added", "updated"): the changed files already show that.
+- Always state why the change was made in the PR description, for example: "to align with the overarching Rijkshuisstijl guidelines."
+- Keep the PR description about the change only. Do not justify what is left out, such as why no reviewers, changeset, or tests are needed.
 
 ### Conventional Commits
 
@@ -73,6 +124,17 @@ Issue titles describe the problem instead of the solution, so they use `bug` ins
 - Before every change, consult the documentation of existing components and patterns.
 - Use the available templates for new components, documentation pages, changesets, and test files.
 - Do not design visual solutions on your own initiative. Visual design is the responsibility of the designer, not the developer.
+
+## GitHub issues (`JIRA chore`)
+
+Issues with the label `JIRA chore` are reminders to create a Jira ticket. The issue body is copied to Jira, so write it as a self-contained task. Write these issues in Dutch.
+
+- Title: `Toevoegen aan ROOS JIRA bord: <Component>: <wijziging> in Figma`.
+- Describe what must be changed, not the current state. Write "Pas in Figma het Link-component aan: geef de tekst-onderstreping een offset van 25%", not "Link heeft een offset van 25%". Name the component and the tool where the change is made.
+- Use one bullet per change.
+- Write the Figma, Storybook, and pull request links out in full as plain URLs, one per line: `Figma <Component>: https://…`, `Storybook <Component>: https://…`, `Pull request: https://www.github.com/nl-design-system/rvo/pull/<number>`.
+- Do not use markdown link syntax. Jira does not render it, so the link is not clickable.
+- Write the pull request URL with `www.`. GitHub shortens `https://github.com/…/pull/<number>` to `#<number>` in the rendered issue, and the `www.` form stays fully visible and clickable.
 
 ## Tech stack
 
@@ -145,6 +207,16 @@ Docusaurus pages live in `packages/storybook/components/<Name>/<name>.docpage.md
 - No inline styles. No custom CSS outside the component's own `index.scss`.
 - BEM naming. Use SCSS nesting for BEM modifiers (`&--modifier`), pseudo-classes (`&:hover`), and child selectors — not for arbitrary descendants.
 - Import `index.scss` inside `template.tsx`.
+
+### Heading structure
+
+Check and keep a correct heading structure (`h1` to `h6`) on every page, component, story, demopage and docs helper, and check the rendered result before finishing.
+
+- Never skip a heading level. Use one `h1` per page, then `h2` for its sections, and `h3` only under an `h2`.
+- A page with an `h1` and no `h2` sections gets `h2` for the next level, not `h3`. Pick the level from the headings on the page, not from the look of the heading.
+- In Docusaurus the page title is the `h1`. Check which headings the page already has before choosing the level of a heading you add, also in React helpers that render headings in a page.
+- Use the heading level for structure and style it with a class or a `Heading` prop, not with a different level.
+- Check the result with `agent-browser`, for example by reading the heading levels from the snapshot or the page.
 
 ### Modern web guidance
 

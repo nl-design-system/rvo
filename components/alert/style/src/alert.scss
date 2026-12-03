@@ -2,9 +2,13 @@
  * @license CC0-1.0
  * Copyright (c) 2021 Community for NL Design System
  */
-@import "@nl-rvo/css-max-width-layout/max-width-layout.css";
-
 $rvo-alert-paddings: xs, sm, md, lg, xl, 2xl;
+
+// Keeps the lines of text readable on wide screens. The icon, text and close button are centred as one group.
+// :where() keeps the specificity at zero, so the rvo-max-width-layout classes can still set a different width.
+:where(.rvo-alert__container) {
+  max-inline-size: var(--rvo-alert-container-max-inline-size);
+}
 
 .rvo-alert {
   padding-block-end: var(--rvo-alert-padding-block-end);
@@ -46,6 +50,8 @@ $rvo-alert-paddings: xs, sm, md, lg, xl, 2xl;
     align-items: flex-start;
     display: flex;
     gap: var(--rvo-alert-gap);
+    margin-inline-end: auto;
+    margin-inline-start: auto;
   }
 
   p:first-child {

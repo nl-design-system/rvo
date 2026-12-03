@@ -32,6 +32,7 @@ const config: Config = {
   plugins: [
     process.env.RSDOCTOR === 'true' && 'rsdoctor',
     './plugins/docusaurus-plugin-sass',
+    './plugins/docusaurus-plugin-design-pages',
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -95,6 +96,7 @@ const config: Config = {
       {
         debug: process.env['NODE_ENV'] === 'development' ? true : false,
         docs: false,
+        sitemap: { ignorePatterns: ['**/design', '**/design/**'] },
         blog: {
           showReadingTime: true,
           routeBasePath: 'blog',

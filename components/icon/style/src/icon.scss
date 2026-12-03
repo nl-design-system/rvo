@@ -2,7 +2,7 @@
  * @license CC0-1.0
  * Copyright (c) 2021 Community for NL Design System
  */
-@import "@utrecht/icon-css/dist/index.css";
+@use "../node_modules/@utrecht/icon-css/dist/index.css";
 
 $rvo-icon-kinds: (wit, hemelblauw, donkerblauw, lintblauw, zwart, grijs-700) !default;
 $rvo-icon-sizes: (xs, sm, md, lg, xl, 2xl, 3xl, 4xl) !default;
