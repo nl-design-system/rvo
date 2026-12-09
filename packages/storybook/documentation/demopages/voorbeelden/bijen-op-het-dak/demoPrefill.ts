@@ -4,13 +4,21 @@ const BIJENKASTEN_KEY = 'bijen-op-het-dak-bijenkasten';
 const OFFERTES_KEY = 'bijen-op-het-dak-offertes';
 const TEKENINGEN_KEY = 'bijen-op-het-dak-tekeningen';
 
+// Eight weeks from now, so the demo start date is always after the 6 week assessment period.
+const getDemoStartdatum = (): string => {
+  const date = new Date();
+  date.setDate(date.getDate() + 56);
+  const pad = (n: number): string => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+};
+
 export const fillDemoData = (): void => {
   sessionStorage.setItem(
     PROJECT_KEY,
     JSON.stringify({
       naam: 'Bijenproject Energieweg',
       omschrijving: 'Plaatsing van bijenkasten op het dak van ons bedrijfsgebouw aan de Energieweg in Rotterdam.',
-      startdatum: '2026-03-01',
+      startdatum: getDemoStartdatum(),
     }),
   );
 
@@ -45,16 +53,19 @@ export const fillDemoData = (): void => {
         pandIndex: 0,
         aantalKasten: '3',
         typeBijenkast: 'Langstroth kast',
+        oppervlakte: '6',
       },
       {
         pandIndex: 0,
         aantalKasten: '2',
         typeBijenkast: 'Warré kast',
+        oppervlakte: '4',
       },
       {
         pandIndex: 1,
         aantalKasten: '4',
         typeBijenkast: 'Langstroth kast',
+        oppervlakte: '8',
       },
     ]),
   );

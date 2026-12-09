@@ -14,17 +14,19 @@ import {
   MaxWidthLayout,
   MenuBar,
   ProgressTracker,
+  SkipLink,
 } from '@nl-rvo/component-library-react';
 import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { getBijenkasten } from './bijenkastenStorage';
 import { getPanden } from './pandenStorage';
-import { getProject, saveProject } from './projectStorage';
+import { clearProjectDraft, getProject, getProjectDraft, saveProject, saveProjectDraft } from './projectStorage';
 import { useDemoControls } from './useDemoControls';
 import { useFormLeaveGuard } from './useFormLeaveGuard';
 
 const URL_VOORBEREIDING =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-voordat-u-begint-met-aanvragen--default&viewMode=story';
+const URL_GEGEVENS = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story';
 const URL_PROJECTGEGEVENS =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
 const URL_PANDEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-panden--default&viewMode=story';
@@ -40,6 +42,8 @@ const isValidDate = (dag: string, maand: string, jaar: string): boolean => {
   const date = new Date(y, m - 1, d);
   return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
 };
+
+const BEOORDELINGSTERMIJN_DAGEN = 42;
 
 // Keeps digits only and ignores input above the maximum, so a day cannot exceed 31 and a month cannot exceed 12.
 const limitNumber = (value: string, previous: string, max: number): string => {
@@ -60,18 +64,31 @@ const Projectgegevens = () => {
   useDemoControls();
   const { showLeaveDialog, leaveTarget, dismissLeaveDialog } = useFormLeaveGuard(URL_VOORBEREIDING);
   const stored = getProject();
-  const [naam, setNaam] = useState(stored?.naam ?? '');
-  const [omschrijving, setOmschrijving] = useState(stored?.omschrijving ?? '');
+  const draft = getProjectDraft();
   const [storedJaar, storedMaand, storedDag] = (stored?.startdatum ?? '').split('-');
-  const [dag, setDag] = useState(storedDag ? String(Number(storedDag)) : '');
-  const [maand, setMaand] = useState(storedMaand ? String(Number(storedMaand)) : '');
-  const [jaar, setJaar] = useState(storedJaar ?? '');
+  const [naam, setNaam] = useState(draft?.naam ?? stored?.naam ?? '');
+  const [omschrijving, setOmschrijving] = useState(draft?.omschrijving ?? stored?.omschrijving ?? '');
+  const [dag, setDag] = useState(draft?.dag ?? (storedDag ? String(Number(storedDag)) : ''));
+  const [maand, setMaand] = useState(draft?.maand ?? (storedMaand ? String(Number(storedMaand)) : ''));
+  const [jaar, setJaar] = useState(draft?.jaar ?? storedJaar ?? '');
   const [errors, setErrors] = useState<Record<string, FieldError>>({});
+
+  // Keep unsaved input, so it survives leaving the page through the progress tracker or the browser back button.
+  useEffect(() => {
+    saveProjectDraft({ naam, omschrijving, dag, maand, jaar });
+  }, [naam, omschrijving, dag, maand, jaar]);
 
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
   const pandenCompleted = getPanden().length > 0 && getBijenkasten().length > 0;
   const progressSteps = [
+    {
+      state: 'completed' as const,
+      label: 'Controleer gegevens',
+      link: URL_GEGEVENS,
+      size: 'md' as const,
+      line: 'straight' as const,
+    },
     {
       state: 'doing' as const,
       label: 'Projectgegevens',
@@ -114,9 +131,9 @@ const Projectgegevens = () => {
     if (!naam.trim()) {
       newErrors.naam = {
         before: 'Het veld ',
-        linkLabel: 'Projectnaam',
-        after: ' is niet ingevuld, maar wel verplicht. Vul uw projectnaam in.',
-        fieldText: 'Het veld Projectnaam is niet ingevuld, maar wel verplicht. Vul uw projectnaam in.',
+        linkLabel: 'Naam van uw project',
+        after: ' is niet ingevuld, maar wel verplicht. Vul de naam van uw project in.',
+        fieldText: 'Het veld Naam van uw project is niet ingevuld, maar wel verplicht. Vul de naam van uw project in.',
         anchor: 'naam-label',
       };
     }
@@ -137,6 +154,19 @@ const Projectgegevens = () => {
         fieldText: 'Startdatum is geen geldige datum. Vul een bestaande dag, maand en jaar in, bijvoorbeeld 1 3 2026.',
         anchor: 'startdatum-dag-label',
       };
+    } else {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const chosen = new Date(Number(jaar), Number(maand) - 1, Number(dag));
+      if (chosen < today) {
+        newErrors.startdatum = {
+          before: '',
+          linkLabel: 'Startdatum',
+          after: ' ligt in het verleden. Vul een datum in die nog moet komen.',
+          fieldText: 'Startdatum ligt in het verleden. Vul een datum in die nog moet komen.',
+          anchor: 'startdatum-dag-label',
+        };
+      }
     }
 
     return newErrors;
@@ -152,13 +182,28 @@ const Projectgegevens = () => {
     }
     const startdatum = `${jaar.trim()}-${maand.trim().padStart(2, '0')}-${dag.trim().padStart(2, '0')}`;
     saveProject({ naam, omschrijving, startdatum });
+    clearProjectDraft();
     window.location.href = URL_PANDEN;
   };
+
+  const startdatumWaarschuwing = (() => {
+    if (!isValidDate(dag, maand, jaar)) return null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const earliest = new Date(today);
+    earliest.setDate(earliest.getDate() + BEOORDELINGSTERMIJN_DAGEN);
+    const chosen = new Date(Number(jaar), Number(maand) - 1, Number(dag));
+    return chosen >= today && chosen < earliest
+      ? `Wij beoordelen uw aanvraag in 6 weken. Op deze datum is uw aanvraag mogelijk nog niet goedgekeurd. U mag pas starten na goedkeuring.`
+      : null;
+  })();
 
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
     <body className="rvo-theme rvo-responsive">
+      <SkipLink textContent="Ga naar stappen" anchorLink="#stappen" />
+      <SkipLink textContent="Ga naar inhoud" anchorLink="#inhoud" />
       <Header />
       <div className="rvo-padding-inline-end--sm rvo-padding-inline-start--sm">
         <MenuBar
@@ -183,18 +228,15 @@ const Projectgegevens = () => {
           division={isDesktop ? '1fr 3fr' : undefined}
           className="rvo-padding-inline-start--md rvo-padding-inline-end--md"
         >
-          <aside>
+          <aside id="stappen" tabIndex={-1}>
             <ProgressTracker steps={progressSteps} />
           </aside>
 
-          <main>
+          <main id="inhoud" tabIndex={-1}>
             <div className="rvo-form">
               <LayoutFlow gap="sm">
                 <div>
                   <Heading type="h1">Projectgegevens</Heading>
-                  <p className="rvo-paragraph rvo-paragraph--no-spacing rvo-paragraph--lg">
-                    Vul de gegevens in over uw bijenproject.
-                  </p>
                 </div>
 
                 <form onSubmit={handleSubmit} noValidate>
@@ -219,7 +261,7 @@ const Projectgegevens = () => {
                     )}
 
                     <div className="rvo-layout-column rvo-layout-gap--xl">
-                      <FormField id="naam" label="Projectnaam" errorText={errors.naam?.fieldText}>
+                      <FormField id="naam" label="Naam van uw project" errorText={errors.naam?.fieldText}>
                         <FormField.Text
                           value={naam}
                           onChange={(e) => setNaam(e.target.value)}
@@ -228,15 +270,16 @@ const Projectgegevens = () => {
                       </FormField>
                       <FormField
                         id="omschrijving"
-                        label="Projectomschrijving (niet verplicht)"
+                        label="Beschrijving van uw project (niet verplicht)"
                         helperText="Beschrijf kort het doel en de aanpak van uw bijenproject."
                       >
                         <FormField.TextArea value={omschrijving} onChange={(e) => setOmschrijving(e.target.value)} />
                       </FormField>
-                      <Fieldset legend="Startdatum">
+                      <Fieldset legend="Wanneer wilt u starten?">
                         <div className="rvo-layout-column rvo-layout-gap--xs">
                           <div className="utrecht-form-field-description">
-                            De datum waarop u verwacht te beginnen met plaatsen van de bijenkasten.
+                            U mag pas starten na goedkeuring van uw aanvraag. Wij beoordelen uw aanvraag in 6 weken.
+                            Kies daarom een datum die minimaal 6 weken na vandaag ligt.
                           </div>
                           {errors.startdatum && <Feedback type="foutmelding">{errors.startdatum.fieldText}</Feedback>}
                           <div className="rvo-layout-row rvo-layout-gap--xs rvo-layout--wrap rvo-layout-align-items-start">
@@ -282,6 +325,11 @@ const Projectgegevens = () => {
                           </div>
                         </div>
                       </Fieldset>
+                      {!errors.startdatum && startdatumWaarschuwing && (
+                        <Alert kind="warning" padding="md">
+                          {startdatumWaarschuwing}
+                        </Alert>
+                      )}
                     </div>
 
                     <ActionGroup>

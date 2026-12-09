@@ -13,6 +13,7 @@ import {
   MaxWidthLayout,
   MenuBar,
   ProgressTracker,
+  SkipLink,
 } from '@nl-rvo/component-library-react';
 import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
 import { useEffect, useRef, useState } from 'react';
@@ -24,6 +25,7 @@ import { useDemoControls } from './useDemoControls';
 
 const URL_VOORBEREIDING =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-voordat-u-begint-met-aanvragen--default&viewMode=story';
+const URL_GEGEVENS = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story';
 const URL_PROJECTGEGEVENS =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
 const URL_PANDEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-panden--default&viewMode=story';
@@ -77,6 +79,13 @@ const ControlerenIndienen = () => {
 
   const progressSteps = [
     {
+      state: 'completed' as const,
+      label: 'Controleer gegevens',
+      link: URL_GEGEVENS,
+      size: 'md' as const,
+      line: 'straight' as const,
+    },
+    {
       state: (project ? 'completed' : 'incomplete') as 'completed' | 'incomplete',
       label: 'Projectgegevens',
       link: URL_PROJECTGEGEVENS,
@@ -114,6 +123,8 @@ const ControlerenIndienen = () => {
 
   return (
     <body className="rvo-theme rvo-responsive">
+      <SkipLink textContent="Ga naar stappen" anchorLink="#stappen" />
+      <SkipLink textContent="Ga naar inhoud" anchorLink="#inhoud" />
       <Header />
       <div className="rvo-padding-inline-end--sm rvo-padding-inline-start--sm">
         <MenuBar
@@ -138,11 +149,11 @@ const ControlerenIndienen = () => {
           division={isDesktop ? '1fr 3fr' : undefined}
           className="rvo-padding-inline-start--md rvo-padding-inline-end--md"
         >
-          <aside>
+          <aside id="stappen" tabIndex={-1}>
             <ProgressTracker steps={progressSteps} />
           </aside>
 
-          <main>
+          <main id="inhoud" tabIndex={-1}>
             <LayoutFlow gap="xl">
               <div>
                 <Link href={URL_DOCUMENTEN} iconPlacement="left" icon="terug" noUnderline={true}>
@@ -179,8 +190,11 @@ const ControlerenIndienen = () => {
                   <Heading type="h2">Projectgegevens</Heading>
                   {project ? (
                     <DataList>
-                      <DataList.Item label="Projectnaam" value={project.naam} />
-                      <DataList.Item label="Omschrijving" value={project.omschrijving || 'Niet ingevuld'} />
+                      <DataList.Item label="Naam van uw project" value={project.naam} />
+                      <DataList.Item
+                        label="Beschrijving van uw project"
+                        value={project.omschrijving || 'Niet ingevuld'}
+                      />
                       <DataList.Item label="Startdatum" value={formatDate(project.startdatum)} />
                     </DataList>
                   ) : (
@@ -243,6 +257,7 @@ const ControlerenIndienen = () => {
                               value={`${panden[bijenkast.pandIndex].straatnaam} ${panden[bijenkast.pandIndex].huisnummer}, ${panden[bijenkast.pandIndex].plaatsnaam}`}
                             />
                             <DataList.Item label="Type" value={bijenkast.typeBijenkast} />
+                            <DataList.Item label="Oppervlakte" value={`${bijenkast.oppervlakte} m²`} />
                             <DataList.Item
                               label="Aantal"
                               value={`${bijenkast.aantalKasten} ${Number(bijenkast.aantalKasten) === 1 ? 'kast' : 'kasten'}`}

@@ -14,11 +14,14 @@ import {
   MaxWidthLayout,
   MenuBar,
   ProgressTracker,
+  SkipLink,
 } from '@nl-rvo/component-library-react';
 import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
+import { AUTO, AUTO_LEEG, lookupAdres } from './adresLookup';
 import { addPand } from './pandenStorage';
 import { getProject } from './projectStorage';
+import { toNumericInput } from './numericInput';
 import { useDemoControls } from './useDemoControls';
 import { useFormLeaveGuard } from './useFormLeaveGuard';
 
@@ -28,6 +31,7 @@ const URL_PANDEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-panden-
 const URL_PAND_TOEVOEGEN =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-pand-toevoegen--default&viewMode=story';
 
+const URL_GEGEVENS = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story';
 const URL_PROJECTGEGEVENS =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
 const URL_DOCUMENTEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-documenten--default&viewMode=story';
@@ -59,6 +63,13 @@ const PandToevoegen = () => {
 
   const projectCompleted = !!getProject();
   const progressSteps = [
+    {
+      state: 'completed' as const,
+      label: 'Controleer gegevens',
+      link: URL_GEGEVENS,
+      size: 'md' as const,
+      line: 'straight' as const,
+    },
     {
       state: (projectCompleted ? 'completed' : 'incomplete') as 'completed' | 'incomplete',
       label: 'Projectgegevens',
@@ -102,28 +113,15 @@ const PandToevoegen = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const fillAdres = (nextPostcode: string, nextHuisnummer: string) => {
+    const adres = lookupAdres(nextPostcode, nextHuisnummer);
+    if (!adres) return;
+    setStraatnaam(adres.straatnaam);
+    setPlaatsnaam(adres.plaatsnaam);
+  };
+
   const validate = (): Record<string, FieldError> => {
     const newErrors: Record<string, FieldError> = {};
-
-    if (!straatnaam.trim()) {
-      newErrors.straatnaam = {
-        before: 'Het veld ',
-        linkLabel: 'Straatnaam',
-        after: ' is niet ingevuld, maar wel verplicht. Vul uw straatnaam in.',
-        fieldText: 'Het veld Straatnaam is niet ingevuld, maar wel verplicht. Vul uw straatnaam in.',
-        anchor: 'straatnaam-label',
-      };
-    }
-
-    if (!huisnummer.trim()) {
-      newErrors.huisnummer = {
-        before: 'Het veld ',
-        linkLabel: 'Huisnummer',
-        after: ' is niet ingevuld, maar wel verplicht. Vul uw huisnummer in.',
-        fieldText: 'Het veld Huisnummer is niet ingevuld, maar wel verplicht. Vul uw huisnummer in.',
-        anchor: 'huisnummer-label',
-      };
-    }
 
     if (!postcode.trim()) {
       newErrors.postcode = {
@@ -143,13 +141,13 @@ const PandToevoegen = () => {
       };
     }
 
-    if (!plaatsnaam.trim()) {
-      newErrors.plaatsnaam = {
+    if (!huisnummer.trim()) {
+      newErrors.huisnummer = {
         before: 'Het veld ',
-        linkLabel: 'Plaatsnaam',
-        after: ' is niet ingevuld, maar wel verplicht. Vul uw plaatsnaam in.',
-        fieldText: 'Het veld Plaatsnaam is niet ingevuld, maar wel verplicht. Vul uw plaatsnaam in.',
-        anchor: 'plaatsnaam-label',
+        linkLabel: 'Huisnummer',
+        after: ' is niet ingevuld, maar wel verplicht. Vul uw huisnummer in.',
+        fieldText: 'Het veld Huisnummer is niet ingevuld, maar wel verplicht. Vul uw huisnummer in.',
+        anchor: 'huisnummer-label',
       };
     }
 
@@ -169,6 +167,14 @@ const PandToevoegen = () => {
         linkLabel: 'Dakoppervlak',
         after: ' is niet ingevuld, maar wel verplicht. Vul het dakoppervlak in.',
         fieldText: 'Het veld Dakoppervlak is niet ingevuld, maar wel verplicht. Vul het dakoppervlak in.',
+        anchor: 'dakoppervlak-label',
+      };
+    } else if (!(Number(dakoppervlak.replace(',', '.')) > 0)) {
+      newErrors.dakoppervlak = {
+        before: 'Vul bij ',
+        linkLabel: 'Dakoppervlak',
+        after: ' een getal in dat groter is dan 0.',
+        fieldText: 'Vul bij Dakoppervlak een getal in dat groter is dan 0.',
         anchor: 'dakoppervlak-label',
       };
     }
@@ -202,6 +208,8 @@ const PandToevoegen = () => {
 
   return (
     <body className="rvo-theme rvo-responsive">
+      <SkipLink textContent="Ga naar stappen" anchorLink="#stappen" />
+      <SkipLink textContent="Ga naar inhoud" anchorLink="#inhoud" />
       <Header />
       <div className="rvo-padding-inline-end--sm rvo-padding-inline-start--sm">
         <MenuBar
@@ -226,11 +234,11 @@ const PandToevoegen = () => {
           division={isDesktop ? '1fr 3fr' : undefined}
           className="rvo-padding-inline-start--md rvo-padding-inline-end--md"
         >
-          <aside>
+          <aside id="stappen" tabIndex={-1}>
             <ProgressTracker steps={progressSteps} />
           </aside>
 
-          <main>
+          <main id="inhoud" tabIndex={-1}>
             <div className="rvo-form">
               <LayoutFlow gap="sm">
                 <div>
@@ -268,35 +276,34 @@ const PandToevoegen = () => {
                       <FormField label="Land" warningText="Alleen gebouwen in Nederland komen in aanmerking.">
                         <FormField.Text disabled={true} value="Nederland" />
                       </FormField>
-                      <FormField id="straatnaam" label="Straatnaam" errorText={errors.straatnaam?.fieldText}>
+                      <FormField id="postcode" label="Postcode" errorText={errors.postcode?.fieldText}>
                         <FormField.Text
-                          value={straatnaam}
-                          onChange={(e) => setStraatnaam(e.target.value)}
-                          invalid={!!errors.straatnaam}
+                          sizeInput="sm"
+                          maxLength={7}
+                          value={postcode}
+                          onChange={(e) => {
+                            setPostcode(e.target.value);
+                            fillAdres(e.target.value, huisnummer);
+                          }}
+                          invalid={!!errors.postcode}
                         />
                       </FormField>
                       <FormField id="huisnummer" label="Huisnummer" errorText={errors.huisnummer?.fieldText}>
                         <FormField.Text
                           sizeInput="sm"
                           value={huisnummer}
-                          onChange={(e) => setHuisnummer(e.target.value)}
+                          onChange={(e) => {
+                            setHuisnummer(e.target.value);
+                            fillAdres(postcode, e.target.value);
+                          }}
                           invalid={!!errors.huisnummer}
                         />
                       </FormField>
-                      <FormField id="postcode" label="Postcode" errorText={errors.postcode?.fieldText}>
-                        <FormField.Text
-                          sizeInput="sm"
-                          value={postcode}
-                          onChange={(e) => setPostcode(e.target.value)}
-                          invalid={!!errors.postcode}
-                        />
+                      <FormField id="straatnaam" label="Straatnaam" helperText={straatnaam ? AUTO : AUTO_LEEG}>
+                        <FormField.Text value={straatnaam} disabled={true} />
                       </FormField>
-                      <FormField id="plaatsnaam" label="Plaatsnaam" errorText={errors.plaatsnaam?.fieldText}>
-                        <FormField.Text
-                          value={plaatsnaam}
-                          onChange={(e) => setPlaatsnaam(e.target.value)}
-                          invalid={!!errors.plaatsnaam}
-                        />
+                      <FormField id="plaatsnaam" label="Plaatsnaam" helperText={plaatsnaam ? AUTO : AUTO_LEEG}>
+                        <FormField.Text value={plaatsnaam} disabled={true} />
                       </FormField>
                     </Fieldset>
 
@@ -323,14 +330,17 @@ const PandToevoegen = () => {
                         </div>
                         <FormField
                           id="dakoppervlak"
-                          label="Dakoppervlak (m²)"
+                          label="Dakoppervlak"
                           helperText="Het beschikbare dakoppervlak waarop de bijenkasten worden geplaatst."
                           errorText={errors.dakoppervlak?.fieldText}
                         >
                           <FormField.Text
                             sizeInput="sm"
+                            inputMode="decimal"
+                            autoComplete="off"
+                            suffix="m²"
                             value={dakoppervlak}
-                            onChange={(e) => setDakoppervlak(e.target.value)}
+                            onChange={(e) => setDakoppervlak(toNumericInput(e.target.value))}
                             invalid={!!errors.dakoppervlak}
                           />
                         </FormField>

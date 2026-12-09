@@ -6,8 +6,7 @@ import { getPanden } from './pandenStorage';
 import { getProject } from './projectStorage';
 import { useDemoControls } from './useDemoControls';
 
-const URL_PROJECTGEGEVENS =
-  'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
+const URL_GEGEVENS = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story';
 const URL_PANDEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-panden--default&viewMode=story';
 const URL_DOCUMENTEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-documenten--default&viewMode=story';
 const URL_CONTROLEREN =
@@ -15,7 +14,7 @@ const URL_CONTROLEREN =
 
 const getLastActiveUrl = (): string => {
   const project = getProject();
-  if (!project) return URL_PROJECTGEGEVENS;
+  if (!project) return URL_GEGEVENS;
   if (getPanden().length === 0) return URL_PANDEN;
   if (getBijenkasten().length === 0) return URL_PANDEN;
   if (getOffertes().length === 0 || getTekeningen().length === 0) return URL_DOCUMENTEN;
@@ -74,46 +73,6 @@ const VoordatUBegint = () => {
 
           <LayoutFlow gap="sm">
             <Heading type="h3" noMargins={true}>
-              Controleer uw gegevens
-            </Heading>
-            <p className="rvo-paragraph rvo-paragraph--no-spacing">
-              Omdat u bent ingelogd, hebben wij de volgende gegevens al van u. Kloppen deze niet meer? Wijzig ze dan
-              voordat u begint met aanvragen.
-            </p>
-            <dl className="rvo-data-list">
-              <dt>Bedrijfsnaam</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>Powerbod B.V.</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-              <dt>Adres</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>Energieweg 42, 2909 LV Rotterdam</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-              <dt>KVK-nummer</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>63847291</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-              <dt>IBAN rekeningnummer</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>NL91 ABNA 0417 1643 00</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-            </dl>
-          </LayoutFlow>
-
-          <LayoutFlow gap="sm">
-            <Heading type="h3" noMargins={true}>
               Voorbereidingen
             </Heading>
             <p className="rvo-paragraph rvo-paragraph--no-spacing">Zet deze stappen voordat u start met de aanvraag:</p>
@@ -154,13 +113,16 @@ const VoordatUBegint = () => {
                 </a>
                 .
               </li>
-              <li>Zorg dat u de offerte en tekeningen als PDF-bestand bij de hand heeft om te uploaden.</li>
+              <li>
+                Zorg dat u de offerte en tekeningen als PDF-, JPG-, PNG- of GIF-bestand bij de hand heeft om te
+                uploaden.
+              </li>
             </ol>
           </LayoutFlow>
 
           <div className="rvo-action-group">
             <Link
-              href="iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story"
+              href="iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story"
               callToAction={true}
             >
               Start aanvraag

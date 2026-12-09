@@ -14,6 +14,7 @@ import {
   MaxWidthLayout,
   MenuBar,
   ProgressTracker,
+  SkipLink,
 } from '@nl-rvo/component-library-react';
 import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
 import { ChangeEvent, useEffect, useState } from 'react';
@@ -34,6 +35,7 @@ import { useDemoControls } from './useDemoControls';
 
 const URL_VOORBEREIDING =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-voordat-u-begint-met-aanvragen--default&viewMode=story';
+const URL_GEGEVENS = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story';
 const URL_PROJECTGEGEVENS =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
 const URL_VOORBEELD_PDF = 'bijen-op-het-dak-voorbeeld.pdf';
@@ -60,6 +62,13 @@ const Documenten = () => {
   const projectCompleted = !!getProject();
   const pandenCompleted = getPanden().length > 0 && getBijenkasten().length > 0;
   const progressSteps = [
+    {
+      state: 'completed' as const,
+      label: 'Controleer gegevens',
+      link: URL_GEGEVENS,
+      size: 'md' as const,
+      line: 'straight' as const,
+    },
     {
       state: (projectCompleted ? 'completed' : 'incomplete') as 'completed' | 'incomplete',
       label: 'Projectgegevens',
@@ -139,6 +148,8 @@ const Documenten = () => {
 
   return (
     <body className="rvo-theme rvo-responsive">
+      <SkipLink textContent="Ga naar stappen" anchorLink="#stappen" />
+      <SkipLink textContent="Ga naar inhoud" anchorLink="#inhoud" />
       <Header />
       <div className="rvo-padding-inline-end--sm rvo-padding-inline-start--sm">
         <MenuBar
@@ -163,11 +174,11 @@ const Documenten = () => {
           division={isDesktop ? '1fr 3fr' : undefined}
           className="rvo-padding-inline-start--md rvo-padding-inline-end--md"
         >
-          <aside>
+          <aside id="stappen" tabIndex={-1}>
             <ProgressTracker steps={progressSteps} />
           </aside>
 
-          <main>
+          <main id="inhoud" tabIndex={-1}>
             <LayoutFlow gap="xl">
               <div>
                 <Link href={URL_PANDEN} iconPlacement="left" icon="terug" noUnderline={true}>
@@ -175,7 +186,8 @@ const Documenten = () => {
                 </Link>
                 <Heading type="h1">Documenten</Heading>
                 <p className="rvo-paragraph rvo-paragraph--no-spacing rvo-paragraph--lg">
-                  Upload de benodigde documenten voor uw aanvraag. Elk bestand mag maximaal 10 MB zijn (PDF).
+                  Upload de benodigde documenten voor uw aanvraag. Elk bestand mag maximaal 10 MB zijn (PDF, JPG, PNG of
+                  GIF).
                 </p>
               </div>
 
@@ -231,14 +243,14 @@ const Documenten = () => {
                             type="unordered"
                             bulletType="disc"
                             items={[
-                              'Het bestand is in PDF-formaat en maximaal 10 MB.',
+                              'Het bestand is een PDF, JPG, PNG of GIF en maximaal 10 MB.',
                               'De offerte is opgesteld door een gecertificeerde installateur.',
                               'De offerte bevat een specificatie van de bijenkasten en de plaatsingskosten.',
                             ]}
                           />
                         }
                       >
-                        <FormField.FileInput accept=".pdf" onChange={handleOfferteChange} />
+                        <FormField.FileInput accept=".pdf,.jpg,.jpeg,.png,.gif" onChange={handleOfferteChange} />
                       </FormField>
                       {offertes.length > 0 && (
                         <Link
@@ -326,14 +338,14 @@ const Documenten = () => {
                             type="unordered"
                             bulletType="disc"
                             items={[
-                              'Het bestand is in PDF-formaat en maximaal 10 MB.',
+                              'Het bestand is een PDF, JPG, PNG of GIF en maximaal 10 MB.',
                               'De tekening toont een bovenaanzicht van het dak.',
                               'De locatie van de bijenkasten is duidelijk aangegeven.',
                             ]}
                           />
                         }
                       >
-                        <FormField.FileInput accept=".pdf" onChange={handleTekeningChange} />
+                        <FormField.FileInput accept=".pdf,.jpg,.jpeg,.png,.gif" onChange={handleTekeningChange} />
                       </FormField>
                       {tekeningen.length > 0 && (
                         <Link

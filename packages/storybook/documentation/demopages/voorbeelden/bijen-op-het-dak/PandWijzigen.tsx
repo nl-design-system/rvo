@@ -1,5 +1,6 @@
 import {
   ActionGroup,
+  Alert,
   Button,
   Dialog,
   Fieldset,
@@ -13,11 +14,14 @@ import {
   MaxWidthLayout,
   MenuBar,
   ProgressTracker,
+  SkipLink,
 } from '@nl-rvo/component-library-react';
 import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
-import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { clearEditPandIndex, getEditPandIndex, getPanden, updatePand } from './pandenStorage';
 import { getProject } from './projectStorage';
+import { toNumericInput } from './numericInput';
+import { AUTO, AUTO_LEEG, lookupAdres } from './adresLookup';
 import { useDemoControls } from './useDemoControls';
 import { useFormLeaveGuard } from './useFormLeaveGuard';
 
@@ -26,6 +30,7 @@ const URL_VOORBEREIDING =
 const URL_PANDEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-panden--default&viewMode=story';
 const URL_PAND_WIJZIGEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-pand-wijzigen--default&viewMode=story';
 
+const URL_GEGEVENS = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story';
 const URL_PROJECTGEGEVENS =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
 const URL_DOCUMENTEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-documenten--default&viewMode=story';
@@ -48,8 +53,25 @@ const PandWijzigen = () => {
   const [dakoppervlak, setDakoppervlak] = useState(existingPand?.dakoppervlak ?? '');
   const [bereikbaar, setBereikbaar] = useState(existingPand?.bereikbaar ?? '');
 
+  const [dakoppervlakError, setDakoppervlakError] = useState<string | null>(null);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  const fillAdres = (nextPostcode: string, nextHuisnummer: string) => {
+    const adres = lookupAdres(nextPostcode, nextHuisnummer);
+    if (!adres) return;
+    setStraatnaam(adres.straatnaam);
+    setPlaatsnaam(adres.plaatsnaam);
+  };
+
   const projectCompleted = !!getProject();
   const progressSteps = [
+    {
+      state: 'completed' as const,
+      label: 'Controleer gegevens',
+      link: URL_GEGEVENS,
+      size: 'md' as const,
+      line: 'straight' as const,
+    },
     {
       state: (projectCompleted ? 'completed' : 'incomplete') as 'completed' | 'incomplete',
       label: 'Projectgegevens',
@@ -95,6 +117,18 @@ const PandWijzigen = () => {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const area = Number(dakoppervlak.replace(',', '.'));
+    if (!dakoppervlak.trim()) {
+      setDakoppervlakError('Het veld Dakoppervlak is niet ingevuld, maar wel verplicht. Vul het dakoppervlak in.');
+    } else if (!(area > 0)) {
+      setDakoppervlakError('Vul bij Dakoppervlak een getal in dat groter is dan 0.');
+    } else {
+      setDakoppervlakError(null);
+    }
+    if (!dakoppervlak.trim() || !(area > 0)) {
+      setTimeout(() => errorSummaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+      return;
+    }
     if (editIndex !== null) {
       updatePand(editIndex, { straatnaam, huisnummer, postcode, plaatsnaam, daktype, dakoppervlak, bereikbaar });
       clearEditPandIndex();
@@ -104,6 +138,8 @@ const PandWijzigen = () => {
 
   return (
     <body className="rvo-theme rvo-responsive">
+      <SkipLink textContent="Ga naar stappen" anchorLink="#stappen" />
+      <SkipLink textContent="Ga naar inhoud" anchorLink="#inhoud" />
       <Header />
       <div className="rvo-padding-inline-end--sm rvo-padding-inline-start--sm">
         <MenuBar
@@ -128,11 +164,11 @@ const PandWijzigen = () => {
           division={isDesktop ? '1fr 3fr' : undefined}
           className="rvo-padding-inline-start--md rvo-padding-inline-end--md"
         >
-          <aside>
+          <aside id="stappen" tabIndex={-1}>
             <ProgressTracker steps={progressSteps} />
           </aside>
 
-          <main>
+          <main id="inhoud" tabIndex={-1}>
             <div className="rvo-form">
               <LayoutFlow gap="sm">
                 <div>
@@ -147,25 +183,51 @@ const PandWijzigen = () => {
 
                 <form onSubmit={handleSubmit}>
                   <LayoutFlow gap="xl">
+                    {dakoppervlakError && (
+                      <div ref={errorSummaryRef} tabIndex={-1}>
+                        <Alert kind="error" padding="md">
+                          <strong>Er zijn velden niet of onjuist ingevuld. Herstel dit om door te gaan.</strong>
+                          <ul className="rvo-ul rvo-ul--no-margin rvo-ul--no-padding">
+                            <li>
+                              <a href="#dakoppervlak-label" className="rvo-link rvo-link--donkerblauw">
+                                {dakoppervlakError}
+                              </a>
+                            </li>
+                          </ul>
+                        </Alert>
+                      </div>
+                    )}
+
                     <Fieldset legend="Locatie van het gebouw">
                       <FormField label="Land" warningText="Alleen gebouwen in Nederland komen in aanmerking.">
                         <FormField.Text disabled={true} value="Nederland" />
                       </FormField>
-                      <FormField label="Straatnaam">
-                        <FormField.Text value={straatnaam} onChange={(e) => setStraatnaam(e.target.value)} />
+                      <FormField label="Postcode">
+                        <FormField.Text
+                          sizeInput="sm"
+                          maxLength={7}
+                          value={postcode}
+                          onChange={(e) => {
+                            setPostcode(e.target.value);
+                            fillAdres(e.target.value, huisnummer);
+                          }}
+                        />
                       </FormField>
                       <FormField label="Huisnummer">
                         <FormField.Text
                           sizeInput="sm"
                           value={huisnummer}
-                          onChange={(e) => setHuisnummer(e.target.value)}
+                          onChange={(e) => {
+                            setHuisnummer(e.target.value);
+                            fillAdres(postcode, e.target.value);
+                          }}
                         />
                       </FormField>
-                      <FormField label="Postcode">
-                        <FormField.Text sizeInput="sm" value={postcode} onChange={(e) => setPostcode(e.target.value)} />
+                      <FormField label="Straatnaam" helperText={straatnaam ? AUTO : AUTO_LEEG}>
+                        <FormField.Text value={straatnaam} disabled={true} />
                       </FormField>
-                      <FormField label="Plaatsnaam">
-                        <FormField.Text value={plaatsnaam} onChange={(e) => setPlaatsnaam(e.target.value)} />
+                      <FormField label="Plaatsnaam" helperText={plaatsnaam ? AUTO : AUTO_LEEG}>
+                        <FormField.Text value={plaatsnaam} disabled={true} />
                       </FormField>
                     </Fieldset>
 
@@ -190,10 +252,19 @@ const PandWijzigen = () => {
                           </FormField>
                         </div>
                         <FormField
-                          label="Dakoppervlak (m²)"
+                          id="dakoppervlak"
+                          label="Dakoppervlak"
                           helperText="Het beschikbare dakoppervlak waarop de bijenkasten worden geplaatst."
+                          errorText={dakoppervlakError ?? undefined}
                         >
-                          <FormField.Text value={dakoppervlak} onChange={(e) => setDakoppervlak(e.target.value)} />
+                          <FormField.Text
+                            inputMode="decimal"
+                            autoComplete="off"
+                            suffix="m²"
+                            invalid={!!dakoppervlakError}
+                            value={dakoppervlak}
+                            onChange={(e) => setDakoppervlak(toNumericInput(e.target.value))}
+                          />
                         </FormField>
                         <div
                           onChange={(e: ChangeEvent<HTMLInputElement>) =>

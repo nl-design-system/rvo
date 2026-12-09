@@ -13,17 +13,17 @@ import {
   MaxWidthLayout,
   MenuBar,
   ProgressTracker,
+  SkipLink,
 } from '@nl-rvo/component-library-react';
 import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
 import { useEffect, useState } from 'react';
+import { BijenkastenFormulier } from './BijenkastenFormulier';
 import {
   Bijenkast,
   bijenkastTitle,
   getBijenkasten,
   removeBijenkast,
   removeBijenkastenForPand,
-  saveEditBijenkastIndex,
-  saveTargetPandIndex,
 } from './bijenkastenStorage';
 import { getPanden, Pand, removePand, saveEditPandIndex } from './pandenStorage';
 import { getProject } from './projectStorage';
@@ -32,16 +32,13 @@ import { useDemoControls } from './useDemoControls';
 
 const URL_VOORBEREIDING =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-voordat-u-begint-met-aanvragen--default&viewMode=story';
+const URL_GEGEVENS = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleer-gegevens--default&viewMode=story';
 const URL_PROJECTGEGEVENS =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
 const URL_PANDEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-panden--default&viewMode=story';
 const URL_PAND_TOEVOEGEN =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-pand-toevoegen--default&viewMode=story';
 const URL_PAND_WIJZIGEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-pand-wijzigen--default&viewMode=story';
-const URL_BIJENKAST_TOEVOEGEN =
-  'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-bijenkast-toevoegen--default&viewMode=story';
-const URL_BIJENKAST_WIJZIGEN =
-  'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-bijenkast-wijzigen--default&viewMode=story';
 const URL_DOCUMENTEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-documenten--default&viewMode=story';
 const URL_CONTROLEREN =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleren-en-versturen--default&viewMode=story';
@@ -53,10 +50,18 @@ const PandenOverzicht = () => {
   const [bijenkasten, setBijenkasten] = useState<Bijenkast[]>([]);
   const [dialogOpenIndex, setDialogOpenIndex] = useState<number | null>(null);
   const [bijenkastDialogIndex, setBijenkastDialogIndex] = useState<number | null>(null);
+  const [editing, setEditing] = useState<Record<number, boolean>>({});
   useDialogFocus(dialogOpenIndex !== null || bijenkastDialogIndex !== null);
 
   const projectCompleted = !!getProject();
   const progressSteps = [
+    {
+      state: 'completed' as const,
+      label: 'Controleer gegevens',
+      link: URL_GEGEVENS,
+      size: 'md' as const,
+      line: 'straight' as const,
+    },
     {
       state: (projectCompleted ? 'completed' : 'incomplete') as 'completed' | 'incomplete',
       label: 'Projectgegevens',
@@ -96,6 +101,7 @@ const PandenOverzicht = () => {
     if (dialogOpenIndex !== null) {
       removeBijenkastenForPand(dialogOpenIndex);
       removePand(dialogOpenIndex);
+      setEditing({});
       setPanden(getPanden());
       setBijenkasten(getBijenkasten());
       setDialogOpenIndex(null);
@@ -110,6 +116,11 @@ const PandenOverzicht = () => {
     }
   };
 
+  const finishEditing = (index: number) => {
+    setBijenkasten(getBijenkasten());
+    setEditing((prev) => ({ ...prev, [index]: false }));
+  };
+
   const pandLabel = (pand: Pand) => `${pand.straatnaam} ${pand.huisnummer}, ${pand.plaatsnaam}`;
   const pandBijenkasten = (pandIndex: number) =>
     bijenkasten
@@ -118,6 +129,8 @@ const PandenOverzicht = () => {
 
   return (
     <body className="rvo-theme rvo-responsive">
+      <SkipLink textContent="Ga naar stappen" anchorLink="#stappen" />
+      <SkipLink textContent="Ga naar inhoud" anchorLink="#inhoud" />
       <Header />
       <div className="rvo-padding-inline-end--sm rvo-padding-inline-start--sm">
         <MenuBar
@@ -142,11 +155,11 @@ const PandenOverzicht = () => {
           division={isDesktop ? '1fr 3fr' : undefined}
           className="rvo-padding-inline-start--md rvo-padding-inline-end--md"
         >
-          <aside>
+          <aside id="stappen" tabIndex={-1}>
             <ProgressTracker steps={progressSteps} />
           </aside>
 
-          <main>
+          <main id="inhoud" tabIndex={-1}>
             <LayoutFlow gap="xl">
               <div>
                 <Link href={URL_PROJECTGEGEVENS} iconPlacement="left" icon="terug" noUnderline={true}>
@@ -154,7 +167,8 @@ const PandenOverzicht = () => {
                 </Link>
                 <Heading type="h1">Gebouwen</Heading>
                 <p className="rvo-paragraph rvo-paragraph--no-spacing rvo-paragraph--lg">
-                  Voeg de gebouwen toe waarop u bijenkasten wilt plaatsen. Voeg daarna per gebouw de bijenkasten toe.
+                  Voeg de gebouwen toe waarop u bijenkasten wilt plaatsen. Geef direct na het toevoegen van een gebouw
+                  aan welke typen bijenkasten u daar plaatst.
                 </p>
               </div>
 
@@ -191,47 +205,53 @@ const PandenOverzicht = () => {
                             Bijenkasten
                           </Heading>
 
-                          <LayoutFlow gap="md">
-                            {pandBijenkasten(index).map(({ bijenkast, index: bijenkastIndex }) => (
-                              <div key={bijenkastIndex}>
-                                <Heading type="h4" noMargins={true}>
-                                  {bijenkastTitle(bijenkast.aantalKasten, bijenkast.typeBijenkast)}
-                                </Heading>
-                                <div className="rvo-layout-row rvo-layout-gap--md rvo-margin-block-start--xs">
-                                  <Link
-                                    href={URL_BIJENKAST_WIJZIGEN}
-                                    iconPlacement="left"
-                                    icon="bewerken"
-                                    noUnderline={true}
-                                    onClick={() => saveEditBijenkastIndex(bijenkastIndex)}
-                                  >
-                                    Wijzig bijenkast
-                                  </Link>
-                                  <Button
-                                    kind="warning-subtle"
-                                    size="sm"
-                                    icon="verwijderen"
-                                    iconPlacement="left"
-                                    onClick={() => setBijenkastDialogIndex(bijenkastIndex)}
-                                  >
-                                    Verwijder bijenkast
-                                  </Button>
+                          {pandBijenkasten(index).length === 0 || editing[index] ? (
+                            <BijenkastenFormulier
+                              pandIndex={index}
+                              bijenkasten={pandBijenkasten(index).map(({ bijenkast }) => bijenkast)}
+                              onSaved={() => finishEditing(index)}
+                              onCancel={
+                                pandBijenkasten(index).length > 0
+                                  ? () => setEditing((prev) => ({ ...prev, [index]: false }))
+                                  : undefined
+                              }
+                            />
+                          ) : (
+                            <LayoutFlow gap="md">
+                              {pandBijenkasten(index).map(({ bijenkast, index: bijenkastIndex }) => (
+                                <div key={bijenkastIndex}>
+                                  <Heading type="h4" noMargins={true}>
+                                    {bijenkastTitle(bijenkast.aantalKasten, bijenkast.typeBijenkast)}
+                                  </Heading>
+                                  <p className="rvo-paragraph rvo-paragraph--no-spacing">
+                                    Oppervlakte: {bijenkast.oppervlakte} m²
+                                  </p>
+                                  <div className="rvo-margin-block-start--xs">
+                                    <Button
+                                      kind="warning-subtle"
+                                      size="sm"
+                                      icon="verwijderen"
+                                      iconPlacement="left"
+                                      onClick={() => setBijenkastDialogIndex(bijenkastIndex)}
+                                    >
+                                      Verwijder bijenkast
+                                    </Button>
+                                  </div>
                                 </div>
+                              ))}
+                              <div>
+                                <Button
+                                  kind="secondary"
+                                  size="sm"
+                                  icon="bewerken"
+                                  iconPlacement="left"
+                                  onClick={() => setEditing((prev) => ({ ...prev, [index]: true }))}
+                                >
+                                  Wijzig bijenkasten
+                                </Button>
                               </div>
-                            ))}
-                            <div>
-                              <Link
-                                href={URL_BIJENKAST_TOEVOEGEN}
-                                callToAction={true}
-                                outline={true}
-                                iconPlacement="left"
-                                icon="plus"
-                                onClick={() => saveTargetPandIndex(index)}
-                              >
-                                Voeg een bijenkast toe
-                              </Link>
-                            </div>
-                          </LayoutFlow>
+                            </LayoutFlow>
+                          )}
                         </LayoutFlow>
                       </Card>
                     </LayoutFlow>
