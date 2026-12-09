@@ -35,13 +35,28 @@ export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
   line,
   size,
   label,
+  statusLabel,
   link,
   onClick,
 }: IProgressTrackerStepProps) => {
+  const defaultStatusLabels: Partial<Record<IProgressTrackerStepProps['state'], string>> = {
+    completed: 'afgerond',
+    incomplete: 'nog open',
+    doing: 'huidige stap',
+  };
+  const status = statusLabel ?? defaultStatusLabels[state];
+
   let labelMarkup: string | React.ReactNode = label;
   if (state === 'incomplete' || state === 'doing' || state === 'completed') {
     labelMarkup = (
-      <Link href={link} className="rvo-progress-tracker__step-link" noUnderline onClick={onClick}>
+      <Link
+        href={link}
+        className="rvo-progress-tracker__step-link"
+        noUnderline
+        onClick={onClick}
+        aria-label={status ? `${label}, ${status}` : undefined}
+        aria-current={state === 'doing' ? 'step' : undefined}
+      >
         {label}
       </Link>
     );
@@ -61,7 +76,7 @@ export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
   }
 
   return (
-    <div
+    <li
       className={clsx(
         'rvo-progress-tracker__step',
         `rvo-progress-tracker__step--${line !== 'substep-start' ? size : 'md'}`,
@@ -72,7 +87,7 @@ export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
       )}
     >
       {labelMarkup}
-    </div>
+    </li>
   );
 };
 

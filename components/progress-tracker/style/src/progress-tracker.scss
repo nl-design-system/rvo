@@ -3,10 +3,14 @@
  * Copyright (c) 2021 Community for NL Design System
  */
 .rvo-progress-tracker {
+  list-style: none;
+  margin-block: 0;
   max-inline-size: var(--rvo-progress-tracker-max-width);
+  padding-inline-start: 0;
 }
 
 .rvo-progress-tracker__step {
+  list-style: none;
   min-block-size: var(--rvo-progress-tracker-step-height);
   padding-inline-start: var(--rvo-progress-tracker-step-label-padding);
   position: relative;
