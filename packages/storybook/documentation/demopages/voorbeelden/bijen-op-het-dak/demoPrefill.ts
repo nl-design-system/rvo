@@ -4,13 +4,21 @@ const BIJENKASTEN_KEY = 'bijen-op-het-dak-bijenkasten';
 const OFFERTES_KEY = 'bijen-op-het-dak-offertes';
 const TEKENINGEN_KEY = 'bijen-op-het-dak-tekeningen';
 
+// Eight weeks from now, so the demo start date is always after the 6 week assessment period.
+const getDemoStartdatum = (): string => {
+  const date = new Date();
+  date.setDate(date.getDate() + 56);
+  const pad = (n: number): string => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+};
+
 export const fillDemoData = (): void => {
   sessionStorage.setItem(
     PROJECT_KEY,
     JSON.stringify({
       naam: 'Bijenproject Energieweg',
       omschrijving: 'Plaatsing van bijenkasten op het dak van ons bedrijfsgebouw aan de Energieweg in Rotterdam.',
-      startdatum: '2026-03-01',
+      startdatum: getDemoStartdatum(),
     }),
   );
 
@@ -22,18 +30,18 @@ export const fillDemoData = (): void => {
         huisnummer: '42',
         postcode: '2909 LV',
         plaatsnaam: 'Rotterdam',
-        daktype: 'Plat dak',
+        daktype: 'plat',
         dakoppervlak: '250',
-        bereikbaar: 'Ja',
+        bereikbaar: 'ja',
       },
       {
         straatnaam: 'Havenstraat',
         huisnummer: '8',
         postcode: '2909 BL',
         plaatsnaam: 'Rotterdam',
-        daktype: 'Plat dak',
+        daktype: 'plat',
         dakoppervlak: '180',
-        bereikbaar: 'Ja',
+        bereikbaar: 'ja',
       },
     ]),
   );
@@ -44,17 +52,20 @@ export const fillDemoData = (): void => {
       {
         pandIndex: 0,
         aantalKasten: '3',
-        typeBijenkast: 'Langstroth kast',
+        typeBijenkast: 'langstroth',
+        oppervlakte: '6',
       },
       {
         pandIndex: 0,
         aantalKasten: '2',
-        typeBijenkast: 'Warré kast',
+        typeBijenkast: 'warre',
+        oppervlakte: '4',
       },
       {
         pandIndex: 1,
         aantalKasten: '4',
-        typeBijenkast: 'Langstroth kast',
+        typeBijenkast: 'langstroth',
+        oppervlakte: '8',
       },
     ]),
   );
