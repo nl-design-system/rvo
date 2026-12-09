@@ -1,6 +1,7 @@
 export interface Bijenkast {
   pandIndex: number;
   aantalKasten: string;
+  /** Type id: langstroth, warre or topbar. */
   typeBijenkast: string;
   oppervlakte: string;
 }
@@ -33,6 +34,3 @@ export const removeBijenkastenForPand = (deletedPandIndex: number): void => {
     .map((b) => (b.pandIndex > deletedPandIndex ? { ...b, pandIndex: b.pandIndex - 1 } : b));
   sessionStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 };
-
-export const bijenkastTitle = (aantalKasten: string, typeBijenkast: string): string =>
-  `${aantalKasten} ${Number(aantalKasten) === 1 ? typeBijenkast : typeBijenkast.replace(/kast$/, 'kasten')}`;

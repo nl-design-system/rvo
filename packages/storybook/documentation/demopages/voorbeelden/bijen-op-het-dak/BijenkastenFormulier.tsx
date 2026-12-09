@@ -10,12 +10,9 @@ import {
 } from '@nl-rvo/component-library-react';
 import { FormEvent, useRef, useState } from 'react';
 import { Bijenkast, setBijenkastenForPand } from './bijenkastenStorage';
+import type { Vertalingen } from './taal/nl';
 
-export const BIJENKAST_TYPEN = [
-  { id: 'langstroth', label: 'Langstroth kast' },
-  { id: 'warre', label: 'Warré kast' },
-  { id: 'topbar', label: 'Top-bar kast' },
-];
+export const BIJENKAST_TYPEN = ['langstroth', 'warre', 'topbar'];
 
 interface TypeState {
   checked: boolean;
@@ -24,6 +21,7 @@ interface TypeState {
 }
 
 interface IBijenkastenFormulierProps {
+  t: Vertalingen;
   pandIndex: number;
   bijenkasten: Bijenkast[];
   onSaved: () => void;
@@ -38,13 +36,14 @@ interface FormError {
 
 const toNumber = (value: string): number => Number(value.trim().replace(',', '.'));
 
-export const BijenkastenFormulier = ({ pandIndex, bijenkasten, onSaved, onCancel }: IBijenkastenFormulierProps) => {
+export const BijenkastenFormulier = ({ t, pandIndex, bijenkasten, onSaved, onCancel }: IBijenkastenFormulierProps) => {
+  const tekst = t.bijenkastenFormulier;
   const [state, setState] = useState<Record<string, TypeState>>(() =>
     Object.fromEntries(
       BIJENKAST_TYPEN.map((type) => {
-        const existing = bijenkasten.find((b) => b.typeBijenkast === type.label);
+        const existing = bijenkasten.find((b) => b.typeBijenkast === type);
         return [
-          type.id,
+          type,
           {
             checked: !!existing,
             aantalKasten: existing?.aantalKasten ?? '',
@@ -65,32 +64,29 @@ export const BijenkastenFormulier = ({ pandIndex, bijenkasten, onSaved, onCancel
 
   const validate = (): FormError[] => {
     const found: FormError[] = [];
-    const checkedTypes = BIJENKAST_TYPEN.filter((type) => state[type.id].checked);
+    const checkedTypes = BIJENKAST_TYPEN.filter((type) => state[type].checked);
 
     if (checkedTypes.length === 0) {
-      found.push({
-        id: 'typen',
-        anchor: `${prefix}-typen-label`,
-        message: 'Kies minimaal één type bijenkast.',
-      });
+      found.push({ id: 'typen', anchor: `${prefix}-typen-label`, message: tekst.geenType });
     }
 
     checkedTypes.forEach((type) => {
-      const { aantalKasten, oppervlakte } = state[type.id];
+      const { aantalKasten, oppervlakte } = state[type];
+      const naam = t.bijenkastTypen[type].een;
       const aantal = toNumber(aantalKasten);
       if (!aantalKasten.trim() || !Number.isInteger(aantal) || aantal < 1) {
         found.push({
-          id: `${type.id}-aantal`,
-          anchor: `${prefix}-${type.id}-aantal-label`,
-          message: `Vul bij ${type.label} het aantal bijenkasten in (minimaal 1).`,
+          id: `${type}-aantal`,
+          anchor: `${prefix}-${type}-aantal-label`,
+          message: tekst.aantalFout(naam),
         });
       }
       const m2 = toNumber(oppervlakte);
       if (!oppervlakte.trim() || isNaN(m2) || m2 <= 0) {
         found.push({
-          id: `${type.id}-oppervlakte`,
-          anchor: `${prefix}-${type.id}-oppervlakte-label`,
-          message: `Vul bij ${type.label} de oppervlakte in m² in (meer dan 0).`,
+          id: `${type}-oppervlakte`,
+          anchor: `${prefix}-${type}-oppervlakte-label`,
+          message: tekst.oppervlakteFout(naam),
         });
       }
     });
@@ -108,11 +104,11 @@ export const BijenkastenFormulier = ({ pandIndex, bijenkasten, onSaved, onCancel
     }
     setBijenkastenForPand(
       pandIndex,
-      BIJENKAST_TYPEN.filter((type) => state[type.id].checked).map((type) => ({
+      BIJENKAST_TYPEN.filter((type) => state[type].checked).map((type) => ({
         pandIndex,
-        typeBijenkast: type.label,
-        aantalKasten: String(toNumber(state[type.id].aantalKasten)),
-        oppervlakte: state[type.id].oppervlakte.trim(),
+        typeBijenkast: type,
+        aantalKasten: String(toNumber(state[type].aantalKasten)),
+        oppervlakte: state[type].oppervlakte.trim(),
       })),
     );
     onSaved();
@@ -124,7 +120,7 @@ export const BijenkastenFormulier = ({ pandIndex, bijenkasten, onSaved, onCancel
         {errors.length > 0 && (
           <div ref={errorSummaryRef} tabIndex={-1}>
             <Alert kind="error" padding="md">
-              <strong>Er zijn velden niet of onjuist ingevuld. Herstel dit om door te gaan.</strong>
+              <strong>{t.foutOverzicht}</strong>
               <ul className="rvo-ul rvo-ul--no-margin rvo-ul--no-padding">
                 {errors.map((error) => (
                   <li key={error.id}>
@@ -140,58 +136,44 @@ export const BijenkastenFormulier = ({ pandIndex, bijenkasten, onSaved, onCancel
 
         <FormField
           id={`${prefix}-typen`}
-          label="Welke typen bijenkasten plaatst u op dit gebouw?"
-          expandableHelperText={{ title: 'Wat zijn de typen bijenkasten?' }}
-          helperText={
-            <List
-              type="unordered"
-              bulletType="disc"
-              items={[
-                'Langstroth kast: een stapelbare kast met losse, rechthoekige raamkaders waaraan de bijen hun raat bouwen. Dit is wereldwijd het meest gebruikte type.',
-                'Warré kast: een verticale kast van kleine, vierkante kasten die op elkaar staan. Bijen bouwen hun raat naar beneden en nieuwe kasten voegt u onderaan toe.',
-                'Top-bar kast: een lage, horizontale kast met losse houten lamellen (top-bars) bovenin. Bijen bouwen hun raat vrij hangend aan deze lamellen.',
-              ]}
-            />
-          }
+          label={tekst.vraag}
+          expandableHelperText={{ title: tekst.uitleg }}
+          helperText={<List type="unordered" bulletType="disc" items={tekst.uitlegItems} />}
           errorText={errorFor('typen')}
         >
           <div className="rvo-layout-column rvo-layout-gap--md">
             {BIJENKAST_TYPEN.map((type) => (
               <Checkbox
-                key={type.id}
-                id={`${prefix}-${type.id}`}
+                key={type}
+                id={`${prefix}-${type}`}
                 name={`${prefix}-typen`}
-                label={type.label}
-                checked={state[type.id].checked}
+                label={t.bijenkastTypen[type].een}
+                checked={state[type].checked}
                 invalid={!!errorFor('typen')}
-                onChange={(e) => update(type.id, { checked: e.target.checked })}
+                onChange={(e) => update(type, { checked: e.target.checked })}
               />
             ))}
           </div>
         </FormField>
 
-        {BIJENKAST_TYPEN.filter((type) => state[type.id].checked).map((type) => (
-          <Fieldset key={type.id} legend={type.label}>
+        {BIJENKAST_TYPEN.filter((type) => state[type].checked).map((type) => (
+          <Fieldset key={type} legend={t.bijenkastTypen[type].een}>
             <div className="rvo-layout-column rvo-layout-gap--xl">
-              <FormField
-                id={`${prefix}-${type.id}-aantal`}
-                label="Aantal bijenkasten"
-                errorText={errorFor(`${type.id}-aantal`)}
-              >
+              <FormField id={`${prefix}-${type}-aantal`} label={tekst.aantal} errorText={errorFor(`${type}-aantal`)}>
                 <FormField.Text
                   type="text"
                   inputMode="numeric"
                   autoComplete="off"
                   sizeInput="xs"
-                  value={state[type.id].aantalKasten}
-                  onChange={(e) => update(type.id, { aantalKasten: e.target.value.replace(/\D/g, '') })}
-                  invalid={!!errorFor(`${type.id}-aantal`)}
+                  value={state[type].aantalKasten}
+                  onChange={(e) => update(type, { aantalKasten: e.target.value.replace(/\D/g, '') })}
+                  invalid={!!errorFor(`${type}-aantal`)}
                 />
               </FormField>
               <FormField
-                id={`${prefix}-${type.id}-oppervlakte`}
-                label="Oppervlakte"
-                errorText={errorFor(`${type.id}-oppervlakte`)}
+                id={`${prefix}-${type}-oppervlakte`}
+                label={tekst.oppervlakte}
+                errorText={errorFor(`${type}-oppervlakte`)}
               >
                 <FormField.Text
                   type="text"
@@ -199,9 +181,9 @@ export const BijenkastenFormulier = ({ pandIndex, bijenkasten, onSaved, onCancel
                   suffix="m²"
                   autoComplete="off"
                   sizeInput="xs"
-                  value={state[type.id].oppervlakte}
-                  onChange={(e) => update(type.id, { oppervlakte: e.target.value.replace(/[^\d,]/g, '') })}
-                  invalid={!!errorFor(`${type.id}-oppervlakte`)}
+                  value={state[type].oppervlakte}
+                  onChange={(e) => update(type, { oppervlakte: e.target.value.replace(/[^\d,]/g, '') })}
+                  invalid={!!errorFor(`${type}-oppervlakte`)}
                 />
               </FormField>
             </div>
@@ -210,11 +192,11 @@ export const BijenkastenFormulier = ({ pandIndex, bijenkasten, onSaved, onCancel
 
         <ActionGroup>
           <Button kind="primary" size="md" type="submit">
-            Bijenkasten opslaan
+            {tekst.opslaan}
           </Button>
           {onCancel && (
             <Button kind="secondary" size="md" type="button" onClick={onCancel}>
-              Annuleren
+              {tekst.annuleren}
             </Button>
           )}
         </ActionGroup>
