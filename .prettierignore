@@ -22,6 +22,7 @@ yarn.lock
 
 # Ignore generated files from packages
 .docusaurus
+.astro
 
 # Playwright MCP snapshots
 .playwright-mcp
