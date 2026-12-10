@@ -9,6 +9,12 @@ slug: /loader
 
 import { Loader } from "@nl-rvo/component-library-react";
 import ComponentExample from "@site/src/components/ComponentExample";
+import Intro from "@components/loader/docs/intro.mdx";
+import Usage from "@components/loader/docs/documentation.mdx";
+
+<Intro />
+
+### Voorbeeld
 
 ## Standard component:
 
@@ -71,9 +77,6 @@ return (
 </ComponentExample>
 ); })()}
 
-## Richtlijnen
+## Documentatie
 
-- Toon altijd een 'loader' bij belangrijke 'verzend'-momenten.
-- Informeer de gebruiker tijdens het tonen van de 'loader' wat er gebeurt.
-- Duurt het laden langer dan 30 seconden laat dan een foutmelding zien en een knop om het opnieuw te proberen.
-- Toon de knoppen alleen als er ook een statusbericht zichtbaar is. Zonder bericht weet de gebruiker niet waarom hij een knop krijgt.
+<Usage />

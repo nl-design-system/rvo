@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { fillDemoData } from './demoPrefill';
+import { getTaal, Taal, wisselTaal } from './taal/taal';
 
 const URL_VOORBEREIDING =
   'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-voordat-u-begint-met-aanvragen--default&viewMode=story';
@@ -13,8 +14,14 @@ export const useDemoControls = () => {
         history.replaceState(null, '', window.location.pathname + window.location.search);
         fillDemoData();
         window.location.href = URL_PROJECTGEGEVENS;
+      } else if (window.location.hash === '#taal') {
+        wisselTaal();
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        window.location.reload();
       } else if (window.location.hash === '#reset') {
+        const taal: Taal = getTaal();
         sessionStorage.clear();
+        if (taal === 'en') wisselTaal();
         history.replaceState(null, '', window.location.pathname + window.location.search);
         window.location.href = URL_VOORBEREIDING;
       }

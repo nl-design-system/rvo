@@ -1,21 +1,18 @@
-import { Alert, Footer, Header, Heading, LayoutFlow, Link, MenuBar } from '@nl-rvo/component-library-react';
-import { defaultSecondaryFooterItems } from '../../common/defaultSecondaryFooterItems';
+import { Alert, Heading, LayoutFlow, Link } from '@nl-rvo/component-library-react';
 import { getBijenkasten } from './bijenkastenStorage';
 import { getOffertes, getTekeningen } from './documentenStorage';
+import { Paginakop, Paginavoet } from './Gemeenschappelijk';
 import { getPanden } from './pandenStorage';
 import { getProject } from './projectStorage';
+import { useTaal } from './taal/taal';
 import { useDemoControls } from './useDemoControls';
+import { URL_CONTROLEREN, URL_DOCUMENTEN, URL_GEGEVENS, URL_PANDEN } from './urls';
 
-const URL_PROJECTGEGEVENS =
-  'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story';
-const URL_PANDEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-panden--default&viewMode=story';
-const URL_DOCUMENTEN = 'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-documenten--default&viewMode=story';
-const URL_CONTROLEREN =
-  'iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-controleren-en-versturen--default&viewMode=story';
+const SUBSIDIEPAGINA = 'iframe.html?args=&id=pagina-s-voorbeelden-www-subsidiepagina--default&viewMode=story';
 
 const getLastActiveUrl = (): string => {
   const project = getProject();
-  if (!project) return URL_PROJECTGEGEVENS;
+  if (!project) return URL_GEGEVENS;
   if (getPanden().length === 0) return URL_PANDEN;
   if (getBijenkasten().length === 0) return URL_PANDEN;
   if (getOffertes().length === 0 || getTekeningen().length === 0) return URL_DOCUMENTEN;
@@ -24,159 +21,79 @@ const getLastActiveUrl = (): string => {
 
 const VoordatUBegint = () => {
   useDemoControls();
+  const { t } = useTaal();
+  const tekst = t.voordatUBegint;
 
   const project = getProject();
   const hasExistingData = !!project || getPanden().length > 0 || getBijenkasten().length > 0;
 
+  const externeLink = (anker: string, label: string) => (
+    <a href={`${SUBSIDIEPAGINA}#${anker}`} className="rvo-link" target="_blank" rel="noopener noreferrer">
+      {label}
+    </a>
+  );
+
   return (
     <body className="rvo-theme rvo-responsive">
-      <Header />
-      <div className="rvo-padding-inline-end--sm rvo-padding-inline-start--sm">
-        <MenuBar
-          items={[
-            { label: 'Bijen op het dak subsidie (FSSBD)', link: '#' },
-            { align: 'right', label: 'Hulp & Contact', link: '#' },
-            { align: 'right', label: 'English', icon: 'wereldbol', link: '#' },
-            { align: 'right', label: 'Marja de Bie', link: '#', icon: 'user' },
-          ]}
-          size="lg"
-          useIcons={true}
-          iconPlacement="before"
-          maxWidth="md"
-          horizontalRule={true}
-        />
-      </div>
+      <Paginakop t={t} voorbereidingUrl="#" skipLinks={false} />
 
       <main className="rvo-max-width-layout rvo-max-width-layout--sm rvo-max-width-layout-inline-padding--md rvo-padding-block-end--3xl rvo-padding-block-start--2xl">
         <LayoutFlow gap="xl">
           {hasExistingData && (
             <Alert kind="warning" padding="md">
-              U heeft een nog niet verzonden formulier voor het aanvragen van de Bijen op het dak subsidie (FSSBD)
-              openstaan.{' '}
+              {tekst.openstaandFormulier}{' '}
               <a href={getLastActiveUrl()} className="rvo-link rvo-link--donkerblauw">
-                Ga verder
+                {tekst.gaVerder}
               </a>
             </Alert>
           )}
 
           <LayoutFlow gap="xs">
             <Heading type="h1" noMargins={true}>
-              Bijen op het dak subsidie (FSSBD)
+              {t.titel}
             </Heading>
             <Heading type="h2" noMargins={true}>
-              Voordat u begint met aanvragen
+              {tekst.kop}
             </Heading>
             <p className="rvo-paragraph rvo-paragraph--no-spacing rvo-paragraph--zwart rvo-paragraph--lg rvo-text--bold">
-              Een goede voorbereiding maakt uw aanvraag sneller en makkelijker. Zorg dat u alle benodigde informatie bij
-              de hand heeft voordat u begint. Zo voorkomt u dat u de aanvraag tussentijds moet onderbreken.
+              {tekst.intro}
             </p>
           </LayoutFlow>
 
           <LayoutFlow gap="sm">
             <Heading type="h3" noMargins={true}>
-              Controleer uw gegevens
+              {tekst.voorbereidingen}
             </Heading>
-            <p className="rvo-paragraph rvo-paragraph--no-spacing">
-              Omdat u bent ingelogd, hebben wij de volgende gegevens al van u. Kloppen deze niet meer? Wijzig ze dan
-              voordat u begint met aanvragen.
-            </p>
-            <dl className="rvo-data-list">
-              <dt>Bedrijfsnaam</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>Powerbod B.V.</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-              <dt>Adres</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>Energieweg 42, 2909 LV Rotterdam</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-              <dt>KVK-nummer</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>63847291</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-              <dt>IBAN rekeningnummer</dt>
-              <dd className="rvo-layout-column rvo-layout-gap--2xs">
-                <span>NL91 ABNA 0417 1643 00</span>
-                <Link href="#" iconPlacement="left" icon="bewerken" noUnderline={true}>
-                  Wijzigen
-                </Link>
-              </dd>
-            </dl>
-          </LayoutFlow>
-
-          <LayoutFlow gap="sm">
-            <Heading type="h3" noMargins={true}>
-              Voorbereidingen
-            </Heading>
-            <p className="rvo-paragraph rvo-paragraph--no-spacing">Zet deze stappen voordat u start met de aanvraag:</p>
+            <p className="rvo-paragraph rvo-paragraph--no-spacing">{tekst.voorbereidingenIntro}</p>
             <ol className="rvo-ol rvo-ol--no-margin rvo-ol--no-padding">
               <li>
-                Controleer via de subsidiewijzer op de FSSBD-subsidiepagina{' '}
-                <a
-                  href="iframe.html?args=&id=pagina-s-voorbeelden-www-subsidiepagina--default&viewMode=story#krijgt-u-subsidie"
-                  className="rvo-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  of u in aanmerking komt
-                </a>
-                .
+                {tekst.stap1.voor}
+                {externeLink('krijgt-u-subsidie', tekst.stap1.link)}
+                {tekst.stap1.na}
               </li>
               <li>
-                Controleer of u{' '}
-                <a
-                  href="iframe.html?args=&id=pagina-s-voorbeelden-www-subsidiepagina--default&viewMode=story#voorwaarden"
-                  className="rvo-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  aan alle voorwaarden voldoet
-                </a>
-                .
+                {tekst.stap2.voor}
+                {externeLink('voorwaarden', tekst.stap2.link)}
+                {tekst.stap2.na}
               </li>
               <li>
-                Heeft u alle benodigde onderdelen bij de hand?{' '}
-                <a
-                  href="iframe.html?args=&id=pagina-s-voorbeelden-www-subsidiepagina--default&viewMode=story#uw-aanvraag-voorbereiden"
-                  className="rvo-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Bekijk wat u nodig heeft
-                </a>
-                .
+                {tekst.stap3.voor}
+                {externeLink('uw-aanvraag-voorbereiden', tekst.stap3.link)}
+                {tekst.stap3.na}
               </li>
-              <li>Zorg dat u de offerte en tekeningen als PDF-bestand bij de hand heeft om te uploaden.</li>
+              <li>{tekst.stap4}</li>
             </ol>
           </LayoutFlow>
 
           <div className="rvo-action-group">
-            <Link
-              href="iframe.html?id=pagina-s-voorbeelden-bijen-op-het-dak-projectgegevens--default&viewMode=story"
-              callToAction={true}
-            >
-              Start aanvraag
+            <Link href={URL_GEGEVENS} callToAction={true}>
+              {tekst.start}
             </Link>
           </div>
         </LayoutFlow>
       </main>
 
-      <Footer
-        secondaryMenu={[
-          ...defaultSecondaryFooterItems,
-          { content: 'Demo', link: '#demo' },
-          { content: 'Reset', link: '#reset' },
-        ]}
-        maxWidth="md"
-      />
+      <Paginavoet t={t} />
     </body>
   );
 };
