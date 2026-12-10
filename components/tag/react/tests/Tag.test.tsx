@@ -7,12 +7,10 @@ import { Tag } from '../src/Tag';
 import { describe, it, expect } from 'vitest';
 
 describe('Tag', () => {
-    it('Base Component', () => {
-        render(
-            <Tag data-testid="tag-test">Tag</Tag>
-        );
+  it('Base Component', () => {
+    render(<Tag data-testid="tag-test">Tag</Tag>);
 
-        const element = screen.getByTestId('tag-test');
-        expect(element).toHaveClass('rvo-tag');
-    });
+    const element = screen.getByTestId('tag-test');
+    expect(element).toHaveClass('rvo-tag');
+  });
 });

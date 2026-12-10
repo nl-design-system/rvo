@@ -7,12 +7,14 @@ import { Card } from '../src/Card';
 import { describe, it, expect } from 'vitest';
 
 describe('Card', () => {
-    it('Default Render', () => {
-        render(
-            <Card data-testid="card-test" title="Title">Content</Card>
-        );
+  it('Default Render', () => {
+    render(
+      <Card data-testid="card-test" title="Title">
+        Content
+      </Card>,
+    );
 
-        const element = screen.getByTestId('card-test');
-        expect(element).toHaveClass('rvo-card');
-    });
+    const element = screen.getByTestId('card-test');
+    expect(element).toHaveClass('rvo-card');
+  });
 });

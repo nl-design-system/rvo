@@ -7,12 +7,10 @@ import { Dialog } from '../src/Dialog';
 import { describe, it, expect } from 'vitest';
 
 describe('Dialog', () => {
-    it('Render simple  with 5 children', () => {
-        render(
-            <Dialog data-testid="dialog-test">Dialog Content</Dialog>
-        );
+  it('Render simple  with 5 children', () => {
+    render(<Dialog data-testid="dialog-test">Dialog Content</Dialog>);
 
-        const element = screen.getByTestId('dialog-test');
-        expect(element).toHaveClass('rvo-dialog');
-    });
+    const element = screen.getByTestId('dialog-test');
+    expect(element).toHaveClass('rvo-dialog');
+  });
 });

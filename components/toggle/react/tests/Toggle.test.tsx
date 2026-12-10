@@ -7,12 +7,10 @@ import { Toggle } from '../src/Toggle';
 import { describe, it, expect } from 'vitest';
 
 describe('Toggle', () => {
-    it('Base Component', () => {
-        render(
-            <Toggle data-testid="toggle-test">Toggle</Toggle>
-        );
+  it('Base Component', () => {
+    render(<Toggle data-testid="toggle-test">Toggle</Toggle>);
 
-        const element = screen.getByTestId('toggle-test');
-        expect(element).toHaveClass('rvo-toggle');
-    });
+    const element = screen.getByTestId('toggle-test');
+    expect(element).toHaveClass('rvo-toggle');
+  });
 });

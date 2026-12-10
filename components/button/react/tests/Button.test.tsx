@@ -7,12 +7,10 @@ import { Button } from '../src/Button';
 import { describe, it, expect } from 'vitest';
 
 describe('Button', () => {
-    it('Default Button', () => {
-        render(
-            <Button data-testid="button-test">Button</Button>
-        );
+  it('Default Button', () => {
+    render(<Button data-testid="button-test">Button</Button>);
 
-        const element = screen.getByTestId('button-test');
-        expect(element).toHaveClass('rvo-button');
-    });
+    const element = screen.getByTestId('button-test');
+    expect(element).toHaveClass('rvo-button');
+  });
 });

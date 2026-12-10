@@ -24,10 +24,6 @@
     "sourceMap": true,
     "downlevelIteration": true,
     "importHelpers": true,
-    "target": "ES2015",
-    "module": "es2020",
-    "jsx": "react-jsx",
-    "lib": ["es2020", "dom"],
     "paths": {
       "@components/*": ["components/*"]
     }

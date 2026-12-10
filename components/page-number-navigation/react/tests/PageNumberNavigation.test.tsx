@@ -4,7 +4,7 @@
  */
 import { render, screen } from '@testing-library/react';
 import { PageNumberNavigation } from '../src/PageNumberNavigation';
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect } from 'vitest';
 
 describe('PageNumberNavigation', () => {
   it('renders a nav with the base class, custom className and passes through attributes', () => {

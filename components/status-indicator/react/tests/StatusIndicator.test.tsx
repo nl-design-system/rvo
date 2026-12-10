@@ -7,12 +7,10 @@ import { StatusIndicator } from '../src/StatusIndicator';
 import { describe, it, expect } from 'vitest';
 
 describe('StatusIndicator', () => {
-    it('Green status', () => {
-        render(
-            <StatusIndicator data-testid="status-indicator-test" color={'groen'} />
-        );
+  it('Green status', () => {
+    render(<StatusIndicator data-testid="status-indicator-test" color={'groen'} />);
 
-        const element = screen.getByTestId('status-indicator-test');
-        expect(element).toHaveClass('rvo-status-indicator');
-    });
+    const element = screen.getByTestId('status-indicator-test');
+    expect(element).toHaveClass('rvo-status-indicator');
+  });
 });

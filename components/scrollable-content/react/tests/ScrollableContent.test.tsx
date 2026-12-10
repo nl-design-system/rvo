@@ -7,12 +7,10 @@ import { ScrollableContent } from '../src/ScrollableContent';
 import { describe, it, expect } from 'vitest';
 
 describe('ScrollableContent', () => {
-    it('Render simple  with 5 children', () => {
-        render(
-            <ScrollableContent data-testid="scrollable-content-test">Content</ScrollableContent>
-        );
+  it('Render simple  with 5 children', () => {
+    render(<ScrollableContent data-testid="scrollable-content-test">Content</ScrollableContent>);
 
-        const element = screen.getByTestId('scrollable-content-test');
-        expect(element).toHaveClass('rvo-scrollable-content');
-    });
+    const element = screen.getByTestId('scrollable-content-test');
+    expect(element).toHaveClass('rvo-scrollable-content');
+  });
 });

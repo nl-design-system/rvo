@@ -7,19 +7,19 @@ import { SidebarLayout } from '../src/SidebarLayout';
 import { describe, it, expect } from 'vitest';
 
 describe('SidebarLayout', () => {
-    it('Left sidebar', () => {
-        render(
-            <SidebarLayout
-                data-testid="sidebar-layout-test"
-                sidebarPosition='left'
-                sidebarBackgroundColor={true}
-                sidebarContent='Sidebar'
-            >
-                Content
-            </SidebarLayout>
-        );
+  it('Left sidebar', () => {
+    render(
+      <SidebarLayout
+        data-testid="sidebar-layout-test"
+        sidebarPosition="left"
+        sidebarBackgroundColor={true}
+        sidebarContent="Sidebar"
+      >
+        Content
+      </SidebarLayout>,
+    );
 
-        const element = screen.getByTestId('sidebar-layout-test');
-        expect(element).toHaveClass('rvo-sidebar-layout');
-    });
+    const element = screen.getByTestId('sidebar-layout-test');
+    expect(element).toHaveClass('rvo-sidebar-layout');
+  });
 });

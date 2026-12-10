@@ -7,12 +7,10 @@ import { CounterBadge } from '../src/CounterBadge';
 import { describe, it, expect } from 'vitest';
 
 describe('CounterBadge', () => {
-    it('Count of 5', () => {
-        render(
-            <CounterBadge data-testid="counter-badge-test" count={5} />
-        );
+  it('Count of 5', () => {
+    render(<CounterBadge data-testid="counter-badge-test" count={5} />);
 
-        const element = screen.getByTestId('counter-badge-test');
-        expect(element).toHaveClass('rvo-badge');
-    });
+    const element = screen.getByTestId('counter-badge-test');
+    expect(element).toHaveClass('rvo-badge');
+  });
 });
