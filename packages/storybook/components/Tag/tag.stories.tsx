@@ -1,6 +1,6 @@
 import { Tag } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
-import { iconOptions } from '@nl-rvo/component-library-react';
+import iconNames from '../../reusableData/iconNames.tsx';
 
 export default {
   title: 'Componenten/Tag',
@@ -19,7 +19,7 @@ export default {
     },
     icon: {
       control: { type: 'select' },
-      options: iconOptions,
+      options: iconNames.iconNames,
     },
     isPill: {
       control: 'boolean',

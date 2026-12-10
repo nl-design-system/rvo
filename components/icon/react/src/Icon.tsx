@@ -8,8 +8,6 @@ import React from 'react';
 import '@nl-rvo/css-icon/icon.css';
 import { IIconProps } from './Icon.types';
 
-export const iconColors = ['', 'hemelblauw', 'donkerblauw', 'wit', 'zwart', 'grijs-700', 'lintblauw'];
-
 export const Icon: React.FC<IIconProps & React.HTMLAttributes<HTMLSpanElement>> = ({
   icon,
   size = 'md',

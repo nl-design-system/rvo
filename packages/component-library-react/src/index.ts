@@ -39,7 +39,7 @@ export { Header } from '@nl-rvo/react-header';
 export { Heading } from '@nl-rvo/react-heading';
 export { Hero } from '@nl-rvo/react-hero';
 export { Hr } from '@nl-rvo/react-horizontal-rule';
-export { Icon, iconColors } from '@nl-rvo/react-icon';
+export { Icon } from '@nl-rvo/react-icon';
 export { Image } from '@nl-rvo/react-image';
 export { ItemList } from '@nl-rvo/react-item-list';
 export { LayoutFlow } from '@nl-rvo/react-layout-flow';

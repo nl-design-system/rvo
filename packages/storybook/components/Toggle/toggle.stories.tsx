@@ -1,5 +1,6 @@
-import { Toggle, iconOptions } from '@nl-rvo/component-library-react';
+import { Toggle } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import iconNames from '../../reusableData/iconNames.tsx';
 
 export default {
   title: 'Componenten/Toggle',
@@ -14,7 +15,7 @@ export default {
     },
     icon: {
       control: { type: 'select' },
-      options: iconOptions,
+      options: iconNames.iconNames,
     },
     active: {
       control: 'boolean',

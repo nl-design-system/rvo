@@ -1,7 +1,5 @@
 import iconList from '@nl-rvo/assets/icons/index.js';
 
-export const iconColors = ['', 'hemelblauw', 'donkerblauw', 'wit', 'zwart', 'grijs-700', 'lintblauw'];
-
 const toProperCase = (inputString: string) =>
   inputString
     .replace(/\w\S*/g, (txt: string) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase())
