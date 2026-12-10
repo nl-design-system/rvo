@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconType } from '@nl-rvo/components/icon/react/src';
+import { IconType } from '@nl-rvo/react-icon';
 import { HTMLAttributes } from 'react';
 
 export type LinkStyleProps = {

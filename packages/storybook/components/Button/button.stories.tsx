@@ -1,5 +1,5 @@
 import { Button } from '@nl-rvo/component-library-react';
-import { iconNames as iconOptions } from '@nl-rvo/component-library-react';
+import iconNames from '../../reusableData/iconNames.tsx';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 export default {
@@ -44,12 +44,7 @@ export default {
     },
     icon: {
       control: { type: 'select' },
-      options: iconOptions,
-      table: {
-        type: {
-          summary: 'string',
-        },
-      },
+      options: iconNames.iconNames,
     },
     iconAriaLabel: {
       control: 'text',

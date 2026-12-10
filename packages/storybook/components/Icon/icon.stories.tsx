@@ -1,6 +1,6 @@
 import { Icon } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
-import { iconColors, iconOptions } from '@nl-rvo/component-library-react';
+import iconNames from '../../reusableData/iconNames.tsx';
 
 export default {
   title: 'Componenten/Icon',
@@ -14,14 +14,14 @@ export default {
   argTypes: {
     icon: {
       control: { type: 'select' },
-      options: iconOptions,
+      options: iconNames.iconNames,
     },
     size: {
       options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'],
       control: { type: 'radio' },
     },
     color: {
-      options: iconColors,
+      options: ['', 'hemelblauw', 'donkerblauw', 'wit', 'zwart', 'grijs-700', 'lintblauw'],
       control: { type: 'radio' },
     },
     ariaLabel: {

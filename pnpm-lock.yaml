@@ -330,33 +330,6 @@ importers:
         specifier: 5.96.1
         version: 5.96.1(@swc/core@1.16.18)(esbuild@0.27.7)
 
-  components:
-    devDependencies:
-      '@nl-rvo/assets':
-        specifier: workspace:*
-        version: link:../proprietary/assets
-      '@nl-rvo/component-library-react':
-        specifier: workspace:*
-        version: link:../packages/component-library-react
-      '@nl-rvo/design-tokens':
-        specifier: workspace:*
-        version: link:../proprietary/design-tokens
-      '@nl-rvo/documentation':
-        specifier: workspace:*
-        version: link:../documentation
-      '@nl-rvo/storybook':
-        specifier: workspace:*
-        version: link:../packages/storybook
-      '@types/mdx':
-        specifier: 2.0.11
-        version: 2.0.11
-      clsx:
-        specifier: 2.1.0
-        version: 2.1.0
-      glob:
-        specifier: 13.0.6
-        version: 13.0.6
-
   components/accordion/react:
     dependencies:
       '@nl-rvo/css-accordion':
@@ -807,9 +780,6 @@ importers:
 
   components/icon/react:
     dependencies:
-      '@nl-rvo/assets':
-        specifier: workspace:*
-        version: link:../../../proprietary/assets
       '@nl-rvo/css-icon':
         specifier: workspace:*
         version: link:../style
@@ -849,6 +819,9 @@ importers:
       '@nl-rvo/css-link':
         specifier: workspace:*
         version: link:../style
+      '@nl-rvo/react-icon':
+        specifier: workspace:*
+        version: link:../../icon/react
 
   components/link/style: {}
 
@@ -1506,9 +1479,6 @@ importers:
       '@testing-library/dom':
         specifier: 10.4.0
         version: 10.4.0
-      '@testing-library/jest-dom':
-        specifier: 6.4.2
-        version: 6.4.2(@jest/globals@29.7.0(supports-color@9.4.0))(@types/jest@29.5.12)(jest@29.7.0(@types/node@26.6.11)(babel-plugin-macros@3.1.0)(supports-color@9.4.0))(vitest@5.0.5)
       '@testing-library/user-event':
         specifier: 14.5.2
         version: 14.5.2(@testing-library/dom@10.4.0)
