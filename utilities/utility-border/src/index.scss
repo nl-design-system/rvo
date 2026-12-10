@@ -7,9 +7,7 @@ $rvo-border-radius-corners: start-start, start-end, end-start, end-end;
 @each $name, $value in tokens.$colors {
   /* stylelint-disable scss/dollar-variable-default */
   $rvo-short-name: if(
-    string.index($name, "rvo-color-") ==1,
-    string.slice($name, string.length("rvo-color-") + 1),
-    $name
+    sass(string.index($name, "rvo-color-") ==1): string.slice($name, string.length("rvo-color-") + 1); else: $name
   );
   /* stylelint-enable scss/dollar-variable-default */
 
@@ -30,4 +28,5 @@ $rvo-border-radius-corners: start-start, start-end, end-start, end-end;
     }
   }
 }
+
 /* stylelint-enable custom-property-pattern */
