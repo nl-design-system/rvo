@@ -1,0 +1,58 @@
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ *
+ * Same values as `packages/docusaurus/src/components/ComponentExample/styles.module.css`.
+ */
+
+.component-example {
+  border-color: var(--rvo-color-grijs-200);
+  border-style: solid;
+  border-width: 1px;
+  margin-block-end: var(--rvo-space-xl);
+  inline-size: 100%;
+}
+
+.component-example__preview {
+  border-block-end-color: var(--rvo-color-grijs-200);
+  border-block-end-style: solid;
+  border-block-end-width: 1px;
+  overflow: auto;
+  padding-block: var(--rvo-space-xl);
+  padding-inline: var(--rvo-space-xl);
+}
+
+.component-example__info {
+  padding-block: var(--rvo-space-md);
+  padding-inline: var(--rvo-space-md);
+  position: relative;
+}
+
+.component-example__expandable {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.component-example__code {
+  margin-block-start: var(--rvo-space-md);
+}
+
+.component-example__code pre {
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: var(--rvo-space-lg);
+  white-space: pre-wrap;
+}
+
+.component-example__open-link {
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  position: absolute;
+}
+
+.roos-docs-copy {
+  align-items: center;
+  display: flex;
+  gap: var(--rvo-space-sm);
+  margin-block-start: var(--rvo-space-sm);
+}
