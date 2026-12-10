@@ -1,5 +1,74 @@
 # @nl-rvo/component-library-react
 
+## 8.2.0
+
+### Minor Changes
+
+- 55ed806: feat(menubar): bring back the active state of a menu item
+
+  The menu item for the current page had no visible state since a fix in May 2025, so users could not see where they were. A menu item now accepts `active`. It gets an underline of 1px that becomes 2px on hover and focus, and the link gets `aria-current="page"` so screen readers announce it too. The hover and focus thickness now come from component tokens and the unused `topnav.item.active.font-weight` token is replaced by `topnav.item.active.text-decoration` and `topnav.item.active.text-decoration-thickness`.
+
+### Patch Changes
+
+- 0f6f4bb: style(alert): cap the content of an alert at 608px and centre it
+
+  On a wide screen the lines of text in an alert became too long to read. The icon, text and close button are now centred as one group with a maximum width of 608px, from the new token `--rvo-alert-container-max-inline-size`. The background of the alert still spans the full width, and the `maxWidth` property of the component still sets a different width.
+
+- 6f4a666: style(button): give subtle buttons a white background and rounded corners
+
+  Subtle and warning-subtle buttons had no background, so their rounded corners were not visible and they lost contrast on coloured backgrounds. They now have a white background in every state. The secondary button also keeps its white background on focus instead of turning transparent.
+
+- d98d6a8: fix(form-feedback): keep the icon at the top of a multi-line message
+
+  When a message in a form field ran over multiple lines, the icon was centred vertically next to the text. The icon now stays at the top, with a margin of 4px from the new token `--rvo-form-feedback-icon-margin-block-start`.
+
+- 8283147: fix(list): keep inline content in an icon list item together
+
+  A list item of an unordered list with an icon (`rvo-ul--icon`) was a flex container, so text next to an inline element such as a link was split into separate columns. The list item is now a normal list item with the icon positioned in the padding, so mixed text and inline elements stay in one piece and long lines wrap under the text instead of under the icon. The icon looks the same as before.
+
+- Updated dependencies [55ed806]
+- Updated dependencies [70e6648]
+- Updated dependencies [0f6f4bb]
+- Updated dependencies [6f4a666]
+- Updated dependencies [d98d6a8]
+- Updated dependencies [8283147]
+  - @nl-rvo/react-menubar@1.1.0
+  - @nl-rvo/component-library-css@5.2.0
+  - @nl-rvo/react-form-fieldset@1.1.1
+  - @nl-rvo/react-form-radio-button@1.0.4
+  - @nl-rvo/react-form-select@1.0.3
+  - @nl-rvo/react-form-text-input@1.0.4
+  - @nl-rvo/react-form-textarea@1.0.4
+  - @nl-rvo/react-heading@1.0.4
+  - @nl-rvo/react-icon@1.0.3
+  - @nl-rvo/react-accordion@1.0.5
+  - @nl-rvo/react-alert@1.0.5
+  - @nl-rvo/react-button@1.0.5
+  - @nl-rvo/react-link@1.0.5
+  - @nl-rvo/react-form-feedback@1.0.4
+  - @nl-rvo/react-ordered-unordered-list@1.0.4
+  - @nl-rvo/react-form-field@1.0.6
+  - @nl-rvo/react-form-radio-button-group@1.0.4
+  - @nl-rvo/react-form-autocomplete@1.0.6
+  - @nl-rvo/react-card-experimental@1.0.5
+  - @nl-rvo/react-card@1.0.5
+  - @nl-rvo/react-hero@1.0.4
+  - @nl-rvo/react-breadcrumbs@1.0.5
+  - @nl-rvo/react-checkbox-filter@1.0.6
+  - @nl-rvo/react-expandable-content@1.0.3
+  - @nl-rvo/react-expandable-table@1.0.6
+  - @nl-rvo/react-loader@1.0.5
+  - @nl-rvo/react-tag@1.0.3
+  - @nl-rvo/react-toggle@1.0.4
+  - @nl-rvo/react-action-group@1.0.5
+  - @nl-rvo/react-dialog@1.0.5
+  - @nl-rvo/react-footer@1.0.5
+  - @nl-rvo/react-logo@1.0.5
+  - @nl-rvo/react-page-number-navigation@1.0.5
+  - @nl-rvo/react-progress-tracker@1.0.5
+  - @nl-rvo/react-skip-link@1.0.5
+  - @nl-rvo/react-header@1.0.5
+
 ## 8.1.0
 
 ### Minor Changes

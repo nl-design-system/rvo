@@ -1,5 +1,11 @@
 # `@nl-rvo/css-form-textarea`
 
+## 1.6.3
+
+### Patch Changes
+
+- 70e6648: Change @import to @use for styling from dependencies
+
 ## 1.6.2
 
 ### Patch Changes

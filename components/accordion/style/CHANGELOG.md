@@ -1,5 +1,11 @@
 # `@nl-rvo/css-accordion`
 
+## 1.4.4
+
+### Patch Changes
+
+- 70e6648: Remove css imports from depedencies which are no longer used
+
 ## 1.4.3
 
 ### Patch Changes

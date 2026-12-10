@@ -1,5 +1,11 @@
 # `@nl-rvo/css-link`
 
+## 1.7.4
+
+### Patch Changes
+
+- 70e6648: Remove css imports from depedencies which are no longer used
+
 ## 1.7.3
 
 ### Patch Changes

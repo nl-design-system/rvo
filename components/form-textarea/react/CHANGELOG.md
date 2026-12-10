@@ -1,5 +1,12 @@
 # @nl-rvo/react-form-textarea
 
+## 1.0.4
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-form-textarea@1.6.3
+
 ## 1.0.3
 
 ### Patch Changes

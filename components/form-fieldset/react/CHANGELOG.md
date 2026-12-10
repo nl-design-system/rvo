@@ -1,5 +1,12 @@
 # @nl-rvo/react-form-fieldset
 
+## 1.1.1
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-form-fieldset@1.8.1
+
 ## 1.1.0
 
 ### Minor Changes

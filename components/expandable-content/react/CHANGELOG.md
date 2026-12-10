@@ -1,5 +1,11 @@
 # @nl-rvo/react-expandable-content
 
+## 1.0.3
+
+### Patch Changes
+
+- @nl-rvo/react-icon@1.0.3
+
 ## 1.0.2
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @nl-rvo/react-alert
 
+## 1.0.5
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+- Updated dependencies [0f6f4bb]
+  - @nl-rvo/css-alert@1.7.3
+  - @nl-rvo/react-icon@1.0.3
+  - @nl-rvo/react-button@1.0.5
+
 ## 1.0.4
 
 ### Patch Changes

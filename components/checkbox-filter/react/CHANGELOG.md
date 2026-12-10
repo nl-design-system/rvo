@@ -1,5 +1,13 @@
 # @nl-rvo/react-checkbox-filter
 
+## 1.0.6
+
+### Patch Changes
+
+- @nl-rvo/react-icon@1.0.3
+  - @nl-rvo/react-link@1.0.5
+  - @nl-rvo/react-form-field@1.0.6
+
 ## 1.0.5
 
 ### Patch Changes

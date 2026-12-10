@@ -1,5 +1,12 @@
 # @nl-rvo/react-form-text-input
 
+## 1.0.4
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-form-text-input@1.0.2
+
 ## 1.0.3
 
 ### Patch Changes

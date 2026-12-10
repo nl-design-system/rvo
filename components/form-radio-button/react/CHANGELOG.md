@@ -1,5 +1,12 @@
 # @nl-rvo/react-form-radio-button
 
+## 1.0.4
+
+### Patch Changes
+
+- Updated dependencies [70e6648]
+  - @nl-rvo/css-form-radio-button@1.5.3
+
 ## 1.0.3
 
 ### Patch Changes
