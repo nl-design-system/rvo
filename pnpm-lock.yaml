@@ -15027,8 +15027,8 @@ packages:
     resolution: {integrity: sha512-g9ljZiwki/LfxmQADO3dEY1CbpmXT5Hm2fJ+QaGKwSXUylMybePR7/67YW7jOrrvjEgL1Fmz5kzyAjWVWLlucg==}
     engines: {node: '>=6'}
 
-  tar@7.5.21:
-    resolution: {integrity: sha512-XdhtCvlMywwxpCW8YEq3lOXBJpUPTR2OHHcwLPO3HwsJqOHa2Ok/oJ7ruGzp+JrKoRPVCzJwAdEjqLW/vNRPHA==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   temp@0.8.4:
@@ -23434,7 +23434,7 @@ snapshots:
       promise-inflight: 1.0.1
       rimraf: 3.0.2
       ssri: 9.0.1
-      tar: 7.5.21
+      tar: 7.5.24
       unique-filename: 2.0.1
     transitivePeerDependencies:
       - bluebird
@@ -23451,7 +23451,7 @@ snapshots:
       minipass-pipeline: 1.2.4
       p-map: 4.0.0
       ssri: 10.0.6
-      tar: 7.5.21
+      tar: 7.5.24
       unique-filename: 3.0.0
 
   cache-base@1.0.1:
@@ -28866,7 +28866,7 @@ snapshots:
       npmlog: 6.0.2
       rimraf: 3.0.2
       semver: 7.8.5
-      tar: 7.5.21
+      tar: 7.5.24
       which: 2.0.2
     transitivePeerDependencies:
       - bluebird
@@ -29310,7 +29310,7 @@ snapshots:
       read-package-json-fast: 3.0.2
       sigstore: 1.9.0(supports-color@9.4.0)
       ssri: 10.0.6
-      tar: 7.5.21
+      tar: 7.5.24
     transitivePeerDependencies:
       - bluebird
       - supports-color
@@ -32847,7 +32847,7 @@ snapshots:
 
   tapable@2.3.0: {}
 
-  tar@7.5.21:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0
