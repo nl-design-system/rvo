@@ -1,0 +1,63 @@
+---
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ *
+ * Temporary home page of the shadow site: lists the migrated pages, so reviewers can compare them
+ * with Docusaurus. Replace it with the Docusaurus home page (`packages/docusaurus/src/pages/index.tsx`)
+ * when the home page is migrated.
+ */
+import { MIGRATED_PATHS } from '../config/migrated';
+import { DOCUSAURUS_BASE_URL, docsHref, SITE_TITLE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDocs } from '../lib/routes';
+
+const docs = await getDocs();
+const migrated = MIGRATED_PATHS.map((path) => ({ path, doc: docs.find((doc) => doc.path === path) }));
+---
+
+<BaseLayout title={SITE_TITLE} path="">
+  <main id="main" class="rvo-max-width-layout rvo-max-width-layout--md rvo-max-width-layout-inline-padding--md">
+    <div class="rvo-layout-column rvo-layout-gap--md rvo-padding-block-start--xl rvo-padding-block-end--xl">
+      <h1 class="utrecht-heading-1 rvo-heading">
+        <div class="rvo-heading__content">Documentatie in Astro (schaduwversie)</div>
+      </h1>
+      <p class="rvo-paragraph">
+        Dit is een proef. De documentatie van ROOS staat nog op
+        <a class="rvo-link" href={DOCUSAURUS_BASE_URL}>de Docusaurus-site</a>. Op deze pagina staan de pagina's die al
+        in Astro werken. Links naar andere pagina's gaan naar Docusaurus.
+      </p>
+      <h2 class="utrecht-heading-2 rvo-heading">
+        <div class="rvo-heading__content">Overgezette pagina's</div>
+      </h2>
+      <table class="rvo-table">
+        <thead class="rvo-table-head">
+          <tr class="rvo-table-row">
+            <th class="rvo-table-header" scope="col">Pagina</th>
+            <th class="rvo-table-header" scope="col">Astro</th>
+            <th class="rvo-table-header" scope="col">Docusaurus</th>
+          </tr>
+        </thead>
+        <tbody class="rvo-table-body">
+          {
+            migrated.map(({ path, doc }) => (
+              <tr class="rvo-table-row">
+                <td class="rvo-table-cell">{doc?.entry.data.title ?? path}</td>
+                <td class="rvo-table-cell">
+                  <a class="rvo-link" href={docsHref(path)}>
+                    /{path}
+                  </a>
+                </td>
+                <td class="rvo-table-cell">
+                  <a class="rvo-link" href={`${DOCUSAURUS_BASE_URL}${path}`}>
+                    /{path}
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </main>
+</BaseLayout>

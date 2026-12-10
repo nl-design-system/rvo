@@ -1,4 +1,4 @@
-import { Footer, Navbar } from '@docusaurus/theme-common';
+import type { Footer, Navbar } from '@docusaurus/theme-common';
 
 export const logoLinkTitle = 'Ga naar de homepage van ROOS';
 

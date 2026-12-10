@@ -19,6 +19,7 @@
     "directory": "packages/design-system-website"
   },
   "devDependencies": {
+    "@nl-rvo/astro": "workspace:*",
     "@nl-rvo/docusaurus": "workspace:*",
     "@nl-rvo/storybook": "workspace:*",
     "cpx": "1.5.0",
@@ -29,6 +30,7 @@
     "clean": "rimraf dist/",
     "generate": "npm-run-all copy:**",
     "copy:storybook": "cpx '../storybook/dist/**' dist",
-    "copy:docusaurus": "cpx '../docusaurus/build/**' dist/docs"
+    "copy:docusaurus": "cpx '../docusaurus/build/**' dist/docs",
+    "copy:astro": "cpx '../astro/dist/**' dist/docs-next"
   }
 }

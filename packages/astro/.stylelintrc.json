@@ -1,0 +1,6 @@
+{
+  "extends": "../../stylelint.config.mjs",
+  "rules": {
+    "selector-class-pattern": "^(rvo|utrecht|roos-docs|component-example)(-|_)[a-z0-9_-]*$|^component-example$"
+  }
+}

@@ -1,0 +1,67 @@
+---
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ *
+ * Page frame: skip link, header, menu, content and footer. Replaces the swizzled `Root`, `Navbar`,
+ * `SkipToContent` and `Footer` components of Docusaurus.
+ */
+import '@nl-rvo/assets/fonts/index.css';
+import '@nl-rvo/assets/icons/index.css';
+import '@nl-rvo/assets/images/index.css';
+import '@nl-rvo/design-tokens/dist/index.css';
+// Docusaurus loads the CSS of every component through `MDXComponents`; HTML examples in MDX rely on it.
+import '@nl-rvo/component-library-css/dist/index.css';
+import '../styles/global.css';
+// Import MenuBar from its own package: it is hydrated on small screens, and the barrel would ship every component.
+import { MenuBar } from '@nl-rvo/react-menubar';
+import { SiteFooter } from '../components/SiteFooter';
+import { SiteHeader } from '../components/SiteHeader';
+import { BASE_URL, docsHref, LOGO_LINK_TITLE, SITE_TITLE } from '../config/site';
+import { getMenuItems } from '../lib/navigation';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** URL path of the page, without base URL. Used for the active menu item. */
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {/* Shadow run: keep this site out of search engines until it replaces Docusaurus. */}
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="frame-ancestors 'none'; object-src 'none'; base-uri 'none'; default-src 'self'; media-src 'none'; form-action 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' 'self'; connect-src 'self'; frame-src 'self' https://nl-design-system.github.io; font-src 'self';"
+    />
+    <link rel="icon" href={`${BASE_URL}img/favicon.ico`} />
+  </head>
+  <body class="rvo-theme">
+    <a href="#main" class="rvo-skip-link">Ga naar hoofdinhoud</a>
+    <SiteHeader homeUrl={BASE_URL} linkTitle={LOGO_LINK_TITLE} />
+    {/* MenuBar needs React only for the mobile menu button; desktop visitors get no JavaScript. */}
+    <MenuBar
+      client:media="(width < 992px)"
+      items={getMenuItems(path)}
+      size="md"
+      maxWidth="md"
+      horizontalRule={true}
+      linkColor="lintblauw"
+    />
+    <slot />
+    <SiteFooter accessibilityUrl={docsHref('toegankelijkheidsverklaring')} />
+    <script>
+      import '../scripts/copy-button';
+    </script>
+  </body>
+</html>

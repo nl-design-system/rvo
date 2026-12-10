@@ -1,0 +1,72 @@
+---
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ *
+ * Renders every migrated documentation page on the same URL path as Docusaurus.
+ * Replaces the swizzled `DocRoot` and `DocItem/Layout` components.
+ */
+import { ComponentLinks } from '../components/ComponentLinks';
+import { MdxContent } from '../components/MdxContent';
+import { Sidebar } from '../components/Sidebar';
+import { isMigrated } from '../config/migrated';
+import { DEFAULT_FIGMA_URL, STORYBOOK_BASE_URL } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadMdx } from '../lib/mdx-modules';
+import { getDocs, type IDoc } from '../lib/routes';
+import { getSidebar } from '../lib/sidebar';
+
+export async function getStaticPaths() {
+  const docs = await getDocs();
+  return docs
+    .filter((doc) => doc.path !== '' && isMigrated(doc.path))
+    .map((doc) => ({ params: { slug: doc.path }, props: { doc, allDocs: docs } }));
+}
+
+interface Props {
+  doc: IDoc;
+  allDocs: IDoc[];
+}
+
+const { doc, allDocs } = Astro.props;
+const { data } = doc.entry;
+const Content = await loadMdx(doc.entry.filePath ?? '');
+// Like Docusaurus: show the title, unless `hide_title` is set or the content has its own h1.
+const showTitle = !data.hide_title && !data.hasOwnH1;
+const sidebar = getSidebar(allDocs, doc);
+
+const storybookUrl = data.storybook ? `${STORYBOOK_BASE_URL}/?path=/${data.storybook}` : undefined;
+---
+
+<BaseLayout title={data.title} description={data.description} path={doc.path}>
+  <div class:list={['roos-docs-page', sidebar.length === 0 && 'roos-docs-page--no-sidebar']}>
+    <div class="roos-docs-page__inner rvo-max-width-layout rvo-max-width-layout--md">
+      {
+        sidebar.length > 0 && (
+          <aside class="roos-docs-page__sidebar">
+            <Sidebar items={sidebar} />
+          </aside>
+        )
+      }
+      <main id="main" class="roos-docs-page__main">
+        <article class="roos-docs-content">
+          {
+            showTitle && (
+              <h1 class="utrecht-heading-1 rvo-heading rvo-heading--margin-1 rvo-heading--gap-sm">
+                <div class="rvo-heading__content">{data.title}</div>
+              </h1>
+            )
+          }
+          <MdxContent Content={Content} />
+          {
+            storybookUrl && (
+              <div class="roos-docs-component-links">
+                <ComponentLinks storybookUrl={storybookUrl} figmaUrl={data.figma ?? DEFAULT_FIGMA_URL} />
+              </div>
+            )
+          }
+        </article>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

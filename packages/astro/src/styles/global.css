@@ -1,0 +1,138 @@
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ *
+ * Layout of the documentation site. Values come from the Docusaurus theme
+ * (`packages/docusaurus/src/theme/DocRoot` and `src/scss/custom.scss`), without the Infima overrides.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+}
+
+.rvo-theme {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--rvo-font-sans-serif-font-family);
+  min-block-size: 100dvh;
+}
+
+/* Docusaurus wraps the header logo in a full-width header; the logo has its own spacing. */
+.rvo-theme .rvo-header {
+  margin-inline: 0;
+}
+
+.roos-docs-page {
+  background: linear-gradient(to right, var(--rvo-color-grijs-100) 50%, var(--rvo-color-wit) 50%);
+  display: flex;
+  flex: 1;
+}
+
+.roos-docs-page--no-sidebar {
+  background: var(--rvo-color-wit);
+}
+
+.roos-docs-page__inner {
+  display: flex;
+  inline-size: 100%;
+}
+
+.roos-docs-page__sidebar {
+  background-color: var(--rvo-color-grijs-100);
+  flex: none;
+  inline-size: 240px;
+  padding-block: var(--rvo-space-2xs) var(--rvo-space-xl);
+  padding-inline: var(--rvo-space-md);
+}
+
+.roos-docs-page__main {
+  background-color: var(--rvo-color-wit);
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--rvo-space-xl);
+}
+
+.roos-docs-page__main > article > :first-child {
+  margin-block-start: 0;
+}
+
+/* Docusaurus stacks the sidebar above the content on small screens. */
+@media (width < 997px) {
+  .roos-docs-page {
+    background: var(--rvo-color-wit);
+  }
+
+  .roos-docs-page__inner {
+    flex-direction: column;
+  }
+
+  .roos-docs-page__sidebar {
+    inline-size: auto;
+  }
+}
+
+.roos-docs-sidebar__list .roos-docs-sidebar__list {
+  margin-inline-start: var(--rvo-space-xs);
+}
+
+.roos-docs-sidebar__item {
+  margin-block-start: var(--rvo-space-xs);
+}
+
+.roos-docs-sidebar__item > .rvo-link {
+  display: block;
+  padding-block: var(--rvo-space-2xs);
+}
+
+.roos-docs-sidebar__category {
+  color: var(--rvo-color-lintblauw);
+  display: block;
+  font-weight: var(--rvo-font-weight-bold);
+  margin-block: var(--rvo-space-sm) var(--rvo-space-2xs);
+}
+
+.roos-docs-component-links {
+  margin-block: var(--rvo-space-xl);
+}
+
+/* Markdown content: same rules as `.markdown` in `custom.scss`. */
+.roos-docs-content :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0;
+}
+
+.roos-docs-content p {
+  margin-block: 0 var(--rvo-space-md);
+}
+
+.roos-docs-content p,
+.roos-docs-content ul,
+.roos-docs-content ol {
+  line-height: 150%;
+}
+
+.roos-docs-content :is(h1, h2, h3, h4, h5, h6):not(.component-example *) {
+  color: var(--rvo-color-lintblauw);
+}
+
+.roos-docs-content table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  display: table;
+  inline-size: 100%;
+  table-layout: fixed;
+}
+
+a.rvo-skip-link,
+a.rvo-skip-link:focus {
+  color: var(--rvo-skip-link-color);
+}
