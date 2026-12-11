@@ -15,7 +15,13 @@ export const MIGRATED_PATHS: readonly string[] = [
   'voorbeelden/templates/basispagina',
 ];
 
-/** Set `ASTRO_BUILD_ALL=true` to build every page, for example to find out which pages do not compile yet. */
-export const BUILD_ALL = process.env.ASTRO_BUILD_ALL === 'true';
+/**
+ * Set `ASTRO_BUILD_ALL=true` to build every page, for example to find out which pages do not compile yet.
+ * The development server builds every page by default, so all menu and page links stay on this site.
+ * Set `ASTRO_BUILD_ALL=false` to test the shadow-run behaviour in development.
+ */
+export const BUILD_ALL = process.env.ASTRO_BUILD_ALL
+  ? process.env.ASTRO_BUILD_ALL === 'true'
+  : process.argv.includes('dev');
 
 export const isMigrated = (path: string): boolean => BUILD_ALL || MIGRATED_PATHS.includes(path);
