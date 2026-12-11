@@ -1,5 +1,13 @@
 # @nl-rvo/component-library-react
 
+## 8.2.1
+
+### Patch Changes
+
+- d36e198: Dependency updates
+- Updated dependencies [d36e198]
+  - @nl-rvo/component-library-css@5.2.1
+
 ## 8.2.0
 
 ### Minor Changes

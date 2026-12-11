@@ -1,5 +1,11 @@
 # @nl-rvo/utility-text
 
+## 1.1.3
+
+### Patch Changes
+
+- d36e198: Dependency updates
+
 ## 1.1.2
 
 ### Patch Changes
