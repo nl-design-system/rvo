@@ -29,6 +29,7 @@ pnpm --filter @nl-rvo/astro typecheck             # astro check
 | Menu, read from `packages/docusaurus/config/navigationConfig.ts` | `src/lib/navigation.ts`                                 |
 | Page frame: skip link, header, menu, footer                      | `src/layouts/BaseLayout.astro`                          |
 | Documentation page                                               | `src/pages/[...slug].astro`                             |
+| Designs of the `/design` page, from the Docusaurus plugin        | `src/lib/designs.ts`                                    |
 | URLs per environment (GitHub Pages, Vercel, development)         | `src/config/urls.ts`                                    |
 | Pages that are migrated                                          | `src/config/migrated.ts`                                |
 
@@ -61,7 +62,7 @@ Links to pages that are not in `MIGRATED_PATHS` point to Docusaurus, so the shad
 
 ## Not migrated yet
 
-- The home page, the blog, `/design` and `/preview` (React pages in `packages/docusaurus/src/pages`).
+- The blog and `/preview`. The home page (`src/pages/index.astro`) and `/design` (`src/pages/design.astro`) are migrated from the React pages in `packages/docusaurus/src/pages`.
 - Table of contents (`hide_table_of_contents: false`).
 - The Prism theme `rvoLightTheme`: code blocks use the Shiki theme `github-light`.
 - Interactive component previews: React components render as static HTML. Components with state (for example Tabs or Dialog) do not respond to clicks.
