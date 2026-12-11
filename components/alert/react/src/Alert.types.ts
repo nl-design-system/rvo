@@ -5,7 +5,7 @@ export interface IAlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'conte
   heading?: string;
   closable?: boolean;
   padding?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-  closeLabel?: string;
+  closeButtonLabel?: string;
   onClose?: (event: SyntheticEvent<HTMLButtonElement>) => void;
   maxWidth?: 'sm' | 'md' | 'lg';
 }

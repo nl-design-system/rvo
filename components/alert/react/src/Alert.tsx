@@ -6,7 +6,6 @@ import clsx from 'clsx';
 import React, { SyntheticEvent, useState } from 'react';
 import parseContentMarkup from '../../../utils/parseContentMarkup';
 import { Button } from '@nl-rvo/react-button';
-import { Icon } from '@nl-rvo/react-icon';
 import { StatusIcon } from '@nl-rvo/react-status-icon';
 import '@nl-rvo/css-alert/alert.css';
 import { IAlertProps } from './Alert.types';
@@ -17,7 +16,7 @@ export const Alert: React.FC<IAlertProps> = ({
   closable,
   padding = 'md',
   onClose,
-  closeLabel = 'Sluiten',
+  closeButtonLabel = 'Sluiten',
   children,
   maxWidth,
   ...rest
@@ -69,9 +68,15 @@ export const Alert: React.FC<IAlertProps> = ({
           <div>{parseContentMarkup(children)}</div>
         </div>
         {closable && (
-          <Button kind="subtle" size="sm" className="rvo-button__close" onClick={handleClose}>
-            {closeLabel}
-            <Icon icon="kruis" size="sm" />
+          <Button
+            kind="subtle"
+            size="sm"
+            icon="kruis"
+            iconPlacement="left"
+            className="rvo-button__close"
+            onClick={handleClose}
+          >
+            {closeButtonLabel}
           </Button>
         )}
       </div>
