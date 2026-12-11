@@ -69,7 +69,7 @@ export const Alert: React.FC<IAlertProps> = ({
           <div>{parseContentMarkup(children)}</div>
         </div>
         {closable && (
-          <Button kind="subtle" className="rvo-button__close" onClick={handleClose}>
+          <Button kind="subtle" size="sm" className="rvo-button__close" onClick={handleClose}>
             {closeLabel}
             <Icon icon="kruis" size="sm" />
           </Button>

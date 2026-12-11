@@ -92,10 +92,4 @@ $rvo-alert-paddings: xs, sm, md, lg, xl, 2xl;
   .utrecht-icon.rvo-icon {
     min-inline-size: var(--rvo-size-md);
   }
-
-  &:hover {
-    border-radius: 0;
-    /* stylelint-disable-next-line order/properties-alphabetical-order */
-    border-block-end: 2px solid currentColor;
-  }
 }
