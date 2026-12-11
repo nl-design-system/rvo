@@ -1,0 +1,47 @@
+---
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ *
+ * Overview of experimental designs and example pages. Same content as `packages/docusaurus/src/pages/design.tsx`.
+ */
+import { STORYBOOK_BASE_URL } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDesigns } from '../lib/designs';
+
+const designs = await getDesigns();
+const dateFormat = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title="Designs" description="Overzicht van experimentele designs en voorbeeldpagina's" path="design" menuWidth="md">
+  <main id="main" class="roos-docs-simple-page">
+    <div
+      class="rvo-max-width-layout rvo-max-width-layout--md rvo-max-width-layout-inline-padding--md rvo-layout-column rvo-layout-gap--xl"
+    >
+      <h1 class="utrecht-heading-1 rvo-heading rvo-heading--gap-sm">
+        <div class="rvo-heading__content">Designs</div>
+      </h1>
+      <ul class="roos-docs-design-list">
+        {
+          designs.map((design) => (
+            <li class="rvo-card rvo-card--outline rvo-card--padding-sm">
+              <div class="roos-docs-design-list__row">
+                <span class="rvo-tag">{design.tag}</span>
+                {design.experimental && <span class="rvo-tag rvo-tag--warning">Experimenteel</span>}
+                <a
+                  class="rvo-link rvo-link--no-underline"
+                  href={`${STORYBOOK_BASE_URL}/iframe.html?id=${design.id}&viewMode=story`}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  {design.label}
+                </a>
+                <small class="roos-docs-design-list__date">Gewijzigd op {dateFormat.format(new Date(design.modified))}</small>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </main>
+</BaseLayout>

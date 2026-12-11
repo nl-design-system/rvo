@@ -102,3 +102,43 @@ a.rvo-skip-link,
 a.rvo-skip-link:focus {
   color: var(--rvo-skip-link-color);
 }
+
+/* Home page. Same values as `packages/docusaurus/src/pages/index.module.css`. */
+.roos-docs-home-hero__inner {
+  padding-block: var(--rvo-space-2xl);
+  padding-inline: var(--rvo-space-md);
+}
+
+.roos-docs-home-hero__paragraph {
+  margin-block: 0 var(--rvo-space-lg);
+  max-inline-size: 390px;
+}
+
+.roos-docs-home-hero__cta {
+  align-self: flex-start;
+}
+
+/* Design page. Same values as `packages/docusaurus/src/pages/design.module.css`. */
+.roos-docs-simple-page {
+  padding-block: var(--rvo-space-xl) var(--rvo-space-3xl);
+}
+
+.roos-docs-design-list {
+  display: grid;
+  gap: var(--rvo-space-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roos-docs-design-list__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rvo-space-sm);
+}
+
+.roos-docs-design-list__date {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
