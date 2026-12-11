@@ -9,7 +9,7 @@ Astro reads the same MDX files as Docusaurus. Content is maintained in one place
 ## Commands
 
 ```bash
-pnpm docs:astro                                   # Development server on http://localhost:4321/rvo/docs-next/
+pnpm docs:astro                                   # Development server on http://localhost:4321/rvo/docs-next/, builds every page
 pnpm --filter @nl-rvo/astro build                 # Build the migrated pages to dist/
 ASTRO_BUILD_ALL=true pnpm --filter @nl-rvo/astro build   # Build every page, also the ones not migrated yet
 pnpm --filter @nl-rvo/astro test:parity           # Compare the pages with the Docusaurus build
