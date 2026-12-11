@@ -33,72 +33,38 @@ body {
 }
 
 .roos-docs-page {
-  background: linear-gradient(to right, var(--rvo-color-grijs-100) 50%, var(--rvo-color-wit) 50%);
-  display: flex;
   flex: 1;
 }
 
-.roos-docs-page--no-sidebar {
-  background: var(--rvo-color-wit);
-}
-
-.roos-docs-page__inner {
-  display: flex;
-  inline-size: 100%;
-}
-
-.roos-docs-page__sidebar {
-  background-color: var(--rvo-color-grijs-100);
-  flex: none;
-  inline-size: 240px;
-  padding-block: var(--rvo-space-2xs) var(--rvo-space-xl);
-  padding-inline: var(--rvo-space-md);
+/* Without a sidebar the page is a plain content column; padding matches the sidebar layout content. */
+.roos-docs-page:not(.rvo-sidebar-layout__container) .roos-docs-page__main {
+  padding-block: var(--rvo-sidebar-layout-lg-padding-block-start);
+  padding-inline: var(--rvo-sidebar-layout-lg-padding-inline-start);
 }
 
 .roos-docs-page__main {
-  background-color: var(--rvo-color-wit);
-  flex: 1;
   min-inline-size: 0;
-  padding: var(--rvo-space-xl);
 }
 
 .roos-docs-page__main > article > :first-child {
   margin-block-start: 0;
 }
 
-/* Docusaurus stacks the sidebar above the content on small screens. */
-@media (width < 997px) {
-  .roos-docs-page {
-    background: var(--rvo-color-wit);
-  }
-
-  .roos-docs-page__inner {
-    flex-direction: column;
-  }
-
-  .roos-docs-page__sidebar {
-    inline-size: auto;
-  }
+/* Same distance between title and content as the `LayoutFlow gap="xl"` of the example pages. */
+.roos-docs-content .roos-docs-title {
+  margin-block: 0 var(--rvo-space-xl);
 }
 
+/* Nested items: indent under their category, same gap as the top level. */
 .roos-docs-sidebar__list .roos-docs-sidebar__list {
-  margin-inline-start: var(--rvo-space-xs);
-}
-
-.roos-docs-sidebar__item {
-  margin-block-start: var(--rvo-space-xs);
-}
-
-.roos-docs-sidebar__item > .rvo-link {
-  display: block;
-  padding-block: var(--rvo-space-2xs);
+  margin-block-start: var(--rvo-space-sm);
+  margin-inline-start: var(--rvo-space-md);
 }
 
 .roos-docs-sidebar__category {
-  color: var(--rvo-color-lintblauw);
+  color: var(--rvo-color-zwart);
   display: block;
   font-weight: var(--rvo-font-weight-bold);
-  margin-block: var(--rvo-space-sm) var(--rvo-space-2xs);
 }
 
 .roos-docs-component-links {

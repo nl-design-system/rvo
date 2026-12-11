@@ -61,8 +61,12 @@ Links to pages that are not in `MIGRATED_PATHS` point to Docusaurus, so the shad
 
 ## Not migrated yet
 
-- The home page, the blog, `/design`, `/figma-sync` and `/preview` (React pages in `packages/docusaurus/src/pages`).
+- The home page, the blog, `/design` and `/preview` (React pages in `packages/docusaurus/src/pages`).
 - Table of contents (`hide_table_of_contents: false`).
 - The Prism theme `rvoLightTheme`: code blocks use the Shiki theme `github-light`.
 - Interactive component previews: React components render as static HTML. Components with state (for example Tabs or Dialog) do not respond to clicks.
 - Piwik statistics: left out on purpose during the shadow run.
+
+## Out of scope
+
+- `/figma-sync`: this page is not migrated and is ignored in the parity check.

@@ -13,8 +13,8 @@ interface ISidebarProps {
 const SidebarLink = ({ label, href, active }: { label: string; href: string; active: boolean }): ReactElement => (
   <Link
     href={href}
-    noUnderline={!active}
-    color="grijs-700"
+    noUnderline={true}
+    color="zwart"
     weight={active ? 'bold' : 'normal'}
     aria-current={active ? 'page' : undefined}
   >
@@ -23,7 +23,7 @@ const SidebarLink = ({ label, href, active }: { label: string; href: string; act
 );
 
 const SidebarItems = ({ items }: ISidebarProps): ReactElement => (
-  <ul className="rvo-ul rvo-ul--none rvo-ul--no-margin rvo-ul--no-padding roos-docs-sidebar__list">
+  <ul className="rvo-ul rvo-ul--none rvo-ul--no-margin rvo-ul--no-padding rvo-layout-column rvo-layout-gap--sm roos-docs-sidebar__list">
     {items.map((item) => (
       <li key={`${item.type}-${item.label}`} className="roos-docs-sidebar__item">
         {item.type === 'link' && <SidebarLink {...item} />}
@@ -47,7 +47,7 @@ const SidebarItems = ({ items }: ISidebarProps): ReactElement => (
 /** Sidebar navigation, static HTML. Replaces the swizzled `DocSidebar` and `DocSidebarItem` components. */
 export const Sidebar = ({ items }: ISidebarProps): ReactElement | null =>
   items.length > 0 ? (
-    <nav className="roos-docs-sidebar" aria-label="Navigatie in deze sectie">
+    <nav className="roos-docs-sidebar" aria-label="Menu">
       <SidebarItems items={items} />
     </nav>
   ) : null;
