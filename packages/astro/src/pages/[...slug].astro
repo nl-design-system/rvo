@@ -39,32 +39,38 @@ const storybookUrl = data.storybook ? `${STORYBOOK_BASE_URL}/?path=/${data.story
 ---
 
 <BaseLayout title={data.title} description={data.description} path={doc.path}>
-  <div class:list={['roos-docs-page', sidebar.length === 0 && 'roos-docs-page--no-sidebar']}>
-    <div class="roos-docs-page__inner rvo-max-width-layout rvo-max-width-layout--md">
+  <div class:list={['roos-docs-page', sidebar.length > 0 && 'rvo-sidebar-layout__container']}>
+    <div
+      class:list={[
+        'rvo-max-width-layout',
+        'rvo-max-width-layout--lg',
+        sidebar.length > 0 && 'rvo-sidebar-layout',
+      ]}
+    >
       {
         sidebar.length > 0 && (
-          <aside class="roos-docs-page__sidebar">
+          <div class="rvo-sidebar-layout__sidebar rvo-sidebar-layout__sidebar--bg">
             <Sidebar items={sidebar} />
-          </aside>
+          </div>
         )
       }
-      <main id="main" class="roos-docs-page__main">
+      <main id="main" class:list={['roos-docs-page__main', sidebar.length > 0 && 'rvo-sidebar-layout__content']}>
         <article class="roos-docs-content">
-          {
-            showTitle && (
-              <h1 class="utrecht-heading-1 rvo-heading rvo-heading--margin-1 rvo-heading--gap-sm">
-                <div class="rvo-heading__content">{data.title}</div>
-              </h1>
-            )
-          }
-          <MdxContent Content={Content} />
-          {
-            storybookUrl && (
-              <div class="roos-docs-component-links">
-                <ComponentLinks storybookUrl={storybookUrl} figmaUrl={data.figma ?? DEFAULT_FIGMA_URL} />
-              </div>
-            )
-          }
+                      {
+              showTitle && (
+                <h1 class="utrecht-heading-1 rvo-heading rvo-heading--gap-sm roos-docs-title">
+                  <div class="rvo-heading__content">{data.title}</div>
+                </h1>
+              )
+            }
+            <MdxContent Content={Content} />
+            {
+              storybookUrl && (
+                <div class="roos-docs-component-links">
+                  <ComponentLinks storybookUrl={storybookUrl} figmaUrl={data.figma ?? DEFAULT_FIGMA_URL} />
+                </div>
+              )
+            }
         </article>
       </main>
     </div>
