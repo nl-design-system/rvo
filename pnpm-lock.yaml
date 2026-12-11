@@ -393,9 +393,6 @@ importers:
       '@nl-rvo/react-button':
         specifier: workspace:*
         version: link:../../button/react
-      '@nl-rvo/react-icon':
-        specifier: workspace:*
-        version: link:../../icon/react
       '@nl-rvo/react-status-icon':
         specifier: workspace:*
         version: link:../../status-icon/react
