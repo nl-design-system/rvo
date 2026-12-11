@@ -37,7 +37,6 @@
   },
   "dependencies": {
     "@nl-rvo/react-button": "workspace:*",
-    "@nl-rvo/react-icon": "workspace:*",
     "@nl-rvo/react-status-icon": "workspace:*",
     "@nl-rvo/css-alert": "workspace:*"
   }
