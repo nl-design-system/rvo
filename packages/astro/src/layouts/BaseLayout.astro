@@ -25,9 +25,11 @@ interface Props {
   description?: string;
   /** URL path of the page, without base URL. Used for the active menu item. */
   path: string;
+  /** Width of the menu, the same as the content below it. */
+  menuWidth?: 'md' | 'lg';
 }
 
-const { title, description, path } = Astro.props;
+const { title, description, path, menuWidth = 'lg' } = Astro.props;
 const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 ---
 
@@ -54,7 +56,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
       client:media="(width < 992px)"
       items={getMenuItems(path)}
       size="md"
-      maxWidth="lg"
+      maxWidth={menuWidth}
       horizontalRule={true}
       linkColor="lintblauw"
     />
