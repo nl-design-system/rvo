@@ -85,8 +85,10 @@ export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>>
                     'rvo-table-header--active-sort',
                   column.size && `rvo-table-header--${column.size}`,
                 )}
-                // Only the currently sorted, sortable column gets aria-sort.
-                aria-sort={column.sortable && column.sortDirection ? ARIA_SORT[column.sortDirection] : undefined}
+                // Sortable columns announce their sort state, including "none". Non-sortable columns render no aria-sort.
+                aria-sort={
+                  column.sortable ? (column.sortDirection ? ARIA_SORT[column.sortDirection] : 'none') : undefined
+                }
               >
                 {column.sortable ? (
                   <button
