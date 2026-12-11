@@ -17,6 +17,7 @@ export const Alert: React.FC<IAlertProps> = ({
   closable,
   padding = 'md',
   onClose,
+  closeLabel = 'Sluiten',
   children,
   maxWidth,
   ...rest
@@ -68,8 +69,9 @@ export const Alert: React.FC<IAlertProps> = ({
           <div>{parseContentMarkup(children)}</div>
         </div>
         {closable && (
-          <Button kind="subtle" className="rvo-button__close" aria-label="Sluiten" onClick={handleClose}>
-            <Icon icon="kruis" size="sm" color="zwart" />
+          <Button kind="subtle" className="rvo-button__close" onClick={handleClose}>
+            {closeLabel}
+            <Icon icon="kruis" size="sm" />
           </Button>
         )}
       </div>
