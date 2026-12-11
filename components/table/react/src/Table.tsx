@@ -9,6 +9,11 @@ import validateHTML from '../../../../packages/component-library-react/src/utils
 import '@nl-rvo/css-table/table.css';
 import { ITableProps } from './Table.types';
 
+const ARIA_SORT: Record<'ASC' | 'DESC', 'ascending' | 'descending'> = {
+  ASC: 'ascending',
+  DESC: 'descending',
+};
+
 const sortData = (rows: string[][], columnIndex: number, direction: 'ASC' | 'DESC' | '', type?: string): string[][] => {
   if (!direction) return rows;
 
@@ -68,23 +73,24 @@ export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>>
         {description && <caption className="rvo-caption">{description}</caption>}
         <thead className="rvo-table-head">
           <tr className="rvo-table-row">
-            {internalColumns.map((column, index) => {
-              const sortValue = column.sortDirection === 'ASC' ? 'ascending' : 'descending';
-
-              return (
-                <th
-                  key={index}
-                  scope="col"
-                  className={clsx(
-                    'rvo-table-header',
-                    column.sortable && 'rvo-table-header--sortable',
-                    column.type === 'numeric' && 'rvo-table-header--numeric',
-                    (column.sortDirection === 'ASC' || column.sortDirection === 'DESC') &&
-                      'rvo-table-header--active-sort',
-                    column.size && `rvo-table-header--${column.size}`,
-                  )}
-                  aria-sort={sortValue || 'none'}
-                >
+            {internalColumns.map((column, index) => (
+              <th
+                key={index}
+                scope="col"
+                className={clsx(
+                  'rvo-table-header',
+                  column.sortable && 'rvo-table-header--sortable',
+                  column.type === 'numeric' && 'rvo-table-header--numeric',
+                  (column.sortDirection === 'ASC' || column.sortDirection === 'DESC') &&
+                    'rvo-table-header--active-sort',
+                  column.size && `rvo-table-header--${column.size}`,
+                )}
+                // Sortable columns announce their sort state, including "none". Non-sortable columns render no aria-sort.
+                aria-sort={
+                  column.sortable ? (column.sortDirection ? ARIA_SORT[column.sortDirection] : 'none') : undefined
+                }
+              >
+                {column.sortable ? (
                   <button
                     className={clsx(
                       'rvo-table-header__sortable-container',
@@ -92,22 +98,32 @@ export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>>
                     )}
                     type="button"
                     data-index={index}
-                    onClick={column.sortable ? () => handleSort(index) : undefined}
+                    onClick={() => handleSort(index)}
                   >
                     {column.label}
-                    {column.sortable && column.sortDirection === 'ASC' && (
-                      <SortAscendingIcon className="rvo-table-header__sorting-icon" />
+                    {column.sortDirection === 'ASC' && (
+                      <SortAscendingIcon aria-hidden="true" className="rvo-table-header__sorting-icon" />
                     )}
-                    {column.sortable && column.sortDirection === 'DESC' && (
-                      <SortDescendingIcon className="rvo-table-header__sorting-icon" />
+                    {column.sortDirection === 'DESC' && (
+                      <SortDescendingIcon aria-hidden="true" className="rvo-table-header__sorting-icon" />
                     )}
-                    {column.sortable && column.sortDirection === undefined && (
-                      <SortDefaultIcon className="rvo-table-header__sorting-icon" />
+                    {column.sortDirection === undefined && (
+                      <SortDefaultIcon aria-hidden="true" className="rvo-table-header__sorting-icon" />
                     )}
                   </button>
-                </th>
-              );
-            })}
+                ) : (
+                  <span
+                    className={clsx(
+                      'rvo-table-header__sortable-container',
+                      'rvo-table-header__sortable-container--static',
+                      column.type === 'numeric' && 'rvo-table-header__sortable-container--numeric',
+                    )}
+                  >
+                    {column.label}
+                  </span>
+                )}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody className="rvo-table-body">
