@@ -6,7 +6,7 @@ import clsx from 'clsx';
 import React from 'react';
 import { Link } from '@nl-rvo/react-link';
 import '@nl-rvo/css-progress-tracker/progress-tracker.css';
-import { IProgressTrackerStepProps } from './ProgressTracker.types';
+import { IProgressTrackerStatusLabels, IProgressTrackerStepProps } from './ProgressTracker.types';
 
 export const argTypes = {
   state: {
@@ -30,18 +30,37 @@ export const argTypes = {
   },
 };
 
+const defaultStatusLabels: Required<IProgressTrackerStatusLabels> = {
+  completed: 'afgerond',
+  incomplete: 'nog open',
+  doing: 'huidige stap',
+};
+
 export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
   state,
   line,
   size,
   label,
+  statusLabel,
+  statusLabels,
   link,
   onClick,
 }: IProgressTrackerStepProps) => {
+  const labels = { ...defaultStatusLabels, ...statusLabels };
+  const status =
+    statusLabel ?? (state === 'completed' || state === 'incomplete' || state === 'doing' ? labels[state] : undefined);
+
   let labelMarkup: string | React.ReactNode = label;
   if (state === 'incomplete' || state === 'doing' || state === 'completed') {
     labelMarkup = (
-      <Link href={link} className="rvo-progress-tracker__step-link" noUnderline onClick={onClick}>
+      <Link
+        href={link}
+        className="rvo-progress-tracker__step-link"
+        noUnderline
+        onClick={onClick}
+        aria-label={status ? `${label}, ${status}` : undefined}
+        aria-current={state === 'doing' ? 'step' : undefined}
+      >
         {label}
       </Link>
     );
@@ -61,7 +80,7 @@ export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
   }
 
   return (
-    <div
+    <li
       className={clsx(
         'rvo-progress-tracker__step',
         `rvo-progress-tracker__step--${line !== 'substep-start' ? size : 'md'}`,
@@ -72,7 +91,7 @@ export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
       )}
     >
       {labelMarkup}
-    </div>
+    </li>
   );
 };
 
