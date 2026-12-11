@@ -1,5 +1,18 @@
 # @nl-rvo/component-library-css
 
+## 5.2.1
+
+### Patch Changes
+
+- d36e198: Dependency updates
+- Updated dependencies [d36e198]
+  - @nl-rvo/utility-background@1.1.3
+  - @nl-rvo/utility-border@1.2.1
+  - @nl-rvo/utility-text@1.1.3
+  - @nl-rvo/utility-margin@2.1.1
+  - @nl-rvo/utility-padding@2.1.1
+  - @nl-rvo/utility-text-types@2.1.1
+
 ## 5.2.0
 
 ### Minor Changes
