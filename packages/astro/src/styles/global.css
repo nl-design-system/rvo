@@ -39,11 +39,27 @@ body {
 /* Without a sidebar the page is a plain content column; padding matches the sidebar layout content. */
 .roos-docs-page:not(.rvo-sidebar-layout__container) .roos-docs-page__main {
   padding-block: var(--rvo-sidebar-layout-lg-padding-block-start);
-  padding-inline: var(--rvo-sidebar-layout-lg-padding-inline-start);
+  padding-inline: var(--rvo-space-xl);
 }
 
 .roos-docs-page__main {
   min-inline-size: 0;
+}
+
+/*
+ * Widths and alignment of the Docusaurus theme (`DocRoot`): sidebar of 240px, content with `--rvo-space-xl`
+ * padding. The vertical padding comes from the sidebar layout component.
+ */
+.roos-docs-page .rvo-sidebar-layout {
+  grid-template-columns: 240px 1fr;
+}
+
+.roos-docs-page .rvo-sidebar-layout__sidebar {
+  padding-inline: var(--rvo-space-md);
+}
+
+.roos-docs-page .rvo-sidebar-layout__content {
+  padding-inline: var(--rvo-space-xl);
 }
 
 .roos-docs-page__main > article > :first-child {
