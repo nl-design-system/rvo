@@ -76,25 +76,37 @@
     }
 
     // A link with only an icon has no text to underline, so the underline is drawn below the icon.
+    .rvo-link__text:has(> .rvo-icon:only-child) {
+      position: relative;
+    }
+
+    .rvo-link:hover:not(:focus-visible, .rvo-link--focus) .rvo-link__text:has(> .rvo-icon:only-child),
+    .rvo-link--hover:not(:focus-visible, .rvo-link--focus) .rvo-link__text:has(> .rvo-icon:only-child) {
+      --rvo-footer-icon-underline-color: var(--rvo-footer-column-itemlink-hover-color);
+      --rvo-footer-icon-underline-offset: var(--rvo-footer-column-itemlink-hover-text-underline-offset);
+      --rvo-footer-icon-underline-thickness: var(--rvo-footer-column-itemlink-hover-text-decoration-thickness);
+    }
+
     .rvo-link:focus-visible .rvo-link__text:has(> .rvo-icon:only-child),
     .rvo-link--focus .rvo-link__text:has(> .rvo-icon:only-child) {
-      position: relative;
+      --rvo-footer-icon-underline-color: var(--rvo-footer-column-itemlink-focus-color);
+      --rvo-footer-icon-underline-offset: var(--rvo-footer-column-itemlink-focus-text-underline-offset);
+      --rvo-footer-icon-underline-thickness: var(--rvo-footer-column-itemlink-focus-text-decoration-thickness);
+    }
 
-      &::after {
-        background-color: var(--rvo-footer-column-itemlink-focus-color);
-        block-size: var(--rvo-footer-column-itemlink-focus-text-decoration-thickness);
-        content: "";
-        inline-size: 100%;
-        inset-block-end: calc(
-          -1 *
-            (
-              var(--rvo-footer-column-itemlink-focus-text-underline-offset) +
-                var(--rvo-footer-column-itemlink-focus-text-decoration-thickness)
-            )
-        );
-        inset-inline-start: 0;
-        position: absolute;
-      }
+    .rvo-link:hover .rvo-link__text:has(> .rvo-icon:only-child)::after,
+    .rvo-link--hover .rvo-link__text:has(> .rvo-icon:only-child)::after,
+    .rvo-link:focus-visible .rvo-link__text:has(> .rvo-icon:only-child)::after,
+    .rvo-link--focus .rvo-link__text:has(> .rvo-icon:only-child)::after {
+      background-color: var(--rvo-footer-icon-underline-color);
+      block-size: var(--rvo-footer-icon-underline-thickness);
+      content: "";
+      inline-size: 100%;
+      inset-block-end: calc(
+        -1 * (var(--rvo-footer-icon-underline-offset) + var(--rvo-footer-icon-underline-thickness))
+      );
+      inset-inline-start: 0;
+      position: absolute;
     }
   }
 
