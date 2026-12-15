@@ -69,10 +69,10 @@
 
     .rvo-link:focus-visible,
     .rvo-link--focus {
-      background-color: var(--rvo-footer-column-itemlink-focus-background-color);
       color: var(--rvo-footer-column-itemlink-focus-color);
       font-weight: var(--rvo-footer-column-itemlink-focus-font-weight);
       text-decoration: underline;
+      text-decoration-thickness: var(--rvo-footer-column-itemlink-focus-text-decoration-thickness);
     }
   }
 

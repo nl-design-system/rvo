@@ -28,9 +28,9 @@
             "font-weight": { "value": "{rvo.font-weight.normal}" }
           },
           "focus": {
-            "background-color": { "value": "{rvo.color.donkerblauw}" },
             "color": { "value": "{rvo.color.wit}" },
-            "font-weight": { "value": "{rvo.font-weight.normal}" }
+            "font-weight": { "value": "{rvo.font-weight.normal}" },
+            "text-decoration-thickness": { "value": "{rvo.focus.text-decoration-thickness}" }
           }
         }
       }
