@@ -12,7 +12,7 @@
         },
         "line": {
           "width": { "value": "28px" },
-          "height": { "value": "40px" },
+          "height": { "value": "{rvo.step-indicator.height}" },
           "top": { "value": "20px" },
           "left": { "value": "0" }
         },

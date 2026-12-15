@@ -96,6 +96,7 @@
     "@nl-rvo/css-table": "workspace:*",
     "@nl-rvo/css-tabs": "workspace:*",
     "@nl-rvo/css-tag": "workspace:*",
+    "@nl-rvo/css-timeline": "workspace:*",
     "@nl-rvo/css-toggle": "workspace:*",
     "@nl-rvo/utility-background": "workspace:*",
     "@nl-rvo/utility-border": "workspace:*",

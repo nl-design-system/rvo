@@ -61,5 +61,7 @@ export default {
   Table: RVO.Table,
   Tabs: RVO.Tabs,
   Tag: RVO.Tag,
+  Timeline: RVO.Timeline,
+  TimelineStep: RVO.TimelineStep,
   Toggle: RVO.Toggle,
 };

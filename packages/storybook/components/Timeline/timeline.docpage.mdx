@@ -1,0 +1,8 @@
+import { Canvas, ArgTypes, Meta, Title } from "@storybook/addon-docs/blocks";
+import * as TimelineStories from "./timeline.stories";
+
+<Meta of={TimelineStories} name="Documentatie" />
+
+<Title />
+<Canvas of={TimelineStories.Base} layout="padded" />
+<ArgTypes of={TimelineStories.Base} />

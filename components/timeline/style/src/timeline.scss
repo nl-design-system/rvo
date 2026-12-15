@@ -1,0 +1,234 @@
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2021 Community for NL Design System
+ */
+.rvo-timeline {
+  list-style: none;
+  margin-block: 0;
+  max-inline-size: var(--rvo-timeline-max-width);
+  padding: 0;
+}
+
+.rvo-timeline__step {
+  --rvo-timeline-step-circle-size: var(--rvo-timeline-circle-size);
+  --rvo-timeline-step-icon-size: var(--rvo-timeline-completed-icon-size);
+  --rvo-timeline-step-circle-offset-block: calc(
+    (var(--rvo-timeline-indicator-height) - var(--rvo-timeline-step-circle-size)) / 2
+  );
+  --rvo-timeline-step-circle-offset-inline: calc(
+    (var(--rvo-timeline-indicator-width) - var(--rvo-timeline-step-circle-size)) / 2
+  );
+
+  padding-inline-start: calc(var(--rvo-timeline-indicator-width) + var(--rvo-timeline-indicator-gap));
+  position: relative;
+
+  /* The line runs through the whole step. */
+  &::before {
+    background-color: var(--rvo-timeline-line-color);
+    content: "";
+    inline-size: var(--rvo-timeline-line-width);
+    inset-block: 0;
+    inset-inline-start: calc((var(--rvo-timeline-indicator-width) - var(--rvo-timeline-line-width)) / 2);
+    position: absolute;
+  }
+
+  /* The circle hides the line behind it. */
+  &::after {
+    background-color: var(--rvo-timeline-circle-background-color);
+    block-size: var(--rvo-timeline-step-circle-size);
+    border: var(--rvo-timeline-circle-border-width) solid var(--rvo-timeline-circle-border-color);
+    border-radius: 50%;
+    box-sizing: border-box;
+    content: "";
+    inline-size: var(--rvo-timeline-step-circle-size);
+    inset-block-start: var(--rvo-timeline-step-circle-offset-block);
+    inset-inline-start: var(--rvo-timeline-step-circle-offset-inline);
+    position: absolute;
+  }
+
+  /* The first step has no line above its circle, the last step no line below it. */
+  &:first-child::before {
+    inset-block-start: calc(var(--rvo-timeline-indicator-height) / 2);
+  }
+
+  &:last-child::before {
+    block-size: calc(var(--rvo-timeline-indicator-height) / 2);
+    inset-block-end: auto;
+  }
+
+  &:only-child::before {
+    display: none;
+  }
+}
+
+.rvo-timeline__step--active::after {
+  background-image: radial-gradient(
+    circle closest-side,
+    var(--rvo-timeline-circle-dot-color) calc(var(--rvo-timeline-circle-dot-size) / 2),
+    transparent calc(var(--rvo-timeline-circle-dot-size) / 2 + 1px)
+  );
+}
+
+.rvo-timeline__step--completed::after {
+  background-color: var(--rvo-timeline-completed-background-color);
+  border-color: var(--rvo-timeline-completed-background-color);
+}
+
+/* The check mark of a completed step is drawn by the title, so it lies on top of the circle. */
+.rvo-timeline__step--completed .rvo-timeline__title::before {
+  background-color: var(--rvo-timeline-completed-icon-color);
+  block-size: var(--rvo-timeline-step-circle-size);
+  content: "";
+  inline-size: var(--rvo-timeline-step-circle-size);
+  inset-block-start: var(--rvo-timeline-step-circle-offset-block);
+  inset-inline-start: var(--rvo-timeline-step-circle-offset-inline);
+  -webkit-mask-image: var(--rvo-icon-vinkje);
+  mask-image: var(--rvo-icon-vinkje);
+  -webkit-mask-position: center center;
+  mask-position: center center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: var(--rvo-timeline-step-icon-size);
+  mask-size: var(--rvo-timeline-step-icon-size);
+  position: absolute;
+  z-index: 1;
+}
+
+.rvo-timeline__step--substep {
+  --rvo-timeline-step-circle-size: var(--rvo-timeline-substep-circle-size);
+  --rvo-timeline-step-icon-size: var(--rvo-timeline-substep-completed-icon-size);
+
+  &.rvo-timeline__step--active::after {
+    background-color: var(--rvo-timeline-circle-dot-color);
+    background-image: none;
+    border-color: var(--rvo-timeline-circle-dot-color);
+  }
+}
+
+/* Space between the content of a step and the title of the next step. */
+.rvo-timeline__step > :last-child:not(.rvo-timeline__title) {
+  padding-block-end: var(--rvo-timeline-step-content-padding-block-end);
+}
+
+.rvo-timeline__title {
+  align-items: center;
+  color: var(--rvo-timeline-title-color);
+  display: flex;
+  font-size: var(--rvo-timeline-title-font-size);
+  font-weight: var(--rvo-timeline-title-font-weight);
+  line-height: var(--rvo-timeline-title-line-height);
+  margin-block: 0;
+  min-block-size: var(--rvo-timeline-indicator-height);
+}
+
+.rvo-timeline__step--active .rvo-timeline__title {
+  font-weight: var(--rvo-timeline-title-active-font-weight);
+}
+
+/* Text for assistive technology about the state of the step, for example "Voltooid:". */
+.rvo-timeline__status {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.rvo-timeline__date {
+  block-size: var(--rvo-timeline-date-block-size);
+  color: var(--rvo-timeline-date-color);
+  font-size: var(--rvo-timeline-date-font-size);
+  line-height: var(--rvo-timeline-date-line-height);
+  margin-block: 0;
+}
+
+.rvo-timeline__description {
+  color: var(--rvo-timeline-description-color);
+  font-size: var(--rvo-timeline-description-font-size);
+  line-height: var(--rvo-timeline-description-line-height);
+  margin-block: 0;
+}
+
+.rvo-timeline__alert {
+  align-items: center;
+  display: flex;
+  gap: var(--rvo-timeline-alert-gap);
+  min-block-size: var(--rvo-timeline-alert-block-size);
+}
+
+.rvo-timeline__link {
+  align-items: center;
+  display: flex;
+  min-block-size: var(--rvo-timeline-link-block-size);
+}
+
+/* Dotted line before the first or after the last step: there are more steps that are not shown. */
+.rvo-timeline__extension {
+  --rvo-timeline-extension-pitch: calc(var(--rvo-timeline-extension-dot-size) + var(--rvo-timeline-extension-dot-gap));
+  --rvo-timeline-extension-dots-size: calc(
+    var(--rvo-timeline-extension-dot-count) * var(--rvo-timeline-extension-pitch)
+  );
+
+  block-size: var(--rvo-timeline-indicator-height);
+  inline-size: var(--rvo-timeline-indicator-width);
+  list-style: none;
+  overflow: hidden;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    inline-size: var(--rvo-timeline-extension-dot-size);
+    inset-inline-start: calc((var(--rvo-timeline-indicator-width) - var(--rvo-timeline-extension-dot-size)) / 2);
+    position: absolute;
+  }
+
+  &::before {
+    background-image: radial-gradient(
+      circle closest-side,
+      var(--rvo-timeline-line-color) calc(100% - 0.5px),
+      transparent
+    );
+    background-repeat: repeat-y;
+    background-size: var(--rvo-timeline-extension-dot-size) var(--rvo-timeline-extension-pitch);
+    block-size: var(--rvo-timeline-extension-dots-size);
+  }
+
+  &::after {
+    background-color: var(--rvo-timeline-line-color);
+    inline-size: var(--rvo-timeline-line-width);
+    inset-inline-start: calc((var(--rvo-timeline-indicator-width) - var(--rvo-timeline-line-width)) / 2);
+  }
+}
+
+.rvo-timeline__extension--previous {
+  &::before {
+    inset-block-start: calc(var(--rvo-timeline-extension-dot-gap) / 2);
+  }
+
+  &::after {
+    inset-block: calc(
+        var(--rvo-timeline-extension-dot-gap) / 2 +
+          var(--rvo-timeline-extension-dots-size) - var(--rvo-timeline-extension-pitch) / 2
+      )
+      0;
+  }
+}
+
+.rvo-timeline__extension--next {
+  &::before {
+    inset-block-start: calc(
+      var(--rvo-timeline-indicator-height) - var(--rvo-timeline-extension-dots-size) +
+        var(--rvo-timeline-extension-dot-gap) / 2
+    );
+  }
+
+  &::after {
+    block-size: calc(
+      var(--rvo-timeline-indicator-height) - var(--rvo-timeline-extension-dots-size) +
+        var(--rvo-timeline-extension-dot-gap) / 2 + var(--rvo-timeline-extension-pitch) / 2
+    );
+    inset-block-start: 0;
+  }
+}

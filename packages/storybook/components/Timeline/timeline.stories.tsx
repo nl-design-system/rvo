@@ -1,0 +1,95 @@
+import { Tag, Timeline, TimelineStep } from '@nl-rvo/component-library-react';
+import type { Meta, StoryObj } from '@storybook/react-webpack5';
+
+export default {
+  title: 'Componenten/Timeline',
+  component: Timeline,
+  subcomponents: { TimelineStep } as never,
+  argTypes: {
+    previousUnknown: {
+      control: 'boolean',
+    },
+    nextUnknown: {
+      control: 'boolean',
+    },
+    children: {
+      table: {
+        disable: true,
+      },
+    },
+  },
+  parameters: {
+    status: {
+      type: 'PRODUCTION',
+    },
+    docusaurus: {
+      link: 'timeline',
+    },
+    design: {
+      type: 'figma',
+      url: 'https://embed.figma.com/design/Sj6myBL1Fvot5M1qGxzvEo/ROOS--RVO-Design-System-?node-id=19297-160&embed-host=share',
+    },
+  },
+} satisfies Meta<typeof Timeline>;
+type Story = StoryObj<typeof Timeline>;
+
+export const Base: Story = {
+  render: (args) => (
+    <Timeline {...args}>
+      <TimelineStep
+        title="Aanvraag ingediend"
+        state="completed"
+        statusLabel="Voltooid:"
+        date="1 januari 2000"
+        dateTime="2000-01-01"
+        description="Wij hebben uw aanvraag ontvangen."
+      />
+      <TimelineStep
+        title="Aanvraag beoordelen"
+        state="active"
+        statusLabel="Huidige stap:"
+        date="15 januari 2000"
+        dateTime="2000-01-15"
+        description="Wij beoordelen uw aanvraag."
+        alert={
+          <Tag type="warning" iconPlacement="left">
+            Actie nodig
+          </Tag>
+        }
+        link={{ href: '#', label: 'Bekijk uw aanvraag' }}
+      />
+      <TimelineStep title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
+      <TimelineStep title="Uitbetaling" />
+    </Timeline>
+  ),
+  name: 'Basis Component',
+};
+
+export const Substeps: Story = {
+  render: (args) => (
+    <Timeline {...args}>
+      <TimelineStep title="Aanvraag ingediend" state="completed" statusLabel="Voltooid:" />
+      <TimelineStep title="Controle" state="active" statusLabel="Huidige stap:" />
+      <TimelineStep title="Controle door een medewerker" substep state="completed" statusLabel="Voltooid:" />
+      <TimelineStep title="Controle van uw documenten" substep state="active" statusLabel="Huidige stap:" />
+      <TimelineStep title="Controle door een specialist" substep />
+      <TimelineStep title="Besluit" />
+    </Timeline>
+  ),
+  name: 'Substappen',
+};
+
+export const UnknownSteps: Story = {
+  args: {
+    previousUnknown: true,
+    nextUnknown: true,
+  },
+  render: (args) => (
+    <Timeline {...args}>
+      <TimelineStep title="Aanvraag ingediend" state="completed" statusLabel="Voltooid:" />
+      <TimelineStep title="Aanvraag beoordelen" state="active" statusLabel="Huidige stap:" />
+      <TimelineStep title="Besluit" />
+    </Timeline>
+  ),
+  name: 'Onbekende stappen ervoor en erna',
+};

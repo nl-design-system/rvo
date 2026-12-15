@@ -1,0 +1,40 @@
+---
+title: Timeline
+storybook: docs/componenten-timeline--documentatie
+figma: https://www.figma.com/design/Sj6myBL1Fvot5M1qGxzvEo/ROOS--RVO-Design-System-?node-id=19297-160
+hide_title: false
+hide_table_of_contents: true
+slug: /timeline
+---
+
+import { Tag, Timeline, TimelineStep } from "@nl-rvo/component-library-react";
+import ComponentExample from "@site/src/components/ComponentExample";
+
+<ComponentExample storyName="componenten-timeline--base">
+  <Timeline>
+    <TimelineStep
+      title="Aanvraag ingediend"
+      state="completed"
+      statusLabel="Voltooid:"
+      date="1 januari 2000"
+      dateTime="2000-01-01"
+      description="Wij hebben uw aanvraag ontvangen."
+    />
+    <TimelineStep
+      title="Aanvraag beoordelen"
+      state="active"
+      statusLabel="Huidige stap:"
+      date="15 januari 2000"
+      dateTime="2000-01-15"
+      description="Wij beoordelen uw aanvraag."
+      alert={
+        <Tag type="warning" iconPlacement="left">
+          Actie nodig
+        </Tag>
+      }
+      link={{ href: "#", label: "Bekijk uw aanvraag" }}
+    />
+    <TimelineStep title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
+    <TimelineStep title="Uitbetaling" />
+  </Timeline>
+</ComponentExample>

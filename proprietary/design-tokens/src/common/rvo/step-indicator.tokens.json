@@ -1,0 +1,33 @@
+{
+  "rvo": {
+    "step-indicator": {
+      "width": { "value": "33px" },
+      "height": { "value": "40px" },
+      "line": {
+        "width": { "value": "3px" },
+        "color": { "value": "{rvo.color.hemelblauw}" }
+      },
+      "circle": {
+        "size": { "value": "27px" },
+        "border-width": { "value": "3px" },
+        "border-color": { "value": "{rvo.color.hemelblauw}" },
+        "background-color": { "value": "{rvo.color.wit}" },
+        "dot-size": { "value": "15px" },
+        "dot-color": { "value": "{rvo.color.hemelblauw}" },
+        "completed": {
+          "background-color": { "value": "{rvo.color.hemelblauw}" },
+          "icon-color": { "value": "{rvo.color.wit}" },
+          "icon-size": { "value": "17px" }
+        }
+      },
+      "sm": {
+        "circle": {
+          "size": { "value": "17px" },
+          "completed": {
+            "icon-size": { "value": "11px" }
+          }
+        }
+      }
+    }
+  }
+}
