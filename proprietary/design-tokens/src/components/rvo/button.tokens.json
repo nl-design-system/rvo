@@ -283,19 +283,16 @@
           "value": "{rvo.font-weight.bold}"
         },
         "color": {
-          "value": "{rvo.color.donkerblauw}"
+          "value": "{rvo.color.lintblauw}"
         },
         "active": {
           "color": {
-            "value": "{rvo.color.donkerblauw}"
-          },
-          "background-color": {
-            "value": "{rvo.color.wit}"
+            "value": "{rvo.color.lintblauw}"
           }
         },
         "focus": {
           "color": {
-            "value": "{rvo.color.donkerblauw}"
+            "value": "{rvo.color.lintblauw}"
           },
           "border-color": {},
           "border-width": {},
@@ -304,29 +301,17 @@
           },
           "text-underline-offset": {
             "value": "{rvo.focus.text-underline-offset}"
-          },
-          "background-color": {
-            "value": "{rvo.color.wit}"
           }
         },
         "disabled": {
           "color": {
             "value": "{rvo.color.grijs-300}"
-          },
-          "background-color": {
-            "value": "{rvo.color.wit}"
           }
         },
         "hover": {
           "color": {
             "value": "{rvo.color.zwart}"
-          },
-          "background-color": {
-            "value": "{rvo.color.wit}"
           }
-        },
-        "background-color": {
-          "value": "{rvo.color.wit}"
         }
       },
       "warning-subtle": {
