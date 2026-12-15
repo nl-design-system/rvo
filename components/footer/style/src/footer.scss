@@ -65,6 +65,7 @@
       color: var(--rvo-footer-column-itemlink-hover-color);
       font-weight: var(--rvo-footer-column-itemlink-hover-font-weight);
       text-decoration: underline;
+      text-decoration-thickness: var(--rvo-footer-column-itemlink-hover-text-decoration-thickness);
     }
 
     .rvo-link:focus-visible,
