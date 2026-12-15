@@ -81,8 +81,6 @@ $rvo-alert-paddings: xs, sm, md, lg, xl, 2xl;
 }
 
 .rvo-button--subtle.rvo-button__close {
-  --utrecht-icon-color: var(--rvo-color-zwart);
-
   margin-inline-start: auto;
   min-block-size: 0;
   min-inline-size: 0;
@@ -92,13 +90,6 @@ $rvo-alert-paddings: xs, sm, md, lg, xl, 2xl;
   padding-inline-start: 0;
 
   .utrecht-icon.rvo-icon {
-    background-color: var(--utrecht-document-color);
     min-inline-size: var(--rvo-size-md);
-  }
-
-  &:hover {
-    border-radius: 0;
-    /* stylelint-disable-next-line order/properties-alphabetical-order */
-    border-block-end: 2px solid var(--rvo-color-zwart);
   }
 }
