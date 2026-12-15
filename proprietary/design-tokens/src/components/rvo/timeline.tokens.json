@@ -5,7 +5,7 @@
       "indicator": {
         "width": { "value": "{rvo.step-indicator.width}" },
         "height": { "value": "{rvo.step-indicator.height}" },
-        "gap": { "value": "10px" }
+        "gap": { "value": "calc({rvo.space.xs} + {rvo.space.3xs})" }
       },
       "line": {
         "width": { "value": "{rvo.step-indicator.line.width}" },
@@ -41,7 +41,7 @@
         }
       },
       "date": {
-        "block-size": { "value": "36px" },
+        "block-size": { "value": "calc({rvo.space.xl} + {rvo.space.sm})" },
         "color": { "value": "{rvo.color.grijs-500}" },
         "font-size": { "value": "{rvo.font-size.md}" },
         "line-height": { "value": "{rvo.line-height.md}" }
@@ -56,11 +56,11 @@
         "gap": { "value": "{rvo.space.xs}" }
       },
       "link": {
-        "block-size": { "value": "36px" }
+        "block-size": { "value": "calc({rvo.space.xl} + {rvo.space.sm})" }
       },
       "extension": {
         "dot-size": { "value": "{rvo.step-indicator.line.width}" },
-        "dot-gap": { "value": "6px" },
+        "dot-gap": { "value": "calc({rvo.space.2xs} + {rvo.space.3xs})" },
         "dot-count": { "value": "4" }
       }
     }

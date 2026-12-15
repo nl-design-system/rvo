@@ -2,7 +2,7 @@
   "rvo": {
     "step-indicator": {
       "width": { "value": "33px" },
-      "height": { "value": "40px" },
+      "height": { "value": "calc({rvo.space.2xl} + {rvo.space.xs})" },
       "line": {
         "width": { "value": "3px" },
         "color": { "value": "{rvo.color.hemelblauw}" }

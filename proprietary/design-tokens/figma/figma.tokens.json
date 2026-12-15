@@ -486,7 +486,7 @@
           "$value": "33px"
         },
         "height": {
-          "$value": "40px"
+          "$value": "calc({rvo.space.2xl} + {rvo.space.xs})"
         },
         "line": {
           "width": {
@@ -3314,7 +3314,7 @@
             "$value": "{rvo.step-indicator.height}"
           },
           "gap": {
-            "$value": "10px"
+            "$value": "calc({rvo.space.xs} + {rvo.space.3xs})"
           }
         },
         "line": {
@@ -3390,7 +3390,7 @@
         },
         "date": {
           "block-size": {
-            "$value": "36px"
+            "$value": "calc({rvo.space.xl} + {rvo.space.sm})"
           },
           "color": {
             "$value": "{rvo.color.grijs-500}"
@@ -3423,7 +3423,7 @@
         },
         "link": {
           "block-size": {
-            "$value": "36px"
+            "$value": "calc({rvo.space.xl} + {rvo.space.sm})"
           }
         },
         "extension": {
@@ -3431,7 +3431,7 @@
             "$value": "{rvo.step-indicator.line.width}"
           },
           "dot-gap": {
-            "$value": "6px"
+            "$value": "calc({rvo.space.2xs} + {rvo.space.3xs})"
           },
           "dot-count": {
             "$value": "4"
