@@ -7,15 +7,23 @@ import React from 'react';
 import { IProgressTrackerProps } from './ProgressTracker.types';
 import ProgressTrackerStep from './ProgressTrackerStep';
 
-export const ProgressTracker: React.FC<IProgressTrackerProps> = ({ children, steps, ...rootElementProps }) => {
+export const ProgressTracker: React.FC<IProgressTrackerProps> = ({
+  children,
+  steps,
+  statusLabels,
+  ...rootElementProps
+}) => {
   return (
-    <div className="rvo-progress-tracker" {...rootElementProps}>
+    <ol className="rvo-progress-tracker" {...rootElementProps}>
       {(children &&
         React.Children.map(children, (child, index) => (
-          <ProgressTrackerStep key={index} {...(child as any).props} />
+          <ProgressTrackerStep key={index} statusLabels={statusLabels} {...(child as any).props} />
         ))) ||
-        (steps && steps.map((stepProps, index) => <ProgressTrackerStep key={index} {...stepProps} />))}
-    </div>
+        (steps &&
+          steps.map((stepProps, index) => (
+            <ProgressTrackerStep key={index} statusLabels={statusLabels} {...stepProps} />
+          )))}
+    </ol>
   );
 };
 
