@@ -1960,6 +1960,9 @@
               },
               "text-decoration-thickness": {
                 "$value": "{rvo.focus.text-decoration-thickness}"
+              },
+              "text-underline-offset": {
+                "$value": "{rvo.focus.text-underline-offset}"
               }
             }
           }
