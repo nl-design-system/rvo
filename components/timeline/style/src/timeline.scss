@@ -7,6 +7,9 @@
   margin-block: 0;
   max-inline-size: var(--rvo-timeline-max-width);
   padding: 0;
+
+  /* The line and circles are backgrounds, which browsers leave out when printing by default. */
+  print-color-adjust: exact;
 }
 
 .rvo-timeline__step {
@@ -230,5 +233,49 @@
         var(--rvo-timeline-extension-dot-gap) / 2 + var(--_rvo-timeline-extension-pitch) / 2
     );
     inset-block-start: 0;
+  }
+}
+
+/*
+ * Windows high contrast and other forced color modes replace background colors,
+ * which would hide the line, the filled circles and the check mark.
+ * Draw them with system colors instead, so the states stay distinguishable.
+ */
+@media (forced-colors: active) {
+  .rvo-timeline__step::before,
+  .rvo-timeline__extension::after {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .rvo-timeline__step::after {
+    background-color: Canvas;
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .rvo-timeline__step--active::after {
+    background-image: radial-gradient(
+      circle closest-side,
+      CanvasText calc(var(--rvo-timeline-circle-dot-size) / 2),
+      transparent calc(var(--rvo-timeline-circle-dot-size) / 2 + 1px)
+    );
+  }
+
+  .rvo-timeline__step--completed::after,
+  .rvo-timeline__step--substep.rvo-timeline__step--active::after {
+    background-color: CanvasText;
+    background-image: none;
+    border-color: CanvasText;
+  }
+
+  .rvo-timeline__step--completed .rvo-timeline__title::before {
+    background-color: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .rvo-timeline__extension::before {
+    background-image: radial-gradient(circle closest-side, CanvasText calc(100% - 0.5px), transparent);
+    forced-color-adjust: none;
   }
 }

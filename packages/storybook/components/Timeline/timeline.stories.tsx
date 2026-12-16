@@ -1,4 +1,4 @@
-import { Tag, Timeline, TimelineStep } from '@nl-rvo/component-library-react';
+import { Paragraph, Tag, Timeline, TimelineStep } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 export default {
@@ -105,4 +105,36 @@ export const SingleStep: Story = {
     </Timeline>
   ),
   name: 'Eén stap',
+};
+
+export const LongContent: Story = {
+  render: (args) => (
+    <Timeline {...args}>
+      <TimelineStep
+        title="Aanvraag ingediend bij de Rijksdienst voor Ondernemend Nederland via het online formulier"
+        state="completed"
+        date="Ontvangen op maandag 1 januari 2000 om 12:00 uur, verwerkt op dinsdag 2 januari 2000"
+        dateTime="2000-01-01T12:00"
+        description="Wij hebben uw aanvraag ontvangen en controleren of alle gegevens compleet zijn."
+      />
+      <TimelineStep
+        title={
+          <>
+            Besluit over <strong>uw aanvraag</strong> volgt
+          </>
+        }
+        state="active"
+      />
+      <TimelineStep
+        title="Controle van uw documenten"
+        substep
+        state="active"
+        description="Een medewerker controleert de documenten die u heeft meegestuurd."
+      />
+      <TimelineStep title="Uitbetaling">
+        <Paragraph>Extra inhoud van de stap, als children meegegeven.</Paragraph>
+      </TimelineStep>
+    </Timeline>
+  ),
+  name: 'Lange en opgemaakte teksten',
 };
