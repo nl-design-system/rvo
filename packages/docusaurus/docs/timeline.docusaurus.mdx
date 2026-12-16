@@ -7,8 +7,10 @@ hide_table_of_contents: true
 slug: /timeline
 ---
 
-import { Tag, Timeline, TimelineStep } from "@nl-rvo/component-library-react";
+import { Paragraph, Tag, Timeline, TimelineStep } from "@nl-rvo/component-library-react";
 import ComponentExample from "@site/src/components/ComponentExample";
+
+Basis:
 
 <ComponentExample storyName="componenten-timeline--base">
   <Timeline>
@@ -34,5 +36,73 @@ import ComponentExample from "@site/src/components/ComponentExample";
     />
     <TimelineStep title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
     <TimelineStep title="Uitbetaling" />
+  </Timeline>
+</ComponentExample>
+
+Substappen:
+
+<ComponentExample storyName="componenten-timeline--substeps">
+  <Timeline>
+    <TimelineStep title="Aanvraag ingediend" state="completed" />
+    <TimelineStep title="Controle" state="active" />
+    <TimelineStep title="Controle door een medewerker" substep state="completed" />
+    <TimelineStep title="Controle van uw documenten" substep state="active" />
+    <TimelineStep title="Controle door een specialist" substep />
+    <TimelineStep title="Besluit" />
+  </Timeline>
+</ComponentExample>
+
+Onbekende stappen ervoor en erna:
+
+<ComponentExample storyName="componenten-timeline--unknown-steps">
+  <Timeline previousUnknown nextUnknown>
+    <TimelineStep title="Aanvraag ingediend" state="completed" />
+    <TimelineStep title="Aanvraag beoordelen" state="active" />
+    <TimelineStep title="Besluit" />
+  </Timeline>
+</ComponentExample>
+
+Eén stap:
+
+<ComponentExample storyName="componenten-timeline--single-step">
+  <Timeline>
+    <TimelineStep
+      title="Aanvraag ingediend"
+      state="completed"
+      date="1 januari 2000"
+      dateTime="2000-01-01"
+      description="Wij hebben uw aanvraag ontvangen."
+    />
+  </Timeline>
+</ComponentExample>
+
+Lange en opgemaakte teksten:
+
+<ComponentExample storyName="componenten-timeline--long-content">
+  <Timeline>
+    <TimelineStep
+      title="Aanvraag ingediend bij de Rijksdienst voor Ondernemend Nederland via het online formulier"
+      state="completed"
+      date="Ontvangen op maandag 1 januari 2000 om 12:00 uur, verwerkt op dinsdag 2 januari 2000"
+      dateTime="2000-01-01T12:00"
+      description="Wij hebben uw aanvraag ontvangen en controleren of alle gegevens compleet zijn."
+    />
+    <TimelineStep
+      title={
+        <>
+          Besluit over <strong>uw aanvraag</strong> volgt
+        </>
+      }
+      state="active"
+    />
+    <TimelineStep
+      title="Controle van uw documenten"
+      substep
+      state="active"
+      description="Een medewerker controleert de documenten die u heeft meegestuurd."
+    />
+    <TimelineStep title="Uitbetaling">
+      <Paragraph noSpacing>Extra inhoud van de stap, als children meegegeven.</Paragraph>
+    </TimelineStep>
   </Timeline>
 </ComponentExample>

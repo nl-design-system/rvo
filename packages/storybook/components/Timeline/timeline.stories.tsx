@@ -132,7 +132,7 @@ export const LongContent: Story = {
         description="Een medewerker controleert de documenten die u heeft meegestuurd."
       />
       <TimelineStep title="Uitbetaling">
-        <Paragraph>Extra inhoud van de stap, als children meegegeven.</Paragraph>
+        <Paragraph noSpacing>Extra inhoud van de stap, als children meegegeven.</Paragraph>
       </TimelineStep>
     </Timeline>
   ),
