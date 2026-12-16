@@ -171,7 +171,9 @@ components/<name>/
     src/
       <name>.scss       # BEM + design tokens
   package.json          # @nl-rvo/css-<name>
-  README.mdx
+  docs/
+    intro.mdx           # short introduction (lead paragraph)
+    documentation.mdx   # usage guidelines (anatomy, richtlijnen, sources)
   CHANGELOG.md
 ```
 
