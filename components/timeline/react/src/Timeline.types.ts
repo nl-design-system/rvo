@@ -35,7 +35,11 @@ export interface ITimelineStepProps extends Omit<LiHTMLAttributes<HTMLLIElement>
   alert?: ReactNode;
   /** Link to more information about the step. */
   link?: ITimelineStepLink;
-  /** Text for assistive technology about the state, placed before the title, for example "Voltooid:". */
+  /**
+   * Text for assistive technology about the state, placed before the title.
+   * Defaults to "Voltooid:" for `completed`, "Huidige stap:" for `active` and "Huidige substap:" for an active substep.
+   * Pass an empty string to leave it out.
+   */
   statusLabel?: string;
   /** Extra content, shown below the link. */
   children?: ReactNode;

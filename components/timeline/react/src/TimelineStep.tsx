@@ -8,6 +8,13 @@ import { Link } from '@nl-rvo/react-link';
 import '@nl-rvo/css-timeline/timeline.css';
 import { ITimelineStepProps } from './Timeline.types';
 
+/* The state is only shown visually, so it is also given as text for assistive technology. */
+const getDefaultStatusLabel = (state: ITimelineStepProps['state'], substep?: boolean): string | undefined => {
+  if (state === 'completed') return 'Voltooid:';
+  if (state === 'active') return substep ? 'Huidige substap:' : 'Huidige stap:';
+  return undefined;
+};
+
 export const TimelineStep: React.FC<ITimelineStepProps> = ({
   title,
   state = 'default',
@@ -17,7 +24,7 @@ export const TimelineStep: React.FC<ITimelineStepProps> = ({
   description,
   alert,
   link,
-  statusLabel,
+  statusLabel = getDefaultStatusLabel(state, substep),
   className,
   children,
   ...rootElementProps
@@ -29,7 +36,6 @@ export const TimelineStep: React.FC<ITimelineStepProps> = ({
       substep && 'rvo-timeline__step--substep',
       className,
     )}
-    aria-current={state === 'active' ? 'step' : undefined}
     {...rootElementProps}
   >
     <div className="rvo-timeline__title">

@@ -10,13 +10,13 @@
 }
 
 .rvo-timeline__step {
-  --rvo-timeline-step-circle-size: var(--rvo-timeline-circle-size);
-  --rvo-timeline-step-icon-size: var(--rvo-timeline-completed-icon-size);
-  --rvo-timeline-step-circle-offset-block: calc(
-    (var(--rvo-timeline-indicator-height) - var(--rvo-timeline-step-circle-size)) / 2
+  --_rvo-timeline-step-circle-size: var(--rvo-timeline-circle-size);
+  --_rvo-timeline-step-icon-size: var(--rvo-timeline-completed-icon-size);
+  --_rvo-timeline-step-circle-offset-block: calc(
+    (var(--rvo-timeline-indicator-height) - var(--_rvo-timeline-step-circle-size)) / 2
   );
-  --rvo-timeline-step-circle-offset-inline: calc(
-    (var(--rvo-timeline-indicator-width) - var(--rvo-timeline-step-circle-size)) / 2
+  --_rvo-timeline-step-circle-offset-inline: calc(
+    (var(--rvo-timeline-indicator-width) - var(--_rvo-timeline-step-circle-size)) / 2
   );
 
   padding-inline-start: calc(var(--rvo-timeline-indicator-width) + var(--rvo-timeline-indicator-gap));
@@ -35,14 +35,14 @@
   /* The circle hides the line behind it. */
   &::after {
     background-color: var(--rvo-timeline-circle-background-color);
-    block-size: var(--rvo-timeline-step-circle-size);
+    block-size: var(--_rvo-timeline-step-circle-size);
     border: var(--rvo-timeline-circle-border-width) solid var(--rvo-timeline-circle-border-color);
     border-radius: 50%;
     box-sizing: border-box;
     content: "";
-    inline-size: var(--rvo-timeline-step-circle-size);
-    inset-block-start: var(--rvo-timeline-step-circle-offset-block);
-    inset-inline-start: var(--rvo-timeline-step-circle-offset-inline);
+    inline-size: var(--_rvo-timeline-step-circle-size);
+    inset-block-start: var(--_rvo-timeline-step-circle-offset-block);
+    inset-inline-start: var(--_rvo-timeline-step-circle-offset-inline);
     position: absolute;
   }
 
@@ -77,26 +77,26 @@
 /* The check mark of a completed step is drawn by the title, so it lies on top of the circle. */
 .rvo-timeline__step--completed .rvo-timeline__title::before {
   background-color: var(--rvo-timeline-completed-icon-color);
-  block-size: var(--rvo-timeline-step-circle-size);
+  block-size: var(--_rvo-timeline-step-circle-size);
   content: "";
-  inline-size: var(--rvo-timeline-step-circle-size);
-  inset-block-start: var(--rvo-timeline-step-circle-offset-block);
-  inset-inline-start: var(--rvo-timeline-step-circle-offset-inline);
+  inline-size: var(--_rvo-timeline-step-circle-size);
+  inset-block-start: var(--_rvo-timeline-step-circle-offset-block);
+  inset-inline-start: var(--_rvo-timeline-step-circle-offset-inline);
   -webkit-mask-image: var(--rvo-icon-vinkje);
   mask-image: var(--rvo-icon-vinkje);
   -webkit-mask-position: center center;
   mask-position: center center;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-size: var(--rvo-timeline-step-icon-size);
-  mask-size: var(--rvo-timeline-step-icon-size);
+  -webkit-mask-size: var(--_rvo-timeline-step-icon-size);
+  mask-size: var(--_rvo-timeline-step-icon-size);
   position: absolute;
   z-index: 1;
 }
 
 .rvo-timeline__step--substep {
-  --rvo-timeline-step-circle-size: var(--rvo-timeline-substep-circle-size);
-  --rvo-timeline-step-icon-size: var(--rvo-timeline-substep-completed-icon-size);
+  --_rvo-timeline-step-circle-size: var(--rvo-timeline-substep-circle-size);
+  --_rvo-timeline-step-icon-size: var(--rvo-timeline-substep-completed-icon-size);
 
   &.rvo-timeline__step--active::after {
     background-color: var(--rvo-timeline-circle-dot-color);
@@ -136,11 +136,11 @@
 }
 
 .rvo-timeline__date {
-  block-size: var(--rvo-timeline-date-block-size);
   color: var(--rvo-timeline-date-color);
   font-size: var(--rvo-timeline-date-font-size);
   line-height: var(--rvo-timeline-date-line-height);
   margin-block: 0;
+  min-block-size: var(--rvo-timeline-date-block-size);
 }
 
 .rvo-timeline__description {
@@ -165,9 +165,9 @@
 
 /* Dotted line before the first or after the last step: there are more steps that are not shown. */
 .rvo-timeline__extension {
-  --rvo-timeline-extension-pitch: calc(var(--rvo-timeline-extension-dot-size) + var(--rvo-timeline-extension-dot-gap));
-  --rvo-timeline-extension-dots-size: calc(
-    var(--rvo-timeline-extension-dot-count) * var(--rvo-timeline-extension-pitch)
+  --_rvo-timeline-extension-pitch: calc(var(--rvo-timeline-extension-dot-size) + var(--rvo-timeline-extension-dot-gap));
+  --_rvo-timeline-extension-dots-size: calc(
+    var(--rvo-timeline-extension-dot-count) * var(--_rvo-timeline-extension-pitch)
   );
 
   block-size: var(--rvo-timeline-indicator-height);
@@ -191,8 +191,8 @@
       transparent
     );
     background-repeat: repeat-y;
-    background-size: var(--rvo-timeline-extension-dot-size) var(--rvo-timeline-extension-pitch);
-    block-size: var(--rvo-timeline-extension-dots-size);
+    background-size: var(--rvo-timeline-extension-dot-size) var(--_rvo-timeline-extension-pitch);
+    block-size: var(--_rvo-timeline-extension-dots-size);
   }
 
   &::after {
@@ -210,7 +210,7 @@
   &::after {
     inset-block: calc(
         var(--rvo-timeline-extension-dot-gap) / 2 +
-          var(--rvo-timeline-extension-dots-size) - var(--rvo-timeline-extension-pitch) / 2
+          var(--_rvo-timeline-extension-dots-size) - var(--_rvo-timeline-extension-pitch) / 2
       )
       0;
   }
@@ -219,15 +219,15 @@
 .rvo-timeline__extension--next {
   &::before {
     inset-block-start: calc(
-      var(--rvo-timeline-indicator-height) - var(--rvo-timeline-extension-dots-size) +
+      var(--rvo-timeline-indicator-height) - var(--_rvo-timeline-extension-dots-size) +
         var(--rvo-timeline-extension-dot-gap) / 2
     );
   }
 
   &::after {
     block-size: calc(
-      var(--rvo-timeline-indicator-height) - var(--rvo-timeline-extension-dots-size) +
-        var(--rvo-timeline-extension-dot-gap) / 2 + var(--rvo-timeline-extension-pitch) / 2
+      var(--rvo-timeline-indicator-height) - var(--_rvo-timeline-extension-dots-size) +
+        var(--rvo-timeline-extension-dot-gap) / 2 + var(--_rvo-timeline-extension-pitch) / 2
     );
     inset-block-start: 0;
   }

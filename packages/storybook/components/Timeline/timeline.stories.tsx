@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 export default {
   title: 'Componenten/Timeline',
   component: Timeline,
-  subcomponents: { TimelineStep } as never,
+  subcomponents: { TimelineStep },
   argTypes: {
     previousUnknown: {
       control: 'boolean',
@@ -20,7 +20,7 @@ export default {
   },
   parameters: {
     status: {
-      type: 'PRODUCTION',
+      type: 'BETA',
     },
     docusaurus: {
       link: 'timeline',
@@ -39,7 +39,6 @@ export const Base: Story = {
       <TimelineStep
         title="Aanvraag ingediend"
         state="completed"
-        statusLabel="Voltooid:"
         date="1 januari 2000"
         dateTime="2000-01-01"
         description="Wij hebben uw aanvraag ontvangen."
@@ -47,7 +46,6 @@ export const Base: Story = {
       <TimelineStep
         title="Aanvraag beoordelen"
         state="active"
-        statusLabel="Huidige stap:"
         date="15 januari 2000"
         dateTime="2000-01-15"
         description="Wij beoordelen uw aanvraag."
@@ -68,10 +66,10 @@ export const Base: Story = {
 export const Substeps: Story = {
   render: (args) => (
     <Timeline {...args}>
-      <TimelineStep title="Aanvraag ingediend" state="completed" statusLabel="Voltooid:" />
-      <TimelineStep title="Controle" state="active" statusLabel="Huidige stap:" />
-      <TimelineStep title="Controle door een medewerker" substep state="completed" statusLabel="Voltooid:" />
-      <TimelineStep title="Controle van uw documenten" substep state="active" statusLabel="Huidige stap:" />
+      <TimelineStep title="Aanvraag ingediend" state="completed" />
+      <TimelineStep title="Controle" state="active" />
+      <TimelineStep title="Controle door een medewerker" substep state="completed" />
+      <TimelineStep title="Controle van uw documenten" substep state="active" />
       <TimelineStep title="Controle door een specialist" substep />
       <TimelineStep title="Besluit" />
     </Timeline>
@@ -86,10 +84,25 @@ export const UnknownSteps: Story = {
   },
   render: (args) => (
     <Timeline {...args}>
-      <TimelineStep title="Aanvraag ingediend" state="completed" statusLabel="Voltooid:" />
-      <TimelineStep title="Aanvraag beoordelen" state="active" statusLabel="Huidige stap:" />
+      <TimelineStep title="Aanvraag ingediend" state="completed" />
+      <TimelineStep title="Aanvraag beoordelen" state="active" />
       <TimelineStep title="Besluit" />
     </Timeline>
   ),
   name: 'Onbekende stappen ervoor en erna',
+};
+
+export const SingleStep: Story = {
+  render: (args) => (
+    <Timeline {...args}>
+      <TimelineStep
+        title="Aanvraag ingediend"
+        state="completed"
+        date="1 januari 2000"
+        dateTime="2000-01-01"
+        description="Wij hebben uw aanvraag ontvangen."
+      />
+    </Timeline>
+  ),
+  name: 'Eén stap',
 };
