@@ -40,8 +40,7 @@ export const TimelineStep: React.FC<ITimelineStepProps> = ({
   >
     <div className="rvo-timeline__title">
       {statusLabel && <span className="rvo-timeline__status">{statusLabel} </span>}
-      {/* One flex item for the whole title, so spaces and line breaks around inline elements are kept. */}
-      <span className="rvo-timeline__title-text">{title}</span>
+      {title}
     </div>
     {date && <div className="rvo-timeline__date">{dateTime ? <time dateTime={dateTime}>{date}</time> : date}</div>}
     {description && <div className="rvo-timeline__description">{description}</div>}

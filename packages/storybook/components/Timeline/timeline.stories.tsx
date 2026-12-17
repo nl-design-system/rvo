@@ -117,14 +117,7 @@ export const LongContent: Story = {
         dateTime="2000-01-01T12:00"
         description="Wij hebben uw aanvraag ontvangen en controleren of alle gegevens compleet zijn."
       />
-      <TimelineStep
-        title={
-          <>
-            Besluit over <strong>uw aanvraag</strong> volgt
-          </>
-        }
-        state="active"
-      />
+      <TimelineStep title="Besluit over uw aanvraag volgt" state="active" />
       <TimelineStep
         title="Controle van uw documenten"
         substep
@@ -136,5 +129,5 @@ export const LongContent: Story = {
       </TimelineStep>
     </Timeline>
   ),
-  name: 'Lange en opgemaakte teksten',
+  name: 'Lange teksten',
 };
