@@ -185,6 +185,14 @@ Docusaurus pages live in `packages/storybook/components/<Name>/<name>.docpage.md
 - Strict TypeScript; no implicit `any`, no implicit returns.
 - Named exports only — no default exports.
 - Props interfaces extend the matching HTML element: `interface IFooProps extends HTMLAttributes<HTMLDivElement>`
+- Do not redeclare props that the extended HTML interface already has, such as `children`.
+- Do not add JSDoc comments to props in `<Name>.types.ts`. Storybook documents the props.
+- Name boolean props so that they read as a question and make clear what `true` does, with a prefix such as `is`, `has` or `show`. Avoid vague words: `isStartUncertain`, not `previousUnknown`.
+- Type text props as `string`, not `ReactNode`, for example `title`. Use `ReactNode` only when the prop must hold other components. ROOS determines how text looks, not the user of the component.
+- Let ROOS format data. Accept one prop with the raw value, for example an ISO date in `dateTime`, and let the component format it. Do not add a second prop with free display text.
+- Do not add props for values that follow from other props. Derive them in the component, for example a status text from `state`.
+- Do not write `undefined` explicitly in JSX attributes or ternaries. Leave the attribute out with a conditional spread, or compute the value before the `return`.
+- Expose the child of a compound component as a subcomponent, for example `Accordion.Item` and `Timeline.Step`. Do not export the child component separately.
 - License header in every source file:
 
   ```ts
@@ -205,7 +213,7 @@ Docusaurus pages live in `packages/storybook/components/<Name>/<name>.docpage.md
 - Follow the [NL Design System token architecture](https://nldesignsystem.nl/handboek/huisstijl/design-tokens/): a component's SCSS only references its own component tokens (`--rvo-<component>-*`). Component tokens in turn reference common or brand tokens, and that mapping lives in the token files, not in the SCSS. Do not reference common tokens such as `--rvo-space-*` or `--rvo-font-size-*` directly in component SCSS. Create a component token instead, for example `--rvo-<component>-<size>-gap`.
 - Never add fallback values to `var()` for design tokens (`var(--rvo-tabs-gap, 8px)`). Component tokens are always defined by `@nl-rvo/design-tokens`; a fallback hides a missing or misnamed token.
 - No inline styles. No custom CSS outside the component's own `index.scss`.
-- BEM naming. Use SCSS nesting for BEM modifiers (`&--modifier`), pseudo-classes (`&:hover`), and child selectors — not for arbitrary descendants.
+- BEM naming. Nest all rules under the block: elements (`&__element`), modifiers (`&--modifier`), pseudo-classes and pseudo-elements (`&:hover`, `&::before`), selectors that combine elements (`.rvo-foo__item--active .rvo-foo__title` inside `&--active`), and media queries such as `@media (forced-colors: active)`.
 - Import `index.scss` inside `template.tsx`.
 
 ### Heading structure
