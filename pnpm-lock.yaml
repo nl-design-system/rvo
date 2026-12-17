@@ -1038,6 +1038,17 @@ importers:
 
   components/tag/style: {}
 
+  components/timeline/react:
+    dependencies:
+      '@nl-rvo/css-timeline':
+        specifier: workspace:*
+        version: link:../style
+      '@nl-rvo/react-link':
+        specifier: workspace:*
+        version: link:../../link/react
+
+  components/timeline/style: {}
+
   components/toggle/react:
     dependencies:
       '@nl-rvo/css-toggle':
@@ -1243,6 +1254,9 @@ importers:
       '@nl-rvo/css-tag':
         specifier: workspace:*
         version: link:../../components/tag/style
+      '@nl-rvo/css-timeline':
+        specifier: workspace:*
+        version: link:../../components/timeline/style
       '@nl-rvo/css-toggle':
         specifier: workspace:*
         version: link:../../components/toggle/style
@@ -1469,6 +1483,9 @@ importers:
       '@nl-rvo/react-tag':
         specifier: workspace:*
         version: link:../../components/tag/react
+      '@nl-rvo/react-timeline':
+        specifier: workspace:*
+        version: link:../../components/timeline/react
       '@nl-rvo/react-toggle':
         specifier: workspace:*
         version: link:../../components/toggle/react

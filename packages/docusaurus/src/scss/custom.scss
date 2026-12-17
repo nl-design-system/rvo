@@ -262,6 +262,11 @@ html.blog-wrapper.plugin-blog {
   .componentExample_Qbwy p {
     margin-block-end: 16px !important;
   }
+
+  // Respect paragraphs that explicitly have no spacing, for example inside a timeline step.
+  .componentExample_Qbwy p.rvo-paragraph--no-spacing {
+    margin-block: 0 !important;
+  }
 }
 
 a.rvo-skip-link,

@@ -425,7 +425,7 @@ ItemList, LayoutFlow, Link, Loader, Logo, MaxWidthLayout,
 MenuBar, MenuBarItem, SubMenu, List,
 PageNumberNavigation, Pagination, Paragraph, ProgressTracker, Quote,
 ScrollableContent, SidebarLayout, Skeleton, SkipLink,
-StatusIcon, StatusIndicator, Table, Tabs, TabItem, Tag, Toggle,
+StatusIcon, StatusIndicator, Table, Tabs, TabItem, Tag, Timeline (+ TimelineStep), Toggle,
 UtilityBackground, UtilityBorder, UtilityText, UtilityPadding, UtilityMargin, UtilityTextTypes,
 ThemeProvider
 ```
