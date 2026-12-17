@@ -1,10 +1,10 @@
-import { Paragraph, Tag, Timeline, TimelineStep } from '@nl-rvo/component-library-react';
+import { Paragraph, Tag, Timeline } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 export default {
   title: 'Componenten/Timeline',
   component: Timeline,
-  subcomponents: { TimelineStep },
+  subcomponents: { 'Timeline.Step': Timeline.Step },
   argTypes: {
     isStartUncertain: {
       control: 'boolean',
@@ -36,13 +36,13 @@ type Story = StoryObj<typeof Timeline>;
 export const Base: Story = {
   render: (args) => (
     <Timeline {...args}>
-      <TimelineStep
+      <Timeline.Step
         title="Aanvraag ingediend"
         state="completed"
         dateTime="2000-01-01"
         description="Wij hebben uw aanvraag ontvangen."
       />
-      <TimelineStep
+      <Timeline.Step
         title="Aanvraag beoordelen"
         state="active"
         dateTime="2000-01-15"
@@ -54,8 +54,8 @@ export const Base: Story = {
         }
         link={{ href: '#', label: 'Bekijk uw aanvraag' }}
       />
-      <TimelineStep title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
-      <TimelineStep title="Uitbetaling" />
+      <Timeline.Step title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
+      <Timeline.Step title="Uitbetaling" />
     </Timeline>
   ),
   name: 'Basis Component',
@@ -64,12 +64,12 @@ export const Base: Story = {
 export const Substeps: Story = {
   render: (args) => (
     <Timeline {...args}>
-      <TimelineStep title="Aanvraag ingediend" state="completed" />
-      <TimelineStep title="Controle" state="active" />
-      <TimelineStep title="Controle door een medewerker" substep state="completed" />
-      <TimelineStep title="Controle van uw documenten" substep state="active" />
-      <TimelineStep title="Controle door een specialist" substep />
-      <TimelineStep title="Besluit" />
+      <Timeline.Step title="Aanvraag ingediend" state="completed" />
+      <Timeline.Step title="Controle" state="active" />
+      <Timeline.Step title="Controle door een medewerker" substep state="completed" />
+      <Timeline.Step title="Controle van uw documenten" substep state="active" />
+      <Timeline.Step title="Controle door een specialist" substep />
+      <Timeline.Step title="Besluit" />
     </Timeline>
   ),
   name: 'Substappen',
@@ -82,9 +82,9 @@ export const UncertainStartAndEnd: Story = {
   },
   render: (args) => (
     <Timeline {...args}>
-      <TimelineStep title="Aanvraag ingediend" state="completed" />
-      <TimelineStep title="Aanvraag beoordelen" state="active" />
-      <TimelineStep title="Besluit" />
+      <Timeline.Step title="Aanvraag ingediend" state="completed" />
+      <Timeline.Step title="Aanvraag beoordelen" state="active" />
+      <Timeline.Step title="Besluit" />
     </Timeline>
   ),
   name: 'Onzeker begin en einde',
@@ -93,7 +93,7 @@ export const UncertainStartAndEnd: Story = {
 export const SingleStep: Story = {
   render: (args) => (
     <Timeline {...args}>
-      <TimelineStep
+      <Timeline.Step
         title="Aanvraag ingediend"
         state="completed"
         dateTime="2000-01-01"
@@ -107,22 +107,22 @@ export const SingleStep: Story = {
 export const LongContent: Story = {
   render: (args) => (
     <Timeline {...args}>
-      <TimelineStep
+      <Timeline.Step
         title="Aanvraag ingediend bij de Rijksdienst voor Ondernemend Nederland via het online formulier"
         state="completed"
         dateTime="2000-01-01T12:00"
         description="Wij hebben uw aanvraag ontvangen en controleren of alle gegevens compleet zijn."
       />
-      <TimelineStep title="Besluit over uw aanvraag volgt" state="active" />
-      <TimelineStep
+      <Timeline.Step title="Besluit over uw aanvraag volgt" state="active" />
+      <Timeline.Step
         title="Controle van uw documenten"
         substep
         state="active"
         description="Een medewerker controleert de documenten die u heeft meegestuurd."
       />
-      <TimelineStep title="Uitbetaling">
+      <Timeline.Step title="Uitbetaling">
         <Paragraph noSpacing>Extra inhoud van de stap, als children meegegeven.</Paragraph>
-      </TimelineStep>
+      </Timeline.Step>
     </Timeline>
   ),
   name: 'Lange teksten',

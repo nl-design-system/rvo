@@ -7,7 +7,7 @@ hide_table_of_contents: true
 slug: /timeline
 ---
 
-import { Paragraph, Tag, Timeline, TimelineStep } from "@nl-rvo/component-library-react";
+import { Paragraph, Tag, Timeline } from "@nl-rvo/component-library-react";
 import ComponentExample from "@site/src/components/ComponentExample";
 import Intro from "@components/timeline/docs/intro.mdx";
 import Usage from "@components/timeline/docs/documentation.mdx";
@@ -18,13 +18,13 @@ Basis:
 
 <ComponentExample storyName="componenten-timeline--base">
   <Timeline>
-    <TimelineStep
+    <Timeline.Step
       title="Aanvraag ingediend"
       state="completed"
       dateTime="2000-01-01"
       description="Wij hebben uw aanvraag ontvangen."
     />
-    <TimelineStep
+    <Timeline.Step
       title="Aanvraag beoordelen"
       state="active"
       dateTime="2000-01-15"
@@ -36,8 +36,8 @@ Basis:
       }
       link={{ href: "#", label: "Bekijk uw aanvraag" }}
     />
-    <TimelineStep title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
-    <TimelineStep title="Uitbetaling" />
+    <Timeline.Step title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
+    <Timeline.Step title="Uitbetaling" />
   </Timeline>
 </ComponentExample>
 
@@ -45,12 +45,12 @@ Substappen:
 
 <ComponentExample storyName="componenten-timeline--substeps">
   <Timeline>
-    <TimelineStep title="Aanvraag ingediend" state="completed" />
-    <TimelineStep title="Controle" state="active" />
-    <TimelineStep title="Controle door een medewerker" substep state="completed" />
-    <TimelineStep title="Controle van uw documenten" substep state="active" />
-    <TimelineStep title="Controle door een specialist" substep />
-    <TimelineStep title="Besluit" />
+    <Timeline.Step title="Aanvraag ingediend" state="completed" />
+    <Timeline.Step title="Controle" state="active" />
+    <Timeline.Step title="Controle door een medewerker" substep state="completed" />
+    <Timeline.Step title="Controle van uw documenten" substep state="active" />
+    <Timeline.Step title="Controle door een specialist" substep />
+    <Timeline.Step title="Besluit" />
   </Timeline>
 </ComponentExample>
 
@@ -58,9 +58,9 @@ Onzeker begin en einde:
 
 <ComponentExample storyName="componenten-timeline--uncertain-start-and-end">
   <Timeline isStartUncertain isEndUncertain>
-    <TimelineStep title="Aanvraag ingediend" state="completed" />
-    <TimelineStep title="Aanvraag beoordelen" state="active" />
-    <TimelineStep title="Besluit" />
+    <Timeline.Step title="Aanvraag ingediend" state="completed" />
+    <Timeline.Step title="Aanvraag beoordelen" state="active" />
+    <Timeline.Step title="Besluit" />
   </Timeline>
 </ComponentExample>
 
@@ -68,7 +68,7 @@ Eén stap:
 
 <ComponentExample storyName="componenten-timeline--single-step">
   <Timeline>
-    <TimelineStep
+    <Timeline.Step
       title="Aanvraag ingediend"
       state="completed"
       dateTime="2000-01-01"
@@ -81,25 +81,25 @@ Lange teksten:
 
 <ComponentExample storyName="componenten-timeline--long-content">
   <Timeline>
-    <TimelineStep
+    <Timeline.Step
       title="Aanvraag ingediend bij de Rijksdienst voor Ondernemend Nederland via het online formulier"
       state="completed"
       dateTime="2000-01-01T12:00"
       description="Wij hebben uw aanvraag ontvangen en controleren of alle gegevens compleet zijn."
     />
-    <TimelineStep
+    <Timeline.Step
       title="Besluit over uw aanvraag volgt"
       state="active"
     />
-    <TimelineStep
+    <Timeline.Step
       title="Controle van uw documenten"
       substep
       state="active"
       description="Een medewerker controleert de documenten die u heeft meegestuurd."
     />
-    <TimelineStep title="Uitbetaling">
+    <Timeline.Step title="Uitbetaling">
       <Paragraph noSpacing>Extra inhoud van de stap, als children meegegeven.</Paragraph>
-    </TimelineStep>
+    </Timeline.Step>
   </Timeline>
 </ComponentExample>
 

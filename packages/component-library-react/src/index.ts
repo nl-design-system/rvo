@@ -62,7 +62,7 @@ export { StatusIndicator } from '@nl-rvo/react-status-indicator';
 export { Table } from '@nl-rvo/react-table';
 export { Tabs, TabItem } from '@nl-rvo/react-tabs';
 export { Tag } from '@nl-rvo/react-tag';
-export { Timeline, TimelineStep } from '@nl-rvo/react-timeline';
+export { Timeline } from '@nl-rvo/react-timeline';
 export { Toggle } from '@nl-rvo/react-toggle';
 
 // // utilities
