@@ -425,7 +425,7 @@ ItemList, LayoutFlow, Link, Loader, Logo, MaxWidthLayout,
 MenuBar, MenuBarItem, SubMenu, List,
 PageNumberNavigation, Pagination, Paragraph, ProgressTracker, Quote,
 ScrollableContent, SidebarLayout, Skeleton, SkipLink,
-StatusIcon, StatusIndicator, Table, Tabs, TabItem, Tag, Toggle,
+StatusIcon, StatusIndicator, Table, Tabs, TabItem, Tag, Timeline (+ Timeline.Step), Toggle,
 UtilityBackground, UtilityBorder, UtilityText, UtilityPadding, UtilityMargin, UtilityTextTypes,
 ThemeProvider
 ```
@@ -484,6 +484,17 @@ Use `Accordion.Item` as child — not the standalone `AccordionItem` component:
 <Accordion>
   <Accordion.Item label="Title">Content</Accordion.Item>
 </Accordion>
+```
+
+### Timeline
+
+Use `Timeline.Step` as child. There is no standalone `TimelineStep` export:
+
+```tsx
+<Timeline>
+  <Timeline.Step title="Aanvraag ingediend" state="completed" dateTime="2000-01-01" />
+  <Timeline.Step title="Aanvraag beoordelen" state="active" />
+</Timeline>
 ```
 
 ### MenuBar
