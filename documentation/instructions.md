@@ -323,7 +323,7 @@ Before creating a new changeset, check whether the branch already has one (`ls .
 
 - **First line**: follows [Conventional Commits](#conventional-commits), usually the same as the PR title.
 - **Bump type**: `patch` for fixes and small improvements, `minor` for new features, `major` for breaking changes. It matches the commit type, see [Conventional Commits](#conventional-commits).
-- Always include `@nl-rvo/component-library-css` and `@nl-rvo/component-library-react` in every changeset that touches a component.
+- Do not include `@nl-rvo/component-library-css` and `@nl-rvo/component-library-react` in a changeset. They depend on every component package through `workspace:*`, so Changesets bumps them automatically when a component package is released.
 - Always include `@nl-rvo/design-tokens` when any file under `proprietary/design-tokens/` is changed.
 - Always include every utility package (`@nl-rvo/utility-*`) whose `package.json` was modified.
 
