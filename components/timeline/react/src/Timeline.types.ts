@@ -5,7 +5,6 @@
 import type { HTMLAttributes, LiHTMLAttributes, ReactNode } from 'react';
 
 export interface ITimelineProps extends HTMLAttributes<HTMLOListElement> {
-  children?: ReactNode;
   previousUnknown?: boolean;
   nextUnknown?: boolean;
 }
