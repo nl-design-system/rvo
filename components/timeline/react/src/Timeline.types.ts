@@ -23,5 +23,4 @@ export interface ITimelineStepProps extends Omit<LiHTMLAttributes<HTMLLIElement>
   alert?: ReactNode;
   link?: ITimelineStepLink;
   statusLabel?: string;
-  children?: ReactNode;
 }
