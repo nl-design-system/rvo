@@ -5,8 +5,8 @@
 import type { HTMLAttributes, LiHTMLAttributes, ReactNode } from 'react';
 
 export interface ITimelineProps extends HTMLAttributes<HTMLOListElement> {
-  previousUnknown?: boolean;
-  nextUnknown?: boolean;
+  isStartUncertain?: boolean;
+  isEndUncertain?: boolean;
 }
 
 export interface ITimelineStepLink {

@@ -6,10 +6,10 @@ export default {
   component: Timeline,
   subcomponents: { TimelineStep },
   argTypes: {
-    previousUnknown: {
+    isStartUncertain: {
       control: 'boolean',
     },
-    nextUnknown: {
+    isEndUncertain: {
       control: 'boolean',
     },
     children: {
@@ -77,10 +77,10 @@ export const Substeps: Story = {
   name: 'Substappen',
 };
 
-export const UnknownSteps: Story = {
+export const UncertainStartAndEnd: Story = {
   args: {
-    previousUnknown: true,
-    nextUnknown: true,
+    isStartUncertain: true,
+    isEndUncertain: true,
   },
   render: (args) => (
     <Timeline {...args}>
@@ -89,7 +89,7 @@ export const UnknownSteps: Story = {
       <TimelineStep title="Besluit" />
     </Timeline>
   ),
-  name: 'Onbekende stappen ervoor en erna',
+  name: 'Onzeker begin en einde',
 };
 
 export const SingleStep: Story = {

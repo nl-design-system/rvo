@@ -9,15 +9,17 @@ import { ITimelineProps } from './Timeline.types';
 
 export const Timeline: React.FC<ITimelineProps> = ({
   children,
-  previousUnknown,
-  nextUnknown,
+  isStartUncertain,
+  isEndUncertain,
   className,
   ...rootElementProps
 }) => (
   <ol className={clsx('rvo-timeline', className)} {...rootElementProps}>
-    {previousUnknown && <li className="rvo-timeline__extension rvo-timeline__extension--previous" aria-hidden="true" />}
+    {isStartUncertain && (
+      <li className="rvo-timeline__extension rvo-timeline__extension--previous" aria-hidden="true" />
+    )}
     {children}
-    {nextUnknown && <li className="rvo-timeline__extension rvo-timeline__extension--next" aria-hidden="true" />}
+    {isEndUncertain && <li className="rvo-timeline__extension rvo-timeline__extension--next" aria-hidden="true" />}
   </ol>
 );
 
