@@ -85,10 +85,8 @@ export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>>
                     'rvo-table-header--active-sort',
                   column.size && `rvo-table-header--${column.size}`,
                 )}
-                // Sortable columns announce their sort state, including "none". Non-sortable columns render no aria-sort.
-                aria-sort={
-                  column.sortable ? (column.sortDirection ? ARIA_SORT[column.sortDirection] : 'none') : undefined
-                }
+                // Only the currently sorted column carries aria-sort, as in the WAI-ARIA APG sortable table pattern.
+                {...(column.sortable && column.sortDirection && { 'aria-sort': ARIA_SORT[column.sortDirection] })}
               >
                 {column.sortable ? (
                   <button
