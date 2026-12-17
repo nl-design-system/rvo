@@ -18,7 +18,6 @@ export interface ITimelineStepProps extends Omit<LiHTMLAttributes<HTMLLIElement>
   title: string;
   state?: 'default' | 'active' | 'completed';
   substep?: boolean;
-  date?: ReactNode;
   dateTime?: string;
   description?: ReactNode;
   alert?: ReactNode;

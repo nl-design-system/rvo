@@ -39,14 +39,12 @@ export const Base: Story = {
       <TimelineStep
         title="Aanvraag ingediend"
         state="completed"
-        date="1 januari 2000"
         dateTime="2000-01-01"
         description="Wij hebben uw aanvraag ontvangen."
       />
       <TimelineStep
         title="Aanvraag beoordelen"
         state="active"
-        date="15 januari 2000"
         dateTime="2000-01-15"
         description="Wij beoordelen uw aanvraag."
         alert={
@@ -98,7 +96,6 @@ export const SingleStep: Story = {
       <TimelineStep
         title="Aanvraag ingediend"
         state="completed"
-        date="1 januari 2000"
         dateTime="2000-01-01"
         description="Wij hebben uw aanvraag ontvangen."
       />
@@ -113,7 +110,6 @@ export const LongContent: Story = {
       <TimelineStep
         title="Aanvraag ingediend bij de Rijksdienst voor Ondernemend Nederland via het online formulier"
         state="completed"
-        date="Ontvangen op maandag 1 januari 2000 om 12:00 uur, verwerkt op dinsdag 2 januari 2000"
         dateTime="2000-01-01T12:00"
         description="Wij hebben uw aanvraag ontvangen en controleren of alle gegevens compleet zijn."
       />
