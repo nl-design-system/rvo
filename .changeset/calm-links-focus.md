@@ -1,7 +1,5 @@
 ---
 "@nl-rvo/css-footer": patch
-"@nl-rvo/component-library-css": patch
-"@nl-rvo/component-library-react": patch
 "@nl-rvo/design-tokens": patch
 ---
 
