@@ -21,5 +21,3 @@ export const Timeline: React.FC<ITimelineProps> & {
 );
 
 Timeline.Step = TimelineStep;
-
-export default Timeline;

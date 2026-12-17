@@ -79,5 +79,3 @@ export const TimelineStep: React.FC<ITimelineStepProps> = ({
     </li>
   );
 };
-
-export default TimelineStep;
