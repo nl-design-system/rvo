@@ -18,12 +18,12 @@ Werk je aan een update of maak je een nieuwe component? Vergeet dan niet om een 
 Een changeset om de aanpassing live te krijgen. Is hij niet aanwezig, dan gaat hij niet mee met de release.
 Daarnaast worden de files `package.json` en `CHANGELOG.md` ook aangepast met de informatie die je meegeeft in je changeset.
 
-Als je klaar bent met je changes dan moet je ook de nodige packages meenemen in een changeset, anders worden je aanpassingen niet meegegeven in de packages.
+Als je klaar bent met je changes, neem dan de packages mee die je zelf hebt aangepast. Anders worden je aanpassingen niet meegegeven in de packages.
 Maar, wanneer moet je welke package meenemen in je changeset?
 
-- @nl-rvo/component-library-react: Als je aanpassingen hebt verricht op een React component, ongeacht als het bug-fix of kleinschallige update. Dan moet je dit pakket ook mee updaten
-- @nl-rvo/component-library-css: Heb je changes aangebracht in de SCSS files, dan deze package ook meenemen in je changeset.
-- @nl-rvo/design-tokens: Als er design tokens zijn toegeveogd of verwijderd. Deze nieuwe tokens kunnen dan zowel in componenten als er buiten gebruikt worden.
+- Package van het component, zoals `@nl-rvo/react-button` of `@nl-rvo/css-button`: Neem de package mee waarin je iets hebt aangepast, ook bij een kleine bugfix.
+- @nl-rvo/design-tokens: Als er design tokens zijn toegevoegd, aangepast of verwijderd. Deze tokens kunnen zowel in componenten als er buiten gebruikt worden.
+- @nl-rvo/component-library-react en @nl-rvo/component-library-css: Neem deze niet mee. Ze zijn afhankelijk van alle componenten, dus ze krijgen automatisch een nieuwe versie zodra een component een nieuwe versie krijgt.
 
 Vergeet bij het updaten van de componenten en packages dat je correcte versies selecteerd; aldus Major, Minor of Patch.
 Als je niet weet welke versie je moet kiezen dan kun je dit altijd bespreken met je mede-developers.
