@@ -3,18 +3,33 @@
  * Copyright (c) 2021 Community for NL Design System
  */
 import clsx from 'clsx';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useId, useState } from 'react';
+import { Button } from '@nl-rvo/react-button';
+import { Icon } from '@nl-rvo/react-icon';
 import { SortAscendingIcon, SortDefaultIcon, SortDescendingIcon } from './icons';
 import validateHTML from '../../../../packages/component-library-react/src/utils/validateHTML';
 import '@nl-rvo/css-table/table.css';
 import { ITableProps } from './Table.types';
 
-const sortData = (rows: string[][], columnIndex: number, direction: 'ASC' | 'DESC' | '', type?: string): string[][] => {
+// A row with the index it has in `rows`, so its details stay with it after sorting
+interface IIndexedRow {
+  cells: string[];
+  index: number;
+}
+
+const toIndexedRows = (rows: string[][]): IIndexedRow[] => rows.map((cells, index) => ({ cells, index }));
+
+const sortData = (
+  rows: IIndexedRow[],
+  columnIndex: number,
+  direction: 'ASC' | 'DESC' | '',
+  type?: string,
+): IIndexedRow[] => {
   if (!direction) return rows;
 
   return [...rows].sort((a, b) => {
-    const aValue = a[columnIndex];
-    const bValue = b[columnIndex];
+    const aValue = a.cells[columnIndex];
+    const bValue = b.cells[columnIndex];
 
     if (type === 'numeric') {
       const aNum = parseFloat(aValue);
@@ -26,19 +41,26 @@ const sortData = (rows: string[][], columnIndex: number, direction: 'ASC' | 'DES
   });
 };
 
+// The name of a row for the button that expands it: the text of its first cell, without HTML
+const getRowName = (cells: string[]) => (cells[0] || '').replace(/<[^>]*>/g, '').trim();
+
 export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>> = ({
   description,
   columns,
   rows,
+  rowDetails,
   onSort,
   ...rootElementProps
 }: ITableProps) => {
   const [internalColumns, setInternalColumns] = useState(columns);
-  const [internalRows, setInternalRows] = useState(rows);
+  const [internalRows, setInternalRows] = useState(() => toIndexedRows(rows));
+  const [expandedRows, setExpandedRows] = useState<Set<number>>(() => new Set());
+  const detailsIdPrefix = useId();
+  const hasRowDetails = !!rowDetails && rowDetails.some((details) => details !== undefined && details !== null);
 
   useEffect(() => {
     setInternalColumns(columns);
-    setInternalRows(rows);
+    setInternalRows(toIndexedRows(rows));
   }, [columns, rows]);
 
   const handleSort = useCallback(
@@ -56,11 +78,22 @@ export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>>
 
       newColumns[columnIndex].sortDirection = newDirection;
       setInternalColumns(newColumns);
-      setInternalRows(sortData(rows, columnIndex, newDirection, columns[columnIndex].type));
+      setInternalRows(sortData(toIndexedRows(rows), columnIndex, newDirection, columns[columnIndex].type));
       onSort?.(columnIndex, newDirection);
     },
     [internalColumns, rows, columns, onSort],
   );
+
+  const toggleRow = (rowIndex: number) =>
+    setExpandedRows((current) => {
+      const next = new Set(current);
+      if (next.has(rowIndex)) {
+        next.delete(rowIndex);
+      } else {
+        next.add(rowIndex);
+      }
+      return next;
+    });
 
   return (
     <div className="rvo-table--responsive" {...rootElementProps}>
@@ -68,6 +101,9 @@ export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>>
         {description && <caption className="rvo-caption">{description}</caption>}
         <thead className="rvo-table-head">
           <tr className="rvo-table-row">
+            {hasRowDetails && (
+              <th scope="col" className="rvo-table-header rvo-table-header--expand" aria-label="Details" />
+            )}
             {internalColumns.map((column, index) => {
               const sortValue = column.sortDirection === 'ASC' ? 'ascending' : 'descending';
 
@@ -111,28 +147,68 @@ export const Table: React.FC<ITableProps & React.HTMLAttributes<HTMLDivElement>>
           </tr>
         </thead>
         <tbody className="rvo-table-body">
-          {internalRows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="rvo-table-row">
-              {internalColumns.map((column, columnIndex) => {
-                const cellValue = row[columnIndex];
-                const cellClassNames = clsx('rvo-table-cell', column.type === 'numeric' && 'rvo-table-cell--numeric');
+          {internalRows.map(({ cells, index: rowIndex }) => {
+            const details = rowDetails?.[rowIndex];
+            const hasDetails = details !== undefined && details !== null;
+            const isExpanded = hasDetails && expandedRows.has(rowIndex);
+            const detailsId = `${detailsIdPrefix}-details-${rowIndex}`;
 
-                let cellMarkup = (
-                  <td key={columnIndex} className={cellClassNames}>
-                    {cellValue}
-                  </td>
-                );
+            return (
+              <React.Fragment key={rowIndex}>
+                <tr className={clsx('rvo-table-row', isExpanded && 'rvo-table-row--expanded')}>
+                  {hasRowDetails && (
+                    <td className="rvo-table-cell rvo-table-cell--expand">
+                      {hasDetails && (
+                        <Button
+                          kind="tertiary"
+                          size="xs"
+                          aria-label={`Details van ${getRowName(cells)}`}
+                          aria-expanded={isExpanded}
+                          aria-controls={detailsId}
+                          onClick={() => toggleRow(rowIndex)}
+                        >
+                          {/* The same chevrons as the accordion; the tertiary button makes them hemelblauw */}
+                          <Icon icon={isExpanded ? 'delta-omhoog' : 'delta-omlaag'} size="md" />
+                        </Button>
+                      )}
+                    </td>
+                  )}
+                  {internalColumns.map((column, columnIndex) => {
+                    const cellValue = cells[columnIndex];
+                    const cellClassNames = clsx(
+                      'rvo-table-cell',
+                      column.type === 'numeric' && 'rvo-table-cell--numeric',
+                    );
 
-                if (typeof cellValue === 'string' && cellValue.length && validateHTML(cellValue)) {
-                  cellMarkup = (
-                    <td key={columnIndex} className={cellClassNames} dangerouslySetInnerHTML={{ __html: cellValue }} />
-                  );
-                }
+                    let cellMarkup = (
+                      <td key={columnIndex} className={cellClassNames}>
+                        {cellValue}
+                      </td>
+                    );
 
-                return cellMarkup;
-              })}
-            </tr>
-          ))}
+                    if (typeof cellValue === 'string' && cellValue.length && validateHTML(cellValue)) {
+                      cellMarkup = (
+                        <td
+                          key={columnIndex}
+                          className={cellClassNames}
+                          dangerouslySetInnerHTML={{ __html: cellValue }}
+                        />
+                      );
+                    }
+
+                    return cellMarkup;
+                  })}
+                </tr>
+                {hasDetails && (
+                  <tr id={detailsId} className="rvo-table-row rvo-table-row--details" hidden={!isExpanded}>
+                    <td className="rvo-table-cell" colSpan={internalColumns.length + 1}>
+                      {details}
+                    </td>
+                  </tr>
+                )}
+              </React.Fragment>
+            );
+          })}
         </tbody>
       </table>
     </div>
