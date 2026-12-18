@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/CMOR/Aanvragen",
   component: Aanvragen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van de aanvragen van de klant in de klantomgeving van RVO.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

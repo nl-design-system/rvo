@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Home",
   component: Home,
   parameters: {
+    docs: {
+      description: {
+        component: 'De homepage van rvo.nl.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

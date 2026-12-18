@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Site wide Alert/Site wide Alert Content",
   component: SiteWideAlert,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een melding voor de hele site, zoals een storing, die bovenaan de inhoud van de pagina staat.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Percelen registreren",
   component: PercelenRegistreren,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een informatiepagina over het registreren van percelen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

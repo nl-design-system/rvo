@@ -7,6 +7,11 @@ export default {
   // Hidden from the sidebar, only reachable through a direct link
   tags: ['!dev'],
   parameters: {
+    docs: {
+      description: {
+        component: 'Een chatvenster waarin de gebruiker vragen stelt aan een digitale assistent die werkt met AI.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

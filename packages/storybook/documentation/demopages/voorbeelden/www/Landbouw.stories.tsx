@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Landbouw",
   component: Landbouw,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een onderwerppagina over landbouw met opties per doelgroep en inspiratie.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

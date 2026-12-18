@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Correspondentie",
   component: Correspondentie,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag Jonge Vissers waarin de gebruiker kiest hoe hij berichten wil ontvangen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

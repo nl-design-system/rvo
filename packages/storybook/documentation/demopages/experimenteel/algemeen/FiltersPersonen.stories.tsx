@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Filters (Adviseurs)",
   component: FiltersPersonen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een zoekpagina met filters om een adviseur voor internationaal ondernemen te vinden.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -16,6 +16,12 @@ const sanitize = (value) =>
     .replace(/^-+|-+$/g, '');
 const storyIdFromExport = (exportName) => sanitize(exportName.replace(/([a-z0-9])([A-Z])/g, '$1 $2'));
 
+// The description is the docs description of the story meta: parameters.docs.description.component.
+const findDescription = (source) => {
+  const match = source.match(/description:\s*\{\s*component:\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/);
+  return match ? match[2].replace(/\\(.)/g, '$1') : '';
+};
+
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
@@ -56,6 +62,7 @@ const discoverGroups = () => {
         pages.push({
           id: `${sanitize(title)}--${storyIdFromExport(exportName)}`,
           label: segments.slice(3).join(' / ') || segments[segments.length - 1],
+          description: findDescription(source),
           groupTitle: segments[2] || entry.name,
           storyFile,
           componentFile: findComponentFile(storyFile, source),

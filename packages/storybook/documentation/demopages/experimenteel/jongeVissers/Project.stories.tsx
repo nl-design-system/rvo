@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Project",
   component: Project,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag Jonge Vissers met vragen over het project.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

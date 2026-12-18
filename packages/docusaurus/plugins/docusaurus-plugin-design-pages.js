@@ -34,6 +34,7 @@ const collectDesigns = () => {
     const pages = group.pages.map((page) => ({
       id: page.id,
       label: page.label,
+      description: page.description,
       modified: Math.max(
         new Date(dates.designs[page.id] || 0).getTime(),
         dirtyTime([page.storyFile, page.componentFile]),
@@ -58,6 +59,7 @@ const collectDesigns = () => {
     group.pages.map((page) => ({
       id: page.id,
       label: page.label,
+      description: page.description,
       modified: page.modified,
       tag: group.title,
       experimental: group.category === 'Experimenteel',

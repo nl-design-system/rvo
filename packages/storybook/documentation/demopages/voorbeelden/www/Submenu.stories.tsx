@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Submenu",
   component: Submenu,
   parameters: {
+    docs: {
+      description: {
+        component: 'De homepage van rvo.nl met een submenu in de menubalk.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

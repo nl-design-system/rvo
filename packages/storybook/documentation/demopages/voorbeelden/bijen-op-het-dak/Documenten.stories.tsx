@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/Bijen op het dak/Documenten",
   component: Documenten,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag Bijen op het dak waarin de gebruiker offertes en tekeningen uploadt.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

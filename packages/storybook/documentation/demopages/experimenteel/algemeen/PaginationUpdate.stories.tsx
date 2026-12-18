@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Pagination Update",
   component: PaginationUpdate,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een visuele update van de paginering.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

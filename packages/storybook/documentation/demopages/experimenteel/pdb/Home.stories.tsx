@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/projects.rvo.nl/Home",
   component: Home,
   parameters: {
+    docs: {
+      description: {
+        component: "De startpagina van de projectendatabase met links naar programma's en projecten.",
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Kosten opvoeren",
   component: KostenOpvoeren,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag Jonge Vissers waarin de gebruiker de kosten invult.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

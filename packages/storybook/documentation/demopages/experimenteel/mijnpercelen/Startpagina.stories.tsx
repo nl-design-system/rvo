@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/Startpagina",
   component: Startpagina,
   parameters: {
+    docs: {
+      description: {
+        component: 'De startpagina van Mijn Percelen met uitleg voordat de gebruiker begint.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

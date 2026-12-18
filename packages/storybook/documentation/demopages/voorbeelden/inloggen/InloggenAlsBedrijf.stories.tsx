@@ -9,6 +9,11 @@ export default {
   title: "Pagina's/Voorbeelden/Inloggen/Inloggen als bedrijf of organisatie",
   component: InloggenAlsBedrijf,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een pagina met de manieren om in te loggen als bedrijf of organisatie.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

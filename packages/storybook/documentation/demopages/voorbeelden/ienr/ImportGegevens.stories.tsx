@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/I&R/ImportGegevens",
   component: ImportGegevens,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een formulier om de gegevens van geïmporteerde runderen in te vullen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

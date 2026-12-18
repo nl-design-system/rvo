@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Experimenteel/www/Copyright Details",
   component: CopyrightDetails,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'De homepage van rvo.nl met de naam van de fotograaf, die de gebruiker op de afbeelding kan uitklappen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

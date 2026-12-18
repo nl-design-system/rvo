@@ -7,6 +7,11 @@ export default {
   // Hidden from the sidebar, only reachable through a direct link
   tags: ['!dev'],
   parameters: {
+    docs: {
+      description: {
+        component: 'Een informatiepagina over de grondkamer en haar taken.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

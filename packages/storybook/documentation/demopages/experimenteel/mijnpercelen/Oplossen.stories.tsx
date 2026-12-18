@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/Oplossen",
   component: Oplossen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht in Mijn Percelen van percelen met fouten die de gebruiker moet oplossen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

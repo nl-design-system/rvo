@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Search in menubar",
   component: SearchInNav,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een menubalk met een zoekveld erin.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

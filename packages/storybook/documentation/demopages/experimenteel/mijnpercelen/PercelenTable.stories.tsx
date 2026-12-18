@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/PercelenTabel",
   component: PercelenTable,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van de percelen van de gebruiker in een tabel.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },
