@@ -366,6 +366,7 @@ Existing demopages as reference:
 - Use only ROOS helper classes (utility classes and layout classes like `rvo-max-width-layout--sm/md/lg`).
 - No inline `style={{}}` and no custom SCSS — use design tokens and utility classes only.
   - **Exception (experimental only):** inline styles / custom SCSS allowed when no token or utility class exists.
+  - A design with custom CSS is experimental, also when it is not in `experimenteel/`. Custom CSS is a CSS or SCSS file from `demopages/` or an inline `style` attribute, also in a file the design imports. The /design overview gives such a design the tag `Experimenteel` automatically. Stylesheets of ROOS packages, such as utility classes, do not count.
 - No hardcoded colour values — always use design tokens (e.g. `var(--rvo-color-...)`). Do not use tokens that don't exist in ROOS.
 - No interactive code (state, event handlers) unless explicitly requested.
 - Always use `Basispagina` (`templates/Basispagina.tsx`) as outer layout.

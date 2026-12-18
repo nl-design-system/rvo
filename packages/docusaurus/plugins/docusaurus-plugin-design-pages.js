@@ -35,6 +35,7 @@ const collectDesigns = () => {
       id: page.id,
       label: page.label,
       description: page.description,
+      customCss: page.customCss,
       modified: Math.max(
         new Date(dates.designs[page.id] || 0).getTime(),
         dirtyTime([page.storyFile, page.componentFile]),
@@ -62,7 +63,8 @@ const collectDesigns = () => {
       description: page.description,
       modified: page.modified,
       tag: group.title,
-      experimental: group.category === 'Experimenteel',
+      // A design with custom CSS is experimental, also when it is in the example folder.
+      experimental: group.category === 'Experimenteel' || page.customCss,
     })),
   );
 };
