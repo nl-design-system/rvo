@@ -38,13 +38,13 @@
         "value": "auto"
       },
       "line-height": {
-        "value": "24px"
+        "value": "{rvo.size.xl}"
       },
       "max-inline-size": {
         "value": "fit-content"
       },
       "min-block-size": {
-        "value": "48px"
+        "value": "{rvo.size.3xl}"
       },
       "padding-block-start": {
         "value": "{rvo.space.xs}"
@@ -446,7 +446,7 @@
             "value": "{rvo.space.sm}"
           },
           "min-block-size": {
-            "value": "30px"
+            "value": "clamp(1.6667rem, 1.4583rem + 0.8333vw, 2.0833rem)"
           }
         },
         "md": {
@@ -466,7 +466,7 @@
             "value": "{rvo.space.md}"
           },
           "min-block-size": {
-            "value": "48px"
+            "value": "{rvo.size.3xl}"
           }
         }
       }

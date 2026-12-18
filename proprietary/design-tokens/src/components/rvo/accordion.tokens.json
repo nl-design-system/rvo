@@ -10,7 +10,9 @@
           "color": { "value": "{rvo.color.hemelblauw}" }
         },
         "icon": {
-          "padding-block-start": { "value": "{rvo.space.sm}" }
+          "margin-block-start": { "value": "clamp(0.3333rem, 0.2917rem + 0.1667vw, 0.4167rem)" },
+          "padding-block-start": { "value": "{rvo.space.sm}" },
+          "size": { "value": "{rvo.size.md}" }
         },
         "summary": {
           "padding-block-end": { "value": "{rvo.space.md}" },

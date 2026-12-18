@@ -1,12 +1,12 @@
 {
   "rvo": {
     "checkbox": {
-      "size": { "value": "24px" },
+      "size": { "value": "{rvo.size.xl}" },
       "icon": {
-        "size": { "value": "16px" },
+        "size": { "value": "{rvo.size.md}" },
         "color": { "value": "{rvo.color.wit}" },
-        "margin-block-start": { "value": "3px" },
-        "margin-inline-start": { "value": "3px" }
+        "margin-block-start": { "value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)" },
+        "margin-inline-start": { "value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)" }
       },
       "background-color": { "value": "{utrecht.form-control.background-color}" },
       "border-width": { "value": "{utrecht.form-control.border-width}" },

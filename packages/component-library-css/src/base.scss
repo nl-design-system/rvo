@@ -4,7 +4,12 @@
   background-color: var(--utrecht-document-background-color);
   color: var(--utrecht-document-color);
   font-family: var(--utrecht-document-font-family);
-  font-size: var(--utrecht-document-font-size);
   font-weight: var(--utrecht-document-font-weight);
-  line-height: var(--utrecht-document-line-height);
+
+  // The font size tokens use `rem`, which is relative to the font size of the root element. A font size on the root element would scale them twice, so a root element with `rvo-theme` keeps the font size of the browser and its body gets the document font size. The line height is a percentage, which is inherited as a fixed length, so it is set together with the font size.
+  &:where(:not(:root)),
+  &:where(:root) > body {
+    font-size: var(--utrecht-document-font-size);
+    line-height: var(--utrecht-document-line-height);
+  }
 }

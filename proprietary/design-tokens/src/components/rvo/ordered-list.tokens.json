@@ -14,7 +14,7 @@
         "color": {}
       },
       "padding-inline-start": {
-        "value": "40px"
+        "value": "clamp(2.2222rem, 1.9444rem + 1.1111vw, 2.7778rem)"
       }
     }
   }

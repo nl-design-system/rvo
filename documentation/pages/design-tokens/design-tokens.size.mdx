@@ -4,8 +4,10 @@ import { SizeDesignTokens } from "../../helpers/design-tokens/SizeDesignTokens";
 export const tokens = designTokens.filter(({ filePath }) => filePath.includes("src/brand/rvo/size.tokens.json"));
 
 <span>
-  Er zijn {tokens.length} design tokens voor sizes. Ruimtes tussen onderdelen worden gedaan met stapjes van 2 pixels.
+  Er zijn {tokens.length} design tokens voor sizes.
 </span>
+
+De maten groeien mee met de breedte van het scherm, net als de tekst. Op een scherm van 400 pixels breed of smaller geldt de kleinste waarde. Op een scherm van 1200 pixels breed of breder geldt de grootste waarde. Iconen gebruiken deze maten en groeien dus ook mee.
 
 
 Bij elk design token staan de waarde, de naam van het design token en de CSS-variabele. Gebruik de naam van het design token in Figma en in de tokenbestanden. Gebruik de CSS-variabele in code.

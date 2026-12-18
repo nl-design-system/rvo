@@ -2,23 +2,23 @@
   "rvo": {
     "border-radius": {
       "sm": {
-        "value": "3px",
+        "value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)",
         "type": "dimension"
       },
       "md": {
-        "value": "5px",
+        "value": "clamp(0.2778rem, 0.2431rem + 0.1389vw, 0.3472rem)",
         "type": "dimension"
       },
       "lg": {
-        "value": "10px",
+        "value": "clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem)",
         "type": "dimension"
       },
       "xl": {
-        "value": "20px",
+        "value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)",
         "type": "dimension"
       },
       "2xl": {
-        "value": "50px",
+        "value": "clamp(2.7778rem, 2.4306rem + 1.3889vw, 3.4722rem)",
         "type": "dimension"
       }
     }

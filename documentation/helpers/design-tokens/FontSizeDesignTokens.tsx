@@ -1,17 +1,9 @@
 import { item2title } from '../helpers';
+import { formatFluidValue } from './fluid';
 import { TokenBlock } from './TokenBlock';
 
 type FontSizeDesignTokensProps = {
   tokens: any;
-};
-
-const remToPx = (rem: string) => `${16 * parseFloat(rem)}px`;
-
-// Font sizes are fluid: `clamp(<min>, <preferred>, <max>)`. Show the range between the smallest and largest viewport.
-const formatFontSize = (value: string) => {
-  const [min, , max] = value.replace(/^clamp\(|\)$/g, '').split(/,\s*/);
-
-  return `${remToPx(min)} - ${remToPx(max)}`;
 };
 
 const FontSizeDesignTokens = ({ tokens }: FontSizeDesignTokensProps) => {
@@ -25,7 +17,7 @@ const FontSizeDesignTokens = ({ tokens }: FontSizeDesignTokensProps) => {
             path={path}
             visual={<span style={{ fontSize: value, lineHeight: '1em' }}>Rijksdienst voor Ondernemend Nederland</span>}
             visualPosition="below"
-            rows={[{ label: 'Waarde', value: formatFontSize(value) }]}
+            rows={[{ label: 'Waarde', value: formatFluidValue(value) }]}
           />
         );
       })}

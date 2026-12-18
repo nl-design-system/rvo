@@ -3,10 +3,6 @@
  * Copyright (c) 2021 Community for NL Design System
  */
 
-.rvo-accordion {
-  --rvo-accordion-item-icon-margin-block-start: 6px;
-}
-
 .rvo-accordion .rvo-accordion__item[open] {
   border-inline-start-color: var(--rvo-accordion-border-color);
 }
@@ -21,7 +17,7 @@
 }
 
 .rvo-accordion__item-summary .rvo-icon {
-  flex: 16px 0 0;
+  flex: var(--rvo-accordion-item-icon-size) 0 0;
   margin-block-start: var(--rvo-accordion-item-icon-margin-block-start);
 }
 

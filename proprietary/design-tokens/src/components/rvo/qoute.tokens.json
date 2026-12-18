@@ -2,7 +2,7 @@
   "rvo": {
     "quote": {
       "image-size": {
-        "value": "64px"
+        "value": "{rvo.size.4xl}"
       }
     }
   }

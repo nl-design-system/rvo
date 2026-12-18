@@ -1,6 +1,7 @@
 {
   "rvo": {
     "radio-button": {
+      "size": { "value": "{utrecht.radio-button.size}" },
       "label": {
         "disabled": {
           "color": { "value": "{rvo.color.grijs-300}" }
