@@ -1,5 +1,26 @@
 # @nl-rvo/component-library-css
 
+## 5.2.1
+
+### Patch Changes
+
+- 5eb29fd: style(button, alert): use lintblauw for the subtle button and show the word "Sluiten" on the alert close button
+
+  The subtle button is now lintblauw instead of donkerblauw and no longer has a white background. The alert close button no longer overrides the icon colour and shows the text "Sluiten" next to the icon. Use the new optional `closeButtonLabel` prop to translate the text.
+
+- d36e198: Dependency updates
+- Updated dependencies [5eb29fd]
+- Updated dependencies [42072e1]
+- Updated dependencies [d36e198]
+  - @nl-rvo/css-alert@1.7.4
+  - @nl-rvo/css-footer@1.11.3
+  - @nl-rvo/utility-background@1.1.3
+  - @nl-rvo/utility-border@1.2.1
+  - @nl-rvo/utility-text@1.1.3
+  - @nl-rvo/utility-margin@2.1.1
+  - @nl-rvo/utility-padding@2.1.1
+  - @nl-rvo/utility-text-types@2.1.1
+
 ## 5.2.0
 
 ### Minor Changes
