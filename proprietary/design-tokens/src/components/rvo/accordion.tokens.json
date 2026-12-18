@@ -7,7 +7,8 @@
       "border-color": { "value": "{rvo.color.hemelblauw-300}" },
       "item": {
         "title": {
-          "color": { "value": "{rvo.color.hemelblauw}" }
+          "color": { "value": "{rvo.color.hemelblauw}" },
+          "font-size": { "value": "{rvo.font-size.lg}" }
         },
         "icon": {
           "margin-block-start": { "value": "clamp(0.3333rem, 0.2917rem + 0.1667vw, 0.4167rem)" },

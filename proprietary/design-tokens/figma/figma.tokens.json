@@ -568,6 +568,9 @@
           "title": {
             "color": {
               "$value": "{rvo.color.hemelblauw}"
+            },
+            "font-size": {
+              "$value": "{rvo.font-size.lg}"
             }
           },
           "icon": {
@@ -813,7 +816,7 @@
         "block-size": {},
         "font-family": {},
         "font-size": {
-          "$value": "{rvo.font-size.sm}"
+          "$value": "{rvo.font-size.md}"
         },
         "text-transform": {},
         "divider": {
@@ -891,7 +894,7 @@
           "$value": "{rvo.font.sans-serif.font-family}"
         },
         "font-size": {
-          "$value": "{rvo.font-size.lg}"
+          "$value": "{rvo.font-size.md}"
         },
         "hover": {
           "text-decoration": {
@@ -1284,7 +1287,7 @@
         "size": {
           "xs": {
             "font-size": {
-              "$value": "{rvo.font-size.sm}"
+              "$value": "{rvo.font-size.xs}"
             },
             "padding-block-start": {
               "$value": "{rvo.space.2xs}"
@@ -1304,7 +1307,7 @@
           },
           "sm": {
             "font-size": {
-              "$value": "{rvo.font-size.md}"
+              "$value": "{rvo.font-size.sm}"
             },
             "padding-block-start": {
               "$value": "{rvo.space.2xs}"
@@ -1324,7 +1327,7 @@
           },
           "md": {
             "font-size": {
-              "$value": "{rvo.font-size.lg}"
+              "$value": "{rvo.font-size.md}"
             },
             "padding-block-start": {
               "$value": "{rvo.space.xs}"
@@ -1354,6 +1357,11 @@
         },
         "inverted-color": {
           "$value": "{rvo.color.wit}"
+        },
+        "title": {
+          "font-size": {
+            "$value": "{rvo.font-size.lg}"
+          }
         },
         "padding": {
           "sm": {
@@ -2088,7 +2096,7 @@
           },
           "font-family": {},
           "font-size": {
-            "$value": "{rvo.font-size.xl}"
+            "$value": "{rvo.font-size.md}"
           },
           "font-weight": {
             "$value": "{rvo.font-weight.bold}"
@@ -2151,13 +2159,16 @@
           "color": {
             "$value": "{rvo.color.wit}"
           },
+          "font-size": {
+            "$value": "{rvo.font-size.xl}"
+          },
           "font-weight": {
             "$value": "{rvo.font-weight.normal}"
           }
         },
         "subtitle": {
           "font-size": {
-            "$value": "{rvo.font-size.lg}"
+            "$value": "{rvo.font-size.md}"
           },
           "font-style": {
             "$value": "normal"
@@ -2313,7 +2324,7 @@
       "label": {
         "color": {},
         "font-size": {
-          "$value": "{rvo.size.md}"
+          "$value": "{rvo.font-size.md}"
         },
         "font-weight": {
           "$value": "{rvo.font-weight.bold}"
@@ -2576,7 +2587,7 @@
           },
           "start": {
             "font-size": {
-              "$value": "{rvo.font-size.xl}"
+              "$value": "{rvo.font-size.lg}"
             },
             "font-weight": {
               "$value": "{rvo.font-weight.bold}"
@@ -2790,7 +2801,7 @@
           "$value": "{rvo.color.hemelblauw}"
         },
         "font-size": {
-          "$value": "{rvo.size.lg}"
+          "$value": "{rvo.font-size.md}"
         },
         "padding-block-start": {
           "$value": "{rvo.size.sm}"
@@ -3363,17 +3374,17 @@
         },
         "sm": {
           "font-size": {
-            "$value": "{rvo.font-size.sm}"
+            "$value": "{rvo.font-size.xs}"
           }
         },
         "md": {
           "font-size": {
-            "$value": "{rvo.font-size.md}"
+            "$value": "{rvo.font-size.sm}"
           }
         },
         "lg": {
           "font-size": {
-            "$value": "{rvo.font-size.lg}"
+            "$value": "{rvo.font-size.md}"
           }
         },
         "horizontal-rule": {

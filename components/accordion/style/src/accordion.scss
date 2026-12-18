@@ -75,6 +75,7 @@ h3.rvo-accordion__item-title {
   align-items: center;
   color: var(--rvo-accordion-item-title-color);
   display: flex;
+  font-size: var(--rvo-accordion-item-title-font-size);
   gap: var(--rvo-space-sm);
 }
 

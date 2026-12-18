@@ -14,6 +14,9 @@
   --rvo-card-background-color: transparent;
   --rvo-card-color: initial;
 
+  // The card title is a heading 3. Give it the font size of a card title instead of the font size of a heading 3.
+  --utrecht-heading-3-font-size: var(--rvo-card-title-font-size);
+
   background-color: var(--rvo-card-background-color);
   border-radius: var(--rvo-card-border-radius);
   color: var(--rvo-card-color);

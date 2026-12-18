@@ -13,10 +13,11 @@
       },
       "title": {
         "color": { "value": "{rvo.color.wit}" },
+        "font-size": { "value": "{rvo.font-size.xl}" },
         "font-weight": { "value": "{rvo.font-weight.normal}" }
       },
       "subtitle": {
-        "font-size": { "value": "{rvo.font-size.lg}" },
+        "font-size": { "value": "{rvo.font-size.md}" },
         "font-style": { "value": "normal" },
         "font-weight": { "value": "{rvo.font-weight.normal}" },
         "line-height": { "value": "{rvo.line-height.md}" }

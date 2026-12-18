@@ -18,7 +18,7 @@
         },
 
         "start": {
-          "font-size": { "value": "{rvo.font-size.xl}" },
+          "font-size": { "value": "{rvo.font-size.lg}" },
           "font-weight": { "value": "{rvo.font-weight.bold}" }
         },
         "end": {

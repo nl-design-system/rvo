@@ -18,7 +18,7 @@
         "value": "{rvo.font.sans-serif.font-family}"
       },
       "font-size": {
-        "value": "{rvo.font-size.lg}"
+        "value": "{rvo.font-size.md}"
       },
       "hover": {
         "text-decoration": {
@@ -411,7 +411,7 @@
       "size": {
         "xs": {
           "font-size": {
-            "value": "{rvo.font-size.sm}"
+            "value": "{rvo.font-size.xs}"
           },
           "padding-block-start": {
             "value": "{rvo.space.2xs}"
@@ -431,7 +431,7 @@
         },
         "sm": {
           "font-size": {
-            "value": "{rvo.font-size.md}"
+            "value": "{rvo.font-size.sm}"
           },
           "padding-block-start": {
             "value": "{rvo.space.2xs}"
@@ -451,7 +451,7 @@
         },
         "md": {
           "font-size": {
-            "value": "{rvo.font-size.lg}"
+            "value": "{rvo.font-size.md}"
           },
           "padding-block-start": {
             "value": "{rvo.space.xs}"

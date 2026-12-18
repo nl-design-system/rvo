@@ -3,6 +3,9 @@
     "card": {
       "border-radius": { "value": "{rvo.border-radius.sm}" },
       "inverted-color": { "value": "{rvo.color.wit}" },
+      "title": {
+        "font-size": { "value": "{rvo.font-size.lg}" }
+      },
       "padding": {
         "sm": {
           "border-radius": { "value": "{rvo.border-radius.sm}" },

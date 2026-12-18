@@ -2,13 +2,13 @@
   "rvo": {
     "mobile-menu": {
       "sm": {
-        "font-size": { "value": "{rvo.font-size.sm}" }
+        "font-size": { "value": "{rvo.font-size.xs}" }
       },
       "md": {
-        "font-size": { "value": "{rvo.font-size.md}" }
+        "font-size": { "value": "{rvo.font-size.sm}" }
       },
       "lg": {
-        "font-size": { "value": "{rvo.font-size.lg}" }
+        "font-size": { "value": "{rvo.font-size.md}" }
       },
       "horizontal-rule": {
         "border-bottom-width": { "value": "1px" },

@@ -2,6 +2,9 @@
   "rvo": {
     "form-fieldset": {
       "gap": { "value": "{rvo.space.xl}" },
+      "legend": {
+        "font-size": { "value": "{utrecht.form-fieldset.legend.font-size}" }
+      },
       "legend-gap": { "value": "{rvo.space.md}" }
     }
   }
