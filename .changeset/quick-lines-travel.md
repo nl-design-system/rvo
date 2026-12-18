@@ -1,8 +1,6 @@
 ---
 "@nl-rvo/css-timeline": minor
 "@nl-rvo/react-timeline": minor
-"@nl-rvo/component-library-css": minor
-"@nl-rvo/component-library-react": minor
 "@nl-rvo/design-tokens": minor
 ---
 

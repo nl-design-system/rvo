@@ -6,6 +6,7 @@ import clsx from 'clsx';
 import React from 'react';
 import { Link } from '@nl-rvo/react-link';
 import '@nl-rvo/css-timeline/timeline.css';
+import parseContentMarkup from '../../../utils/parseContentMarkup';
 import { ITimelineStepProps } from './Timeline.types';
 
 /* The state is only shown visually, so it is also given as text for assistive technology. */
@@ -68,8 +69,9 @@ export const TimelineStep: React.FC<ITimelineStepProps> = ({
           <time dateTime={dateTime}>{formattedDate}</time>
         </div>
       )}
-      {description && <div className="rvo-timeline__description">{description}</div>}
-      {alert && <div className="rvo-timeline__alert">{alert}</div>}
+      {/* Description and alert may contain markup such as <p> and <span>, parsed in the same way as in other components */}
+      {description && parseContentMarkup(description, { className: 'rvo-timeline__description' })}
+      {alert && parseContentMarkup(alert, { className: 'rvo-timeline__alert' })}
       {link && (
         <div className="rvo-timeline__link">
           <Link href={link.href}>{link.label}</Link>
