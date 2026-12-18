@@ -41,6 +41,15 @@ export default {
     steps: {
       control: 'object',
     },
+    isCollapsible: {
+      control: 'boolean',
+    },
+    isOpenByDefault: {
+      control: 'boolean',
+    },
+    openMediaQuery: {
+      control: 'text',
+    },
     children: {
       table: {
         disable: true,
@@ -65,6 +74,28 @@ type Story = StoryObj<typeof ProgressTracker>;
 export const Base: Story = {
   args: {
     steps: defaultSteps,
+    isCollapsible: true,
+    isOpenByDefault: true,
   },
   name: 'Basis Component',
+};
+
+export const CollapsedByDefault: Story = {
+  tags: ['!dev'],
+  args: {
+    steps: defaultSteps,
+    isCollapsible: true,
+    isOpenByDefault: false,
+  },
+  name: 'Standaard ingeklapt',
+};
+
+export const OpenFromMediaQuery: Story = {
+  tags: ['!dev'],
+  args: {
+    steps: defaultSteps,
+    isCollapsible: true,
+    openMediaQuery: '(min-width: 800px)',
+  },
+  name: 'Ingeklapt onder 800px',
 };

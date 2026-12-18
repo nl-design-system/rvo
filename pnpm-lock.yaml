@@ -940,6 +940,9 @@ importers:
       '@nl-rvo/css-progress-tracker':
         specifier: workspace:*
         version: link:../style
+      '@nl-rvo/react-icon':
+        specifier: workspace:*
+        version: link:../../icon/react
       '@nl-rvo/react-link':
         specifier: workspace:*
         version: link:../../link/react

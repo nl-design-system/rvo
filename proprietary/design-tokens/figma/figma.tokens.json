@@ -2587,6 +2587,11 @@
           "block-padding": {
             "$value": "{rvo.space.xs}"
           }
+        },
+        "toggle": {
+          "gap": {
+            "$value": "{rvo.space.xs}"
+          }
         }
       }
     }
