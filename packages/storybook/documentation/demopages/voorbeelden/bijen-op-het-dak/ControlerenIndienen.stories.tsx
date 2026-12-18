@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Voorbeelden/Bijen op het dak/Controleren en versturen",
   component: ControlerenIndienen,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Een overzicht van alle gegevens van de aanvraag Bijen op het dak voordat de gebruiker die verstuurt.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Experimenteel/projects.rvo.nl/Filter/Filter A",
   component: Filter,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Variant A van de zoekpagina van de projectendatabase, met veelgebruikte landen bovenaan het filter.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

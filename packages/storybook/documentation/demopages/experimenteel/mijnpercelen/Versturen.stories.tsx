@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/Versturen",
   component: Versturen,
   parameters: {
+    docs: {
+      description: {
+        component: 'De pagina waarop de gebruiker de wijzigingen in zijn percelen controleert en verstuurt.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

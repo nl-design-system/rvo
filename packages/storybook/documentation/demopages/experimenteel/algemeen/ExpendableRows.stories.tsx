@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Expendable Rows",
   component: ExpendableRows,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een tabel waarin de gebruiker per rij extra informatie kan uitklappen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

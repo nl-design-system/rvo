@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/de Regelmaat/Profiel",
   component: Profiel,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een formulier waarin de gebruiker het profiel van zijn bedrijf invult voor de Regelmaat.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

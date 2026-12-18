@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/SIB/Uw gegevens",
   component: UwGegevens,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag SIB Coaching waarin de gebruiker zijn eigen gegevens invult.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

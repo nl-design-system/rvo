@@ -9,6 +9,11 @@ export default {
   title: "Pagina's/Voorbeelden/Inloggen/Inloggen als particulier",
   component: InloggenAlsParticulier,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een pagina met de manieren om in te loggen als particulier.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Voorbeelden/SIB/Ondertekening",
   component: Ondertekening,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'De laatste stap in de aanvraag SIB Coaching, met de verklaring en de gegevens van de ondertekenaar.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

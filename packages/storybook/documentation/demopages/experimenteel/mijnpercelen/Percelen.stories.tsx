@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/Percelen",
   component: Percelen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van de percelen van de gebruiker als kaarten, met meldingen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

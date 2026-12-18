@@ -6,6 +6,11 @@
   padding: 0;
 }
 
+.item {
+  display: grid;
+  gap: var(--rvo-space-2xs);
+}
+
 .row {
   align-items: center;
   display: flex;

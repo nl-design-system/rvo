@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/Bijen op het dak/Panden",
   component: PandenOverzicht,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van de gebouwen waarop de gebruiker bijenkasten wil plaatsen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

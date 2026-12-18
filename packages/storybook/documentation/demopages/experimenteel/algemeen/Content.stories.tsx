@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Content",
   component: Content,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van de koppen en tekstgroottes voor een contentpagina.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

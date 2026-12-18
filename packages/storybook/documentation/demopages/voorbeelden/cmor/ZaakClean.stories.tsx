@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/CMOR/Zaak",
   component: ZaakClean,
   parameters: {
+    docs: {
+      description: {
+        component: 'De pagina van één aanvraag met de status, documenten en acties.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

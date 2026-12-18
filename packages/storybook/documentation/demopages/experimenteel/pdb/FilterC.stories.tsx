@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Experimenteel/projects.rvo.nl/Filter/Filter C",
   component: FilterC,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Variant C van de zoekpagina van de projectendatabase, met dichtgeklapte filters en veelgebruikte sectoren.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

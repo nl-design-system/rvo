@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/I&R/Dashboard",
   component: Dashboard,
   parameters: {
+    docs: {
+      description: {
+        component: 'De startpagina van Mijn I&R met de diersoorten op de gekozen locatie.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

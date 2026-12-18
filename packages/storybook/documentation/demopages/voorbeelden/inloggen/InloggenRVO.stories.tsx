@@ -9,6 +9,12 @@ export default {
   title: "Pagina's/Voorbeelden/Inloggen/Inloggen bij RVO",
   component: InloggenRVO,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Een inlogpagina waarop de gebruiker eerst kiest of hij inlogt als bedrijf, als particulier of voor iemand anders.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

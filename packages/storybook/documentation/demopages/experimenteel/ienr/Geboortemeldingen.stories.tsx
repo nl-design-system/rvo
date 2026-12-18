@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/I&R/Geboortemeldingen",
   component: Geboortemeldingen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een formulier om de geboorte van een rund te melden.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

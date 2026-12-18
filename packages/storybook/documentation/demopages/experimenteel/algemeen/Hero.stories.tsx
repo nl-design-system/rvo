@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Hero",
   component: Hero,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een pagina met een hero: een grote afbeelding met een titel en een korte introductie.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

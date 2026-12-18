@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Subsidiewijzer/Subsidiewijzer",
   component: Subsidiewijzer,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een zoekpagina met filters om subsidies en financiering te vinden.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

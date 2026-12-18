@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/projects.rvo.nl/Project",
   component: Project,
   parameters: {
+    docs: {
+      description: {
+        component: "De pagina van een project in de projectendatabase, met gegevens en foto's.",
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

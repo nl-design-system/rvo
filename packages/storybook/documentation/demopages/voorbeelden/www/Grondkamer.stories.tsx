@@ -7,6 +7,11 @@ export default {
   // Hidden from the sidebar, only reachable through a direct link
   tags: ['!dev'],
   parameters: {
+    docs: {
+      description: {
+        component: "Variaties voor Hero zonder foto om toch een eigen kenmerk te geven aan bepaalde pagina's.",
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

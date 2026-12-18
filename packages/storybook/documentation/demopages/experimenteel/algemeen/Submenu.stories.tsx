@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Submenu",
   component: Submenu,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een menubalk met een submenu dat onder het menu-item openklapt.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

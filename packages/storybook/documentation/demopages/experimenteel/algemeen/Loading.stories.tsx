@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Loading",
   component: Loading,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een testpagina voor de laadindicator die laat zien dat er iets wordt geladen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

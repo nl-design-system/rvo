@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/Samenvatting",
   component: Samenvatting,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een samenvatting van de gewijzigde percelen in een tabel.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

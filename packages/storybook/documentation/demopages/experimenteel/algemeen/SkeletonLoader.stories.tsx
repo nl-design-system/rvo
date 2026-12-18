@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Skeleton",
   component: SkeletonLoader,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een testpagina voor de skeleton: grijze vlakken die laten zien waar inhoud nog wordt geladen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

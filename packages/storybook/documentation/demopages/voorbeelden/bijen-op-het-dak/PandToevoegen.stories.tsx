@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/Bijen op het dak/Pand toevoegen",
   component: PandToevoegen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een formulier om een gebouw toe te voegen waarop de gebruiker bijenkasten wil plaatsen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

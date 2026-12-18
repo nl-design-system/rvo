@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/I&R/Gemachtigden",
   component: Gemachtigden,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht in Mijn I&R van de personen die namens het bedrijf meldingen mogen doen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

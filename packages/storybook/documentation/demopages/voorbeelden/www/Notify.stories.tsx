@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Notify",
   component: Notify,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een pagina over het budget van de ISDE, waarop de gebruiker zich kan aanmelden voor updates.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

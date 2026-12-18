@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/Documentatie/Homepage",
   component: Homepage,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een ontwerp voor de homepage van de documentatie van ROOS.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

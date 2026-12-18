@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/PerceelEdit",
   component: PerceelEdit,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een formulier om de gegevens van een perceel te wijzigen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

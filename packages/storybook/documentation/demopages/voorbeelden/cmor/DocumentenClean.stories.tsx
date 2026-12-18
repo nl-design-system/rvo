@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/CMOR/Documenten",
   component: DocumentenClean,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van de documenten die de klant heeft verstuurd.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Datalist Card",
   component: DatalistCard,
   parameters: {
+    docs: {
+      description: {
+        component: 'Kaarten met gegevens in een datalijst, met per kaart een UBN-nummer.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -9,6 +9,11 @@ export default {
   title: "Pagina's/Voorbeelden/Uitloggen/U bent automatisch uitgelogd",
   component: UitloggenAutomatisch,
   parameters: {
+    docs: {
+      description: {
+        component: 'De pagina die de gebruiker ziet nadat hij automatisch is uitgelogd, omdat hij te lang niets deed.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

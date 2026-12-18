@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/Profiel",
   component: Profiel,
   parameters: {
+    docs: {
+      description: {
+        component: 'De instellingen van de gebruiker in Mijn Percelen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

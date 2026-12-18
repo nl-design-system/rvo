@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/WBSO/Aanvrager",
   component: Aanvrager,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de WBSO-aanvraag waarin de gebruiker de gegevens van zijn bedrijf controleert.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },
