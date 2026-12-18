@@ -3,6 +3,9 @@
     "card": {
       "border-radius": { "value": "{rvo.border-radius.sm}" },
       "inverted-color": { "value": "{rvo.color.wit}" },
+      "title": {
+        "font-size": { "value": "{rvo.font-size.lg}" }
+      },
       "padding": {
         "sm": {
           "border-radius": { "value": "{rvo.border-radius.sm}" },
@@ -43,12 +46,14 @@
       "image": {
         "margin-block-end": { "value": "{rvo.space.md}" },
         "sm": {
-          "height": { "value": "76px" },
-          "width": { "value": "96px" }
+          "margin-block-end": { "value": "calc(-1 * {rvo.space.xl})" },
+          "margin-inline-end": { "value": "{rvo.space.xl}" },
+          "height": { "value": "clamp(4.2222rem, 3.6944rem + 2.1111vw, 5.2778rem)" },
+          "width": { "value": "clamp(5.3333rem, 4.6667rem + 2.6667vw, 6.6667rem)" }
         }
       },
       "background-image": {
-        "min-height": { "value": "150px" },
+        "min-height": { "value": "clamp(8.3333rem, 7.2917rem + 4.1667vw, 10.4167rem)" },
         "overlay-color": { "value": "{rvo.color.grijs-800}" },
         "overlay-opacity": { "value": "50%" }
       },
@@ -56,7 +61,7 @@
         "border-width": { "value": "2px" },
         "border-style": { "value": "solid" },
         "border-color": { "value": "{rvo.color.wit}" },
-        "border-radius": { "value": "32px" },
+        "border-radius": { "value": "clamp(1.7778rem, 1.5556rem + 0.8889vw, 2.2222rem)" },
         "inset": { "value": "-50%" }
       }
     }

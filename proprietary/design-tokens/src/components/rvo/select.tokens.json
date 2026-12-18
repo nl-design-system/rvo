@@ -1,13 +1,20 @@
 {
   "rvo": {
     "select": {
+      "block-size": { "value": "{rvo.size.3xl}" },
       "icon": {
+        "arrow": {
+          "inline-size": { "value": "clamp(0.7222rem, 0.6319rem + 0.3611vw, 0.9028rem)" },
+          "inset-inline-end": { "value": "{rvo.space.md}" }
+        },
         "background-color": { "value": "{rvo.color.lintblauw}" },
-        "color": { "value": "{rvo.color.wit}" }
+        "color": { "value": "{rvo.color.wit}" },
+        "inset": { "value": "clamp(0.3889rem, 0.3403rem + 0.1944vw, 0.4861rem)" },
+        "size": { "value": "{rvo.size.2xl}" }
       },
       "outline-offset": { "value": "0" },
       "padding-block-end": { "value": "{rvo.space.xs}" },
-      "padding-block-start": { "value": "10px" },
+      "padding-block-start": { "value": "clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem)" },
       "padding-inline-end": { "value": "calc({rvo.space.2xl} + {rvo.space.md})" },
       "padding-inline-start": { "value": "calc({rvo.space.2xs} + {rvo.space.xs})" }
     }

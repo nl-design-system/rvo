@@ -7,7 +7,7 @@
       "background-color": { "value": "{rvo.color.wit}" },
       "color": { "value": "{rvo.color.zwart}" },
       "font-family": { "value": "{rvo.font.sans-serif.font-family}" },
-      "font-size": { "value": "18px" },
+      "font-size": { "value": "{rvo.font-size.md}" },
       "font-weight": {},
       "line-height": { "value": "150%" }
     }

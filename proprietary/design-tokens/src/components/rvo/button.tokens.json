@@ -18,7 +18,7 @@
         "value": "{rvo.font.sans-serif.font-family}"
       },
       "font-size": {
-        "value": "{rvo.font-size.lg}"
+        "value": "{rvo.font-size.md}"
       },
       "hover": {
         "text-decoration": {
@@ -38,13 +38,13 @@
         "value": "auto"
       },
       "line-height": {
-        "value": "24px"
+        "value": "{rvo.size.xl}"
       },
       "max-inline-size": {
         "value": "fit-content"
       },
       "min-block-size": {
-        "value": "48px"
+        "value": "{rvo.size.3xl}"
       },
       "padding-block-start": {
         "value": "{rvo.space.xs}"
@@ -411,7 +411,7 @@
       "size": {
         "xs": {
           "font-size": {
-            "value": "{rvo.font-size.sm}"
+            "value": "{rvo.font-size.xs}"
           },
           "padding-block-start": {
             "value": "{rvo.space.2xs}"
@@ -431,7 +431,7 @@
         },
         "sm": {
           "font-size": {
-            "value": "{rvo.font-size.md}"
+            "value": "{rvo.font-size.sm}"
           },
           "padding-block-start": {
             "value": "{rvo.space.2xs}"
@@ -446,12 +446,12 @@
             "value": "{rvo.space.sm}"
           },
           "min-block-size": {
-            "value": "30px"
+            "value": "clamp(1.6667rem, 1.4583rem + 0.8333vw, 2.0833rem)"
           }
         },
         "md": {
           "font-size": {
-            "value": "{rvo.font-size.lg}"
+            "value": "{rvo.font-size.md}"
           },
           "padding-block-start": {
             "value": "{rvo.space.xs}"
@@ -466,7 +466,7 @@
             "value": "{rvo.space.md}"
           },
           "min-block-size": {
-            "value": "48px"
+            "value": "{rvo.size.3xl}"
           }
         }
       }

@@ -16,7 +16,7 @@
 
 .rvo-form-fieldset__legend {
   float: inline-start;
-  font-size: 1.25rem;
+  font-size: var(--rvo-form-fieldset-legend-font-size);
   font-weight: 700;
   inline-size: 100%;
   line-height: 150%;

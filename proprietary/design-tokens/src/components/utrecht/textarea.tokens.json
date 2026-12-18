@@ -11,7 +11,7 @@
       "font-size": {},
       "line-height": {},
       "max-inline-size": {},
-      "min-block-size": { "value": "96px" },
+      "min-block-size": { "value": "calc({rvo.size.3xl} * 2)" },
       "padding-block-end": {},
       "padding-block-start": {},
       "padding-inline-end": {},

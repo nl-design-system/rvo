@@ -14,7 +14,7 @@
       "legend": {
         "color": { "value": "{rvo.document.color}" },
         "font-family": {},
-        "font-size": { "value": "{rvo.font-size.xl}" },
+        "font-size": { "value": "{rvo.font-size.md}" },
         "font-weight": { "value": "{rvo.font-weight.bold}" },
         "line-height": { "value": "{rvo.line-height.md}" },
         "margin-block-end": { "value": "{rvo.space.sm}" },

@@ -13,7 +13,7 @@
 
     &::before,
     &::after {
-      block-size: 32px;
+      block-size: var(--rvo-select-icon-size);
       content: "";
       display: block;
       pointer-events: none;
@@ -23,16 +23,16 @@
     &::before {
       background-color: var(--rvo-select-icon-background-color);
       border-radius: var(--rvo-border-radius-sm);
-      inline-size: 32px;
-      inset-block-start: 7px;
-      inset-inline-end: 7px;
+      inline-size: var(--rvo-select-icon-size);
+      inset-block-start: var(--rvo-select-icon-inset);
+      inset-inline-end: var(--rvo-select-icon-inset);
     }
 
     &::after {
       background-color: var(--rvo-select-icon-color);
-      inline-size: 13px;
-      inset-block-start: 7px;
-      inset-inline-end: 16px;
+      inline-size: var(--rvo-select-icon-arrow-inline-size);
+      inset-block-start: var(--rvo-select-icon-inset);
+      inset-inline-end: var(--rvo-select-icon-arrow-inset-inline-end);
       -webkit-mask-image: var(--rvo-icon-delta-omlaag);
       mask-image: var(--rvo-icon-delta-omlaag);
       -webkit-mask-position: center center;
@@ -66,7 +66,7 @@
   --utrecht-select-max-inline-size: 100%;
 
   appearance: none;
-  block-size: 48px;
+  block-size: var(--rvo-select-block-size);
   inline-size: var(--utrecht-select-max-inline-size);
   padding-block-end: var(--rvo-select-padding-block-end);
   padding-block-start: var(--rvo-select-padding-block-start);

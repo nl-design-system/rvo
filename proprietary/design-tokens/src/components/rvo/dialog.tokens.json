@@ -7,9 +7,9 @@
       "padding-inline-start": { "value": "{rvo.space.md}" },
       "centered-dialog": {
         "max-height": { "value": "70%" },
-        "min-height": { "value": "100px" },
+        "min-height": { "value": "clamp(5.5556rem, 4.8611rem + 2.7778vw, 6.9444rem)" },
         "sm": {
-          "width": { "value": "400px" }
+          "width": { "value": "clamp(22.2222rem, 19.4444rem + 11.1111vw, 27.7778rem)" }
         },
         "md": {
           "width": { "value": "{rvo.layout.max-width.sm}" }
@@ -22,8 +22,8 @@
         }
       },
       "drawer": {
-        "min-width": { "value": "250px" },
-        "max-width": { "value": "360px" },
+        "min-width": { "value": "clamp(13.8889rem, 12.1528rem + 6.9444vw, 17.3611rem)" },
+        "max-width": { "value": "clamp(20rem, 17.5rem + 10vw, 25rem)" },
         "width": { "value": "fit-content" }
       },
       "action-group": {

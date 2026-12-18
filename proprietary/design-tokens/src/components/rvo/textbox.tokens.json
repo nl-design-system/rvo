@@ -1,7 +1,11 @@
 {
   "rvo": {
     "textbox": {
+      "block-size": { "value": "{rvo.size.3xl}" },
       "outline-offset": { "value": "0" },
+      "textarea": {
+        "min-block-size": { "value": "{utrecht.textarea.min-block-size}" }
+      },
       "invalid-focus": {
         "border-color": { "value": "{rvo.color.zwart}" },
         "outline-color": { "value": "{rvo.color.rood}" }

@@ -2,18 +2,21 @@
   "rvo": {
     "mobile-menu": {
       "sm": {
-        "font-size": { "value": "{rvo.font-size.sm}" }
+        "font-size": { "value": "{rvo.font-size.xs}" }
       },
       "md": {
-        "font-size": { "value": "{rvo.font-size.md}" }
+        "font-size": { "value": "{rvo.font-size.sm}" }
       },
       "lg": {
-        "font-size": { "value": "{rvo.font-size.lg}" }
+        "font-size": { "value": "{rvo.font-size.md}" }
       },
       "horizontal-rule": {
         "border-bottom-width": { "value": "1px" },
         "border-bottom-style": { "value": "solid" },
         "border-bottom-color": { "value": "{rvo.color.grijs-200}" }
+      },
+      "container": {
+        "padding": { "value": "{rvo.space.md}" }
       },
       "toggle": {
         "justify-content": { "value": "flex-end" },
@@ -54,9 +57,9 @@
           "indicator": {
             "background-color": { "value": "{rvo.color.hemelblauw}" },
             "border-radius": { "value": "{rvo.border-radius.md}" },
-            "height": { "value": "20px" },
+            "height": { "value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)" },
             "width": { "value": "4px" },
-            "offset": { "value": "-10px" }
+            "offset": { "value": "calc(-1 * clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem))" }
           }
         },
         "divider": {

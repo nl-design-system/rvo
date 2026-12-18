@@ -43,7 +43,7 @@
       inset-inline-start: 0;
       background-color: var(--rvo-color-grijs-200);
       block-size: 100vh;
-      padding: 16px;
+      padding: var(--rvo-mobile-menu-container-padding);
       z-index: 999;
       max-inline-size: var(--rvo-dialog-drawer-max-width);
       min-inline-size: var(--rvo-dialog-drawer-min-width);

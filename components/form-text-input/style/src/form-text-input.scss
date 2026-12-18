@@ -5,13 +5,13 @@
 @use "../node_modules/@utrecht/textbox-css/dist/index.css";
 
 .utrecht-textbox {
-  --utrecht-pointer-target-min-size: 48px;
+  --utrecht-pointer-target-min-size: var(--rvo-textbox-block-size);
 
-  block-size: var(--utrecht-pointer-target-min-size, 48px);
+  block-size: var(--utrecht-pointer-target-min-size);
 }
 
 textarea.utrecht-textbox {
-  min-block-size: 96px;
+  min-block-size: var(--rvo-textbox-textarea-min-block-size);
   resize: vertical;
 }
 

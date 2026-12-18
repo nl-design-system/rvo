@@ -31,7 +31,7 @@
         "text-transform": {}
       },
       "cell": {
-        "line-height": { "value": "20px" },
+        "line-height": { "value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)" },
         "padding-block-end": { "value": "{rvo.space.xs}" },
         "padding-block-start": { "value": "{rvo.space.xs}" },
         "padding-inline-end": { "value": "{rvo.space.md}" },

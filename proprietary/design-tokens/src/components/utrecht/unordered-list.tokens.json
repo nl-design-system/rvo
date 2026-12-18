@@ -21,7 +21,7 @@
         "color": {}
       },
       "padding-inline-start": {
-        "value": "22px"
+        "value": "clamp(1.2222rem, 1.0694rem + 0.6111vw, 1.5278rem)"
       },
       "list-style-type": {
         "value": "disc"

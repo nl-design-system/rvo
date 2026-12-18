@@ -2,13 +2,13 @@
   "rvo": {
     "breadcrumbs": {
       "sm": {
-        "font-size": { "value": "{rvo.font-size.sm}" }
-      },
-      "md": {
         "font-size": { "value": "{rvo.font-size.md}" }
       },
-      "lg": {
+      "md": {
         "font-size": { "value": "{rvo.font-size.lg}" }
+      },
+      "lg": {
+        "font-size": { "value": "{rvo.font-size.xl}" }
       }
     }
   }
