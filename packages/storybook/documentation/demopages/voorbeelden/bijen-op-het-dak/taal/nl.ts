@@ -37,6 +37,7 @@ export const nl = {
   },
 
   stappen: {
+    start: 'Stappen',
     gegevens: 'Controleer gegevens',
     project: 'Projectgegevens',
     panden: 'Gebouwen',
@@ -44,6 +45,7 @@ export const nl = {
     controleren: 'Controleren en versturen',
     pandToevoegen: 'Gebouw toevoegen',
     pandWijzigen: 'Gebouw wijzigen',
+    einde: 'Bevestiging',
   },
 
   foutOverzicht: 'Er zijn velden niet of onjuist ingevuld. Herstel dit om door te gaan.',
