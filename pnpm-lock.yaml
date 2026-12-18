@@ -1013,6 +1013,12 @@ importers:
       '@nl-rvo/css-table':
         specifier: workspace:*
         version: link:../style
+      '@nl-rvo/react-button':
+        specifier: workspace:*
+        version: link:../../button/react
+      '@nl-rvo/react-icon':
+        specifier: workspace:*
+        version: link:../../icon/react
 
   components/table/style: {}
 
