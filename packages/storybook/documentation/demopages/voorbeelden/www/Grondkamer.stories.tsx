@@ -9,7 +9,7 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: 'Een informatiepagina over de grondkamer en haar taken.',
+        component: "Variaties voor Hero zonder foto om toch een eigen kenmerk te geven aan bepaalde pagina's.",
       },
     },
     status: {
