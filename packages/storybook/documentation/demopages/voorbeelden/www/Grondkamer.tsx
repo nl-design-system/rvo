@@ -12,6 +12,9 @@ import {
 } from '@nl-rvo/component-library-react';
 import { useState } from 'react';
 
+// The colour options are hidden for now. Set to true to show them again.
+const showHeroColorOptions = false;
+
 // Background colours to try out for the hero, per colour with all its tints
 const heroColorGroups = [
   { label: 'Violet', name: 'violet', tints: ['150', '300', '450', '600', '750', ''] },
@@ -64,7 +67,8 @@ const secondaryFooterItems = [
 ];
 
 const Grondkamer = () => {
-  const [heroColor, setHeroColor] = useState('grijs-300');
+  // No background colour until a colour option is chosen
+  const [heroColor, setHeroColor] = useState('');
 
   return (
     <body className="rvo-theme rvo-responsive">
@@ -89,7 +93,7 @@ const Grondkamer = () => {
       </div>
 
       <div
-        className={`rvo-max-width-layout rvo-max-width-layout--lg rvo-hero rvo-hero--text-only rvo-hero--violet rvo-bg--${heroColor}`}
+        className={`rvo-max-width-layout rvo-max-width-layout--lg rvo-hero rvo-hero--text-only rvo-hero--violet${heroColor ? ` rvo-bg--${heroColor}` : ''}`}
       >
         <div className="rvo-hero__content">
           <Heading type="h1" className="rvo-hero__title" noMargins={true}>
@@ -124,39 +128,43 @@ const Grondkamer = () => {
               </p>
             </LayoutFlow>
 
-            <LayoutFlow gap="md">
-              <Heading type="h2" noMargins={true}>
-                Kleuropties
-              </Heading>
-              <p className="rvo-paragraph rvo-paragraph--no-spacing">Kies een kleur voor de achtergrond van de hero.</p>
-              {heroColorGroups.map((group) => (
-                <LayoutFlow key={group.name} gap="sm">
-                  <Heading type="h3" noMargins={true}>
-                    {group.label}
-                  </Heading>
-                  <Grid columns="three" gap="sm">
-                    {group.tints.map((tint) => {
-                      const color = tint ? `${group.name}-${tint}` : group.name;
-                      const isActive = color === heroColor;
-                      return (
-                        <Button
-                          key={color}
-                          kind={isActive ? 'primary' : 'secondary'}
-                          size="sm"
-                          aria-pressed={isActive}
-                          onClick={() => setHeroColor(color)}
-                        >
-                          <span className="rvo-layout-row rvo-bg--zwart rvo-padding--3xs">
-                            <span className={`rvo-bg--${color} rvo-padding--xs`} />
-                          </span>
-                          {tint ? `${group.label} ${tint}` : group.label}
-                        </Button>
-                      );
-                    })}
-                  </Grid>
-                </LayoutFlow>
-              ))}
-            </LayoutFlow>
+            {showHeroColorOptions && (
+              <LayoutFlow gap="md">
+                <Heading type="h2" noMargins={true}>
+                  Kleuropties
+                </Heading>
+                <p className="rvo-paragraph rvo-paragraph--no-spacing">
+                  Kies een kleur voor de achtergrond van de hero.
+                </p>
+                {heroColorGroups.map((group) => (
+                  <LayoutFlow key={group.name} gap="sm">
+                    <Heading type="h3" noMargins={true}>
+                      {group.label}
+                    </Heading>
+                    <Grid columns="three" gap="sm">
+                      {group.tints.map((tint) => {
+                        const color = tint ? `${group.name}-${tint}` : group.name;
+                        const isActive = color === heroColor;
+                        return (
+                          <Button
+                            key={color}
+                            kind={isActive ? 'primary' : 'secondary'}
+                            size="sm"
+                            aria-pressed={isActive}
+                            onClick={() => setHeroColor(color)}
+                          >
+                            <span className="rvo-layout-row rvo-bg--zwart rvo-padding--3xs">
+                              <span className={`rvo-bg--${color} rvo-padding--xs`} />
+                            </span>
+                            {tint ? `${group.label} ${tint}` : group.label}
+                          </Button>
+                        );
+                      })}
+                    </Grid>
+                  </LayoutFlow>
+                ))}
+              </LayoutFlow>
+            )}
 
             <Image
               src="images/www/grondkamer.jpg"
