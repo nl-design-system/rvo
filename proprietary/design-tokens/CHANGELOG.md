@@ -1,5 +1,17 @@
 # @nl-rvo/design-tokens
 
+## 2.6.1
+
+### Patch Changes
+
+- 5eb29fd: style(button, alert): use lintblauw for the subtle button and show the word "Sluiten" on the alert close button
+
+  The subtle button is now lintblauw instead of donkerblauw and no longer has a white background. The alert close button no longer overrides the icon colour and shows the text "Sluiten" next to the icon. Use the new optional `closeButtonLabel` prop to translate the text.
+
+- 42072e1: style(footer): use a thicker underline on focused links
+
+  Focused footer links no longer get a background color. They get a thicker underline instead, the same as focused links and menu items, and the text stays white. The hover underline of footer links is as thick as the hover underline of regular links. Links with only an icon get an underline below the icon on hover and on focus.
+
 ## 2.6.0
 
 ### Minor Changes

@@ -1,5 +1,12 @@
 # @nl-rvo/react-footer
 
+## 1.0.6
+
+### Patch Changes
+
+- Updated dependencies [42072e1]
+  - @nl-rvo/css-footer@1.11.3
+
 ## 1.0.5
 
 ### Patch Changes
