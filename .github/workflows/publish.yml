@@ -98,6 +98,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: "Continuous Integration: build"
+        env:
+          BASE_URL: "/rvo/"
         run: pnpm run --if-present build
 
       - name: "Generate design system website"
