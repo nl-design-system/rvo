@@ -61,7 +61,10 @@
     "tsup": "8.5.1",
     "typescript": "5.5.2",
     "vitest": "5.0.5",
-    "webpack": "5.96.1"
+    "webpack": "5.96.1",
+    "@types/mdx": "2.0.11",
+    "clsx": "2.1.0",
+    "glob": "14.0.8"
   },
   "scripts": {
     "build": "pnpm --filter ./proprietary/**... run build && pnpm --filter ./utilities/**... run --recursive --sequential --config.ignore-workspace-cycles=true build && pnpm --filter ./components/**/style... run build && pnpm --filter ./components/**/react... run --recursive --sequential --config.ignore-workspace-cycles=true build && pnpm --filter ./packages/component-library-css... run build && pnpm --filter ./packages/component-library-react... run build && pnpm --filter ./packages/docusaurus run build && pnpm --filter ./packages/storybook run build",
