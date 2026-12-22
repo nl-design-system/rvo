@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Voorbeelden/Bijen op het dak/Controleer gegevens",
   component: ControleerGegevens,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'De stap in de aanvraag Bijen op het dak waarin de gebruiker zijn gegevens uit Mijn RVO controleert.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

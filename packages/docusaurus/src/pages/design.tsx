@@ -9,6 +9,7 @@ import styles from './design.module.css';
 interface IDesign {
   id: string;
   label: string;
+  description: string;
   modified: number;
   tag: string;
   experimental: boolean;
@@ -34,7 +35,7 @@ export default function Design(): ReactElement {
           <Heading as="h1">Designs</Heading>
           <ul className={styles.list}>
             {designs.map((design) => (
-              <li key={design.id} className="rvo-card rvo-card--outline rvo-card--padding-sm">
+              <li key={design.id} className={`rvo-card rvo-card--outline rvo-card--padding-sm ${styles.item}`}>
                 <div className={styles.row}>
                   <span className="rvo-tag">{design.tag}</span>
                   {design.experimental && <span className="rvo-tag rvo-tag--warning">Experimenteel</span>}
@@ -50,6 +51,9 @@ export default function Design(): ReactElement {
                   </a>
                   <small className={styles.date}>Gewijzigd op {formatDate(design.modified)}</small>
                 </div>
+                {design.description && (
+                  <p className="rvo-paragraph rvo-paragraph--sm rvo-paragraph--no-spacing">{design.description}</p>
+                )}
               </li>
             ))}
           </ul>

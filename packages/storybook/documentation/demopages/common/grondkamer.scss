@@ -1,4 +1,9 @@
-/* Text-only hero without an image: lower than the default hero (200px) */
+/* Text-only hero without an image: only the title box, so the hero is as high as the box */
 .rvo-hero.rvo-hero--text-only {
-  min-block-size: 160px;
+  min-block-size: 0;
+
+  .rvo-hero__content {
+    inline-size: fit-content;
+    position: static;
+  }
 }

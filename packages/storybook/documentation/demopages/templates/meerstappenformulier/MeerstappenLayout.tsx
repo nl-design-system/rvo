@@ -19,14 +19,19 @@ const STAPPEN: { id: MeerstappenStap; label: string; link: string }[] = [
 
 const getProgressSteps = (current: MeerstappenStap) => {
   const currentIndex = STAPPEN.findIndex((stap) => stap.id === current);
-  return STAPPEN.map((stap, index) => ({
-    state: (index < currentIndex ? 'completed' : index === currentIndex ? 'doing' : 'incomplete') as
-      'completed' | 'doing' | 'incomplete',
-    label: stap.label,
-    link: stap.link,
-    size: 'md' as const,
-    line: (index === STAPPEN.length - 1 ? 'none' : 'straight') as 'none' | 'straight',
-  }));
+  // The start step names the steps, the end step is the confirmation after sending
+  return [
+    { state: 'start' as const, label: 'Stappen', size: 'md' as const, line: 'straight' as const },
+    ...STAPPEN.map((stap, index) => ({
+      state: (index < currentIndex ? 'completed' : index === currentIndex ? 'doing' : 'incomplete') as
+        'completed' | 'doing' | 'incomplete',
+      label: stap.label,
+      link: stap.link,
+      size: 'md' as const,
+      line: 'straight' as const,
+    })),
+    { state: 'end' as const, label: 'Bevestiging', size: 'md' as const, line: 'none' as const },
+  ];
 };
 
 interface IMeerstappenLayoutProps {

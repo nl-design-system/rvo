@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Controleer uw gegevens",
   component: ControleerUwGegevens,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag Jonge Vissers waarin de gebruiker zijn gegevens controleert.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

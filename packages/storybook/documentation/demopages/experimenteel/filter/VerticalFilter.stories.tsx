@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Filter/Vertical filter",
   component: VerticalFilter,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een zoekpagina met filters in een kolom naast de zoekresultaten.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Logo grid",
   component: LogoGrid,
   parameters: {
+    docs: {
+      description: {
+        component: "Een raster met de logo's van partners onder de tekst 'In samenwerking met'.",
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Alerts",
   component: Alerts,
   parameters: {
+    docs: {
+      description: {
+        component: 'Alle varianten van de Alert op één pagina, met en zonder kop.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

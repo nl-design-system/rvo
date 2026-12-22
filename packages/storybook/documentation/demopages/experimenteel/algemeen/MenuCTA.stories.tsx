@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Menu CTA",
   component: MenuCTA,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een menubalk met een knop als call-to-action naast de menu-items.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

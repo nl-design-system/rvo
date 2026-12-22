@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Samenvatting",
   component: Samenvatting,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een samenvatting van de aanvraag Jonge Vissers voordat de gebruiker die verstuurt.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

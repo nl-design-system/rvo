@@ -96,21 +96,20 @@ export const Stappen = ({ t, huidig, substap }: TekstProps & { huidig: Stap; sub
   };
   const state = (stap: Stap): StapState => (stap === huidig ? 'doing' : klaar[stap] ? 'completed' : 'incomplete');
 
-  const steps = [
+  const applicationSteps = [
     { stap: 'gegevens' as const, label: t.stappen.gegevens, link: URL_GEGEVENS },
     { stap: 'project' as const, label: t.stappen.project, link: URL_PROJECTGEGEVENS },
     { stap: 'panden' as const, label: t.stappen.panden, link: URL_PANDEN },
     { stap: 'documenten' as const, label: t.stappen.documenten, link: URL_DOCUMENTEN },
     { stap: 'controleren' as const, label: t.stappen.controleren, link: URL_CONTROLEREN },
-  ].flatMap(({ stap, label, link }, index, alle) => {
-    const laatste = index === alle.length - 1;
+  ].flatMap(({ stap, label, link }) => {
     const heeftSubstap = stap === 'panden' && substap !== undefined;
     const hoofdstap = {
       state: state(stap),
       label,
       link,
       size: 'md' as const,
-      line: heeftSubstap ? ('substep-start' as const) : laatste ? ('none' as const) : ('straight' as const),
+      line: heeftSubstap ? ('substep-start' as const) : ('straight' as const),
     };
     if (!heeftSubstap) return [hoofdstap];
     return [
@@ -124,6 +123,13 @@ export const Stappen = ({ t, huidig, substap }: TekstProps & { huidig: Stap; sub
       },
     ];
   });
+
+  // The start step names the steps, the end step is the confirmation after sending
+  const steps = [
+    { state: 'start' as const, label: t.stappen.start, size: 'md' as const, line: 'straight' as const },
+    ...applicationSteps,
+    { state: 'end' as const, label: t.stappen.einde, size: 'md' as const, line: 'none' as const },
+  ];
 
   return (
     <aside id="stappen" tabIndex={-1}>

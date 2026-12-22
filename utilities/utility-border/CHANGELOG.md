@@ -1,5 +1,11 @@
 # @nl-rvo/utility-border
 
+## 1.2.1
+
+### Patch Changes
+
+- d36e198: Dependency updates
+
 ## 1.2.0
 
 ### Minor Changes

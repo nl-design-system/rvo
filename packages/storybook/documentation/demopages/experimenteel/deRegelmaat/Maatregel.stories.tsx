@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/de Regelmaat/Maatregel",
   component: Maatregel,
   parameters: {
+    docs: {
+      description: {
+        component: 'De pagina van één maatregel in de Regelmaat, met uitleg over wat het is en wat het oplevert.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ const meta: Meta<typeof Evenementen> = {
   title: "Pagina's/Voorbeelden/www/Evenementen",
   component: Evenementen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van evenementen op rvo.nl, met filters.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

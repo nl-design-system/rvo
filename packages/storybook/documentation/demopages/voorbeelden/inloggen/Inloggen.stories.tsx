@@ -9,6 +9,11 @@ export default {
   title: "Pagina's/Voorbeelden/Inloggen/Inloggen",
   component: Inloggen,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een inlogpagina waarop de gebruiker per keuze direct de inlogmiddelen ziet.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

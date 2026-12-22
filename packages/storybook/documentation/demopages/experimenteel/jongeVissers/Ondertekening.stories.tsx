@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Ondertekening",
   component: Ondertekening,
   parameters: {
+    docs: {
+      description: {
+        component: 'De laatste stap in de aanvraag Jonge Vissers, waarin de gebruiker de aanvraag ondertekent.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

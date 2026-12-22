@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/ExpandableArea",
   component: ExpandableArea,
   parameters: {
+    docs: {
+      description: {
+        component: 'Projectkaarten met extra gegevens die de gebruiker kan uitklappen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

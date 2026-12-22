@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Relatienummer",
   component: Relatienummer,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Een menubalk waarin de naam van de gebruiker is ingekort en het relatienummer als extra informatie verschijnt.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

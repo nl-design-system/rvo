@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Event",
   component: Event,
   parameters: {
+    docs: {
+      description: {
+        component: 'De pagina van één evenement, met het programma, workshops en een aanmeldformulier.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

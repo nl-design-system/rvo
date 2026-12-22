@@ -9,6 +9,11 @@ export default {
   title: "Pagina's/Voorbeelden/Inloggen/Inloggen voor iemand anders",
   component: InloggenVoorIemandAnders,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een pagina met de manieren om in te loggen voor iemand anders.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

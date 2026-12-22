@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/Algemeen/Report",
   component: Report,
   parameters: {
+    docs: {
+      description: {
+        component: "De pagina van een project in de projectendatabase, met gegevens en foto's.",
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },
