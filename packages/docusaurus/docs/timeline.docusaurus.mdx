@@ -1,0 +1,106 @@
+---
+title: Timeline
+storybook: docs/componenten-timeline--documentatie
+figma: https://www.figma.com/design/Sj6myBL1Fvot5M1qGxzvEo/ROOS--RVO-Design-System-?node-id=19297-160
+hide_title: false
+hide_table_of_contents: true
+slug: /timeline
+---
+
+import { Paragraph, Tag, Timeline } from "@nl-rvo/component-library-react";
+import ComponentExample from "@site/src/components/ComponentExample";
+import Intro from "@components/timeline/docs/intro.mdx";
+import Usage from "@components/timeline/docs/documentation.mdx";
+
+<Intro />
+
+Basis:
+
+<ComponentExample storyName="componenten-timeline--base">
+  <Timeline>
+    <Timeline.Step
+      title="Aanvraag ingediend"
+      state="completed"
+      dateTime="2000-01-01"
+      description="Wij hebben uw aanvraag ontvangen."
+    />
+    <Timeline.Step
+      title="Aanvraag beoordelen"
+      state="active"
+      dateTime="2000-01-15"
+      description="Wij beoordelen uw aanvraag."
+      alert={
+        <Tag type="warning" iconPlacement="left">
+          Actie nodig
+        </Tag>
+      }
+      link={{ href: "#", label: "Bekijk uw aanvraag" }}
+    />
+    <Timeline.Step title="Aanvullende gegevens aanleveren" description="Mogelijk vragen wij u om extra gegevens." />
+    <Timeline.Step title="Uitbetaling" />
+  </Timeline>
+</ComponentExample>
+
+Substappen:
+
+<ComponentExample storyName="componenten-timeline--substeps">
+  <Timeline>
+    <Timeline.Step title="Aanvraag ingediend" state="completed" />
+    <Timeline.Step title="Controle" state="active" />
+    <Timeline.Step title="Controle door een medewerker" substep state="completed" />
+    <Timeline.Step title="Controle van uw documenten" substep state="active" />
+    <Timeline.Step title="Controle door een specialist" substep />
+    <Timeline.Step title="Besluit" />
+  </Timeline>
+</ComponentExample>
+
+Onzeker begin en einde:
+
+<ComponentExample storyName="componenten-timeline--uncertain-start-and-end">
+  <Timeline isStartUncertain isEndUncertain>
+    <Timeline.Step title="Aanvraag ingediend" state="completed" />
+    <Timeline.Step title="Aanvraag beoordelen" state="active" />
+    <Timeline.Step title="Besluit" />
+  </Timeline>
+</ComponentExample>
+
+Eén stap:
+
+<ComponentExample storyName="componenten-timeline--single-step">
+  <Timeline>
+    <Timeline.Step
+      title="Aanvraag ingediend"
+      state="completed"
+      dateTime="2000-01-01"
+      description="Wij hebben uw aanvraag ontvangen."
+    />
+  </Timeline>
+</ComponentExample>
+
+Lange teksten:
+
+<ComponentExample storyName="componenten-timeline--long-content">
+  <Timeline>
+    <Timeline.Step
+      title="Aanvraag ingediend bij de Rijksdienst voor Ondernemend Nederland via het online formulier"
+      state="completed"
+      dateTime="2000-01-01T12:00"
+      description="Wij hebben uw aanvraag ontvangen en controleren of alle gegevens compleet zijn."
+    />
+    <Timeline.Step
+      title="Besluit over uw aanvraag volgt"
+      state="active"
+    />
+    <Timeline.Step
+      title="Controle van uw documenten"
+      substep
+      state="active"
+      description="Een medewerker controleert de documenten die u heeft meegestuurd."
+    />
+    <Timeline.Step title="Uitbetaling">
+      <Paragraph noSpacing>Extra inhoud van de stap, als children meegegeven.</Paragraph>
+    </Timeline.Step>
+  </Timeline>
+</ComponentExample>
+
+<Usage />
