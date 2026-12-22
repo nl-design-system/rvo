@@ -10,13 +10,18 @@
         "line-height": { "value": "{rvo.line-height.md}" },
         "icon": {
           "background-color": { "value": "{rvo.color.hemelblauw}" },
+          "margin-block-start": { "value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)" },
           "min-width": { "value": "{rvo.space.md}" }
+        },
+        "marker": {
+          "block-size": { "value": "{rvo.size.md}" },
+          "inline-size": { "value": "clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem)" }
         }
       },
       "details": {
         "padding-block-end": { "value": "{rvo.space.xs}" },
         "padding-block-start": { "value": "{rvo.space.2xs}" },
-        "margin-inline-start": { "value": "20px" }
+        "margin-inline-start": { "value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)" }
       },
       "subtle": {
         "summary": {

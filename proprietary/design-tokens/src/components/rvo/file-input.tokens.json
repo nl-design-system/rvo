@@ -7,7 +7,7 @@
       "border-color": {},
       "border-radius": {},
       "border-width": {},
-      "padding-block-end": { "value": "10px" },
+      "padding-block-end": { "value": "clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem)" },
       "padding-block-start": {},
       "padding-inline-end": {},
       "padding-inline-start": {},

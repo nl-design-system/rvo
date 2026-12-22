@@ -18,7 +18,7 @@
     list-style: none;
 
     .rvo-icon {
-      margin-block-start: 3px;
+      margin-block-start: var(--rvo-expandable-content-summary-icon-margin-block-start);
       min-inline-size: var(--rvo-expandable-content-summary-icon-min-width);
     }
 
@@ -29,10 +29,10 @@
 
     &::after {
       background-color: var(--rvo-expandable-content-summary-icon-background-color);
-      block-size: 16px;
+      block-size: var(--rvo-expandable-content-summary-marker-block-size);
       content: "";
-      inline-size: 10px;
-      margin-block-start: 3px;
+      inline-size: var(--rvo-expandable-content-summary-marker-inline-size);
+      margin-block-start: var(--rvo-expandable-content-summary-icon-margin-block-start);
       -webkit-mask-image: var(--rvo-icon-delta-omlaag);
       mask-image: var(--rvo-icon-delta-omlaag);
       -webkit-mask-position: center center;
@@ -41,7 +41,7 @@
       mask-repeat: no-repeat;
       -webkit-mask-size: 100%;
       mask-size: 100%;
-      min-inline-size: 10px;
+      min-inline-size: var(--rvo-expandable-content-summary-marker-inline-size);
     }
 
     &:hover {

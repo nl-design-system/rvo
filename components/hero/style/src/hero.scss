@@ -33,6 +33,10 @@
     color: var(--rvo-hero-title-color);
   }
 
+  .rvo-hero__title {
+    font-size: var(--rvo-hero-title-font-size);
+  }
+
   .rvo-hero__subtitle {
     display: block;
     font-size: var(--rvo-hero-subtitle-font-size);

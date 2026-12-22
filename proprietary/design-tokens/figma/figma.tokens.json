@@ -30,39 +30,39 @@
       "font-size": {
         "2xs": {
           "$type": "fontSizes",
-          "$value": "0.625rem"
+          "$value": "clamp(0.625rem, 0.5625rem + 0.25vw, 0.75rem)"
         },
         "xs": {
           "$type": "fontSizes",
-          "$value": "0.75rem"
+          "$value": "clamp(0.75rem, 0.6875rem + 0.25vw, 0.875rem)"
         },
         "sm": {
           "$type": "fontSizes",
-          "$value": "0.875rem"
+          "$value": "clamp(0.875rem, 0.8125rem + 0.25vw, 1rem)"
         },
         "md": {
           "$type": "fontSizes",
-          "$value": "1rem"
+          "$value": "clamp(1rem, 0.875rem + 0.5vw, 1.25rem)"
         },
         "lg": {
           "$type": "fontSizes",
-          "$value": "1.125rem"
+          "$value": "clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem)"
         },
         "xl": {
           "$type": "fontSizes",
-          "$value": "1.25rem"
+          "$value": "clamp(1.5rem, 1.25rem + 1vw, 2rem)"
         },
         "2xl": {
           "$type": "fontSizes",
-          "$value": "1.5rem"
+          "$value": "clamp(1.75rem, 1.375rem + 1.5vw, 2.5rem)"
         },
         "3xl": {
           "$type": "fontSizes",
-          "$value": "2rem"
+          "$value": "clamp(2rem, 1.5rem + 2vw, 3rem)"
         },
         "4xl": {
           "$type": "fontSizes",
-          "$value": "3rem"
+          "$value": "clamp(2.5rem, 1.75rem + 3vw, 4rem)"
         }
       },
       "font-weight": {
@@ -99,93 +99,93 @@
       },
       "space": {
         "3xs": {
-          "$value": "2px",
+          "$value": "clamp(0.1111rem, 0.0972rem + 0.0556vw, 0.1389rem)",
           "$type": "dimension"
         },
         "2xs": {
-          "$value": "4px",
+          "$value": "clamp(0.2222rem, 0.1944rem + 0.1111vw, 0.2778rem)",
           "$type": "dimension"
         },
         "xs": {
-          "$value": "8px",
+          "$value": "clamp(0.4444rem, 0.3889rem + 0.2222vw, 0.5556rem)",
           "$type": "dimension"
         },
         "sm": {
-          "$value": "12px",
+          "$value": "clamp(0.6667rem, 0.5833rem + 0.3333vw, 0.8333rem)",
           "$type": "dimension"
         },
         "md": {
-          "$value": "16px",
+          "$value": "clamp(0.8889rem, 0.7778rem + 0.4444vw, 1.1111rem)",
           "$type": "dimension"
         },
         "lg": {
-          "$value": "18px",
+          "$value": "clamp(1rem, 0.875rem + 0.5vw, 1.25rem)",
           "$type": "dimension"
         },
         "xl": {
-          "$value": "24px",
+          "$value": "clamp(1.3333rem, 1.1667rem + 0.6667vw, 1.6667rem)",
           "$type": "dimension"
         },
         "2xl": {
-          "$value": "32px",
+          "$value": "clamp(1.7778rem, 1.5556rem + 0.8889vw, 2.2222rem)",
           "$type": "dimension"
         },
         "3xl": {
-          "$value": "48px",
+          "$value": "clamp(2.6667rem, 2.3333rem + 1.3333vw, 3.3333rem)",
           "$type": "dimension"
         },
         "4xl": {
-          "$value": "64px",
+          "$value": "clamp(3.5556rem, 3.1111rem + 1.7778vw, 4.4444rem)",
           "$type": "dimension"
         },
         "5xl": {
-          "$value": "128px",
+          "$value": "clamp(7.1111rem, 6.2222rem + 3.5556vw, 8.8889rem)",
           "$type": "dimension"
         }
       },
       "size": {
         "3xs": {
-          "$value": "2px",
+          "$value": "clamp(0.1111rem, 0.0972rem + 0.0556vw, 0.1389rem)",
           "$type": "dimension"
         },
         "2xs": {
-          "$value": "4px",
+          "$value": "clamp(0.2222rem, 0.1944rem + 0.1111vw, 0.2778rem)",
           "$type": "dimension"
         },
         "xs": {
-          "$value": "8px",
+          "$value": "clamp(0.4444rem, 0.3889rem + 0.2222vw, 0.5556rem)",
           "$type": "dimension"
         },
         "sm": {
-          "$value": "12px",
+          "$value": "clamp(0.6667rem, 0.5833rem + 0.3333vw, 0.8333rem)",
           "$type": "dimension"
         },
         "md": {
-          "$value": "16px",
+          "$value": "clamp(0.8889rem, 0.7778rem + 0.4444vw, 1.1111rem)",
           "$type": "dimension"
         },
         "lg": {
-          "$value": "18px",
+          "$value": "clamp(1rem, 0.875rem + 0.5vw, 1.25rem)",
           "$type": "dimension"
         },
         "xl": {
-          "$value": "24px",
+          "$value": "clamp(1.3333rem, 1.1667rem + 0.6667vw, 1.6667rem)",
           "$type": "dimension"
         },
         "2xl": {
-          "$value": "32px",
+          "$value": "clamp(1.7778rem, 1.5556rem + 0.8889vw, 2.2222rem)",
           "$type": "dimension"
         },
         "3xl": {
-          "$value": "48px",
+          "$value": "clamp(2.6667rem, 2.3333rem + 1.3333vw, 3.3333rem)",
           "$type": "dimension"
         },
         "4xl": {
-          "$value": "64px",
+          "$value": "clamp(3.5556rem, 3.1111rem + 1.7778vw, 4.4444rem)",
           "$type": "dimension"
         },
         "5xl": {
-          "$value": "128px",
+          "$value": "clamp(7.1111rem, 6.2222rem + 3.5556vw, 8.8889rem)",
           "$type": "dimension"
         }
       },
@@ -457,23 +457,23 @@
       },
       "border-radius": {
         "sm": {
-          "$value": "3px",
+          "$value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)",
           "$type": "dimension"
         },
         "md": {
-          "$value": "5px",
+          "$value": "clamp(0.2778rem, 0.2431rem + 0.1389vw, 0.3472rem)",
           "$type": "dimension"
         },
         "lg": {
-          "$value": "10px",
+          "$value": "clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem)",
           "$type": "dimension"
         },
         "xl": {
-          "$value": "20px",
+          "$value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)",
           "$type": "dimension"
         },
         "2xl": {
-          "$value": "50px",
+          "$value": "clamp(2.7778rem, 2.4306rem + 1.3889vw, 3.4722rem)",
           "$type": "dimension"
         }
       }
@@ -568,11 +568,20 @@
           "title": {
             "color": {
               "$value": "{rvo.color.hemelblauw}"
+            },
+            "font-size": {
+              "$value": "{rvo.font-size.lg}"
             }
           },
           "icon": {
+            "margin-block-start": {
+              "$value": "clamp(0.3333rem, 0.2917rem + 0.1667vw, 0.4167rem)"
+            },
             "padding-block-start": {
               "$value": "{rvo.space.sm}"
+            },
+            "size": {
+              "$value": "{rvo.size.md}"
             }
           },
           "summary": {
@@ -807,7 +816,7 @@
         "block-size": {},
         "font-family": {},
         "font-size": {
-          "$value": "{rvo.font-size.sm}"
+          "$value": "{rvo.font-size.md}"
         },
         "text-transform": {},
         "divider": {
@@ -885,7 +894,7 @@
           "$value": "{rvo.font.sans-serif.font-family}"
         },
         "font-size": {
-          "$value": "{rvo.font-size.lg}"
+          "$value": "{rvo.font-size.md}"
         },
         "hover": {
           "text-decoration": {
@@ -905,13 +914,13 @@
           "$value": "auto"
         },
         "line-height": {
-          "$value": "24px"
+          "$value": "{rvo.size.xl}"
         },
         "max-inline-size": {
           "$value": "fit-content"
         },
         "min-block-size": {
-          "$value": "48px"
+          "$value": "{rvo.size.3xl}"
         },
         "padding-block-start": {
           "$value": "{rvo.space.xs}"
@@ -1278,7 +1287,7 @@
         "size": {
           "xs": {
             "font-size": {
-              "$value": "{rvo.font-size.sm}"
+              "$value": "{rvo.font-size.xs}"
             },
             "padding-block-start": {
               "$value": "{rvo.space.2xs}"
@@ -1298,7 +1307,7 @@
           },
           "sm": {
             "font-size": {
-              "$value": "{rvo.font-size.md}"
+              "$value": "{rvo.font-size.sm}"
             },
             "padding-block-start": {
               "$value": "{rvo.space.2xs}"
@@ -1313,12 +1322,12 @@
               "$value": "{rvo.space.sm}"
             },
             "min-block-size": {
-              "$value": "30px"
+              "$value": "clamp(1.6667rem, 1.4583rem + 0.8333vw, 2.0833rem)"
             }
           },
           "md": {
             "font-size": {
-              "$value": "{rvo.font-size.lg}"
+              "$value": "{rvo.font-size.md}"
             },
             "padding-block-start": {
               "$value": "{rvo.space.xs}"
@@ -1333,7 +1342,7 @@
               "$value": "{rvo.space.md}"
             },
             "min-block-size": {
-              "$value": "48px"
+              "$value": "{rvo.size.3xl}"
             }
           }
         }
@@ -1348,6 +1357,11 @@
         },
         "inverted-color": {
           "$value": "{rvo.color.wit}"
+        },
+        "title": {
+          "font-size": {
+            "$value": "{rvo.font-size.lg}"
+          }
         },
         "padding": {
           "sm": {
@@ -1437,17 +1451,23 @@
             "$value": "{rvo.space.md}"
           },
           "sm": {
+            "margin-block-end": {
+              "$value": "calc(-1 * {rvo.space.xl})"
+            },
+            "margin-inline-end": {
+              "$value": "{rvo.space.xl}"
+            },
             "height": {
-              "$value": "76px"
+              "$value": "clamp(4.2222rem, 3.6944rem + 2.1111vw, 5.2778rem)"
             },
             "width": {
-              "$value": "96px"
+              "$value": "clamp(5.3333rem, 4.6667rem + 2.6667vw, 6.6667rem)"
             }
           }
         },
         "background-image": {
           "min-height": {
-            "$value": "150px"
+            "$value": "clamp(8.3333rem, 7.2917rem + 4.1667vw, 10.4167rem)"
           },
           "overlay-color": {
             "$value": "{rvo.color.grijs-800}"
@@ -1467,7 +1487,7 @@
             "$value": "{rvo.color.wit}"
           },
           "border-radius": {
-            "$value": "32px"
+            "$value": "clamp(1.7778rem, 1.5556rem + 0.8889vw, 2.2222rem)"
           },
           "inset": {
             "$value": "-50%"
@@ -1480,20 +1500,20 @@
     "rvo": {
       "checkbox": {
         "size": {
-          "$value": "24px"
+          "$value": "{rvo.size.xl}"
         },
         "icon": {
           "size": {
-            "$value": "16px"
+            "$value": "{rvo.size.md}"
           },
           "color": {
             "$value": "{rvo.color.wit}"
           },
           "margin-block-start": {
-            "$value": "3px"
+            "$value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)"
           },
           "margin-inline-start": {
-            "$value": "3px"
+            "$value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)"
           }
         },
         "background-color": {
@@ -1558,7 +1578,7 @@
           "$value": "{rvo.color.zwart}"
         },
         "border-radius": {
-          "$value": "24px"
+          "$value": "clamp(1.3333rem, 1.1667rem + 0.6667vw, 1.6667rem)"
         }
       }
     }
@@ -1674,11 +1694,11 @@
             "$value": "70%"
           },
           "min-height": {
-            "$value": "100px"
+            "$value": "clamp(5.5556rem, 4.8611rem + 2.7778vw, 6.9444rem)"
           },
           "sm": {
             "width": {
-              "$value": "400px"
+              "$value": "clamp(22.2222rem, 19.4444rem + 11.1111vw, 27.7778rem)"
             }
           },
           "md": {
@@ -1699,10 +1719,10 @@
         },
         "drawer": {
           "min-width": {
-            "$value": "250px"
+            "$value": "clamp(13.8889rem, 12.1528rem + 6.9444vw, 17.3611rem)"
           },
           "max-width": {
-            "$value": "360px"
+            "$value": "clamp(20rem, 17.5rem + 10vw, 25rem)"
           },
           "width": {
             "$value": "fit-content"
@@ -1787,8 +1807,19 @@
             "background-color": {
               "$value": "{rvo.color.hemelblauw}"
             },
+            "margin-block-start": {
+              "$value": "clamp(0.1667rem, 0.1458rem + 0.0833vw, 0.2083rem)"
+            },
             "min-width": {
               "$value": "{rvo.space.md}"
+            }
+          },
+          "marker": {
+            "block-size": {
+              "$value": "{rvo.size.md}"
+            },
+            "inline-size": {
+              "$value": "clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem)"
             }
           }
         },
@@ -1800,7 +1831,7 @@
             "$value": "{rvo.space.2xs}"
           },
           "margin-inline-start": {
-            "$value": "20px"
+            "$value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)"
           }
         },
         "subtle": {
@@ -1860,7 +1891,7 @@
         "border-radius": {},
         "border-width": {},
         "padding-block-end": {
-          "$value": "10px"
+          "$value": "clamp(0.5556rem, 0.4861rem + 0.2778vw, 0.6944rem)"
         },
         "padding-block-start": {},
         "padding-inline-end": {},
@@ -2065,7 +2096,7 @@
           },
           "font-family": {},
           "font-size": {
-            "$value": "{rvo.font-size.xl}"
+            "$value": "{rvo.font-size.md}"
           },
           "font-weight": {
             "$value": "{rvo.font-weight.bold}"
@@ -2099,17 +2130,17 @@
     "rvo": {
       "hero": {
         "border-end-end-radius": {
-          "$value": "50px"
+          "$value": "{rvo.border-radius.2xl}"
         },
         "box": {
           "background-color": {
             "$value": "{rvo.color.hemelblauw}"
           },
           "border-start-end-radius": {
-            "$value": "50px"
+            "$value": "{rvo.border-radius.2xl}"
           },
           "max-width": {
-            "$value": "500px"
+            "$value": "clamp(27.7778rem, 24.3056rem + 13.8889vw, 34.7222rem)"
           },
           "padding-block-end": {
             "$value": "{rvo.space.xl}"
@@ -2128,13 +2159,16 @@
           "color": {
             "$value": "{rvo.color.wit}"
           },
+          "font-size": {
+            "$value": "{rvo.font-size.xl}"
+          },
           "font-weight": {
             "$value": "{rvo.font-weight.normal}"
           }
         },
         "subtitle": {
           "font-size": {
-            "$value": "{rvo.font-size.lg}"
+            "$value": "{rvo.font-size.md}"
           },
           "font-style": {
             "$value": "normal"
@@ -2167,7 +2201,7 @@
             "$value": "{rvo.color.wit}"
           },
           "border-radius": {
-            "$value": "32px"
+            "$value": "clamp(1.7778rem, 1.5556rem + 0.8889vw, 2.2222rem)"
           },
           "inset": {
             "$value": "-50%"
@@ -2290,7 +2324,7 @@
       "label": {
         "color": {},
         "font-size": {
-          "$value": "{rvo.size.md}"
+          "$value": "{rvo.font-size.md}"
         },
         "font-weight": {
           "$value": "{rvo.font-weight.bold}"
@@ -2523,7 +2557,7 @@
         },
         "step": {
           "height": {
-            "$value": "36px"
+            "$value": "clamp(2rem, 1.75rem + 1vw, 2.5rem)"
           },
           "label-padding": {
             "$value": "calc({rvo.space.xs} + {rvo.space.2xl})"
@@ -2539,13 +2573,13 @@
           },
           "line": {
             "width": {
-              "$value": "28px"
+              "$value": "clamp(1.5556rem, 1.3611rem + 0.7778vw, 1.9444rem)"
             },
             "height": {
-              "$value": "40px"
+              "$value": "clamp(2.2222rem, 1.9444rem + 1.1111vw, 2.7778rem)"
             },
             "top": {
-              "$value": "20px"
+              "$value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)"
             },
             "left": {
               "$value": "0"
@@ -2553,7 +2587,7 @@
           },
           "start": {
             "font-size": {
-              "$value": "{rvo.font-size.xl}"
+              "$value": "{rvo.font-size.lg}"
             },
             "font-weight": {
               "$value": "{rvo.font-weight.bold}"
@@ -2570,7 +2604,7 @@
           "sm": {
             "icon": {
               "background-position": {
-                "$value": "9px center"
+                "$value": "clamp(0.5rem, 0.4375rem + 0.25vw, 0.625rem) center"
               }
             },
             "line": {
@@ -2578,7 +2612,7 @@
               "height": {},
               "top": {},
               "left": {
-                "$value": "6px"
+                "$value": "clamp(0.3333rem, 0.2917rem + 0.1667vw, 0.4167rem)"
               }
             }
           }
@@ -2595,7 +2629,7 @@
     "rvo": {
       "quote": {
         "image-size": {
-          "$value": "64px"
+          "$value": "{rvo.size.4xl}"
         }
       }
     }
@@ -2604,7 +2638,7 @@
     "utrecht": {
       "radio-button": {
         "size": {
-          "$value": "24px"
+          "$value": "{rvo.size.xl}"
         },
         "border-color": {
           "$value": "{utrecht.form-control.border-color}"
@@ -2767,7 +2801,7 @@
           "$value": "{rvo.color.hemelblauw}"
         },
         "font-size": {
-          "$value": "{rvo.size.lg}"
+          "$value": "{rvo.font-size.md}"
         },
         "padding-block-start": {
           "$value": "{rvo.size.sm}"
@@ -2867,7 +2901,7 @@
         },
         "cell": {
           "line-height": {
-            "$value": "20px"
+            "$value": "clamp(1.1111rem, 0.9722rem + 0.5556vw, 1.3889rem)"
           },
           "padding-block-end": {
             "$value": "{rvo.space.xs}"
@@ -3039,7 +3073,7 @@
           "$value": "{rvo.space.xs}"
         },
         "pill-border-radius": {
-          "$value": "25px"
+          "$value": "clamp(1.3889rem, 1.2153rem + 0.6944vw, 1.7361rem)"
         },
         "default": {
           "background-color": {
@@ -3340,17 +3374,17 @@
         },
         "sm": {
           "font-size": {
-            "$value": "{rvo.font-size.sm}"
+            "$value": "{rvo.font-size.xs}"
           }
         },
         "md": {
           "font-size": {
-            "$value": "{rvo.font-size.md}"
+            "$value": "{rvo.font-size.sm}"
           }
         },
         "lg": {
           "font-size": {
-            "$value": "{rvo.font-size.lg}"
+            "$value": "{rvo.font-size.md}"
           }
         },
         "horizontal-rule": {
@@ -3484,7 +3518,7 @@
           "color": {}
         },
         "padding-inline-start": {
-          "$value": "22px"
+          "$value": "clamp(1.2222rem, 1.0694rem + 0.6111vw, 1.5278rem)"
         },
         "list-style-type": {
           "$value": "disc"
@@ -3741,7 +3775,7 @@
         "color": {},
         "font-family": {},
         "font-size": {
-          "$value": "{rvo.font-size.sm}"
+          "$value": "{rvo.font-size.md}"
         },
         "font-weight": {},
         "line-height": {
@@ -3786,7 +3820,7 @@
         "line-height": {},
         "max-inline-size": {},
         "min-block-size": {
-          "$value": "96px"
+          "$value": "calc({rvo.size.3xl} * 2)"
         },
         "padding-block-end": {},
         "padding-block-start": {},

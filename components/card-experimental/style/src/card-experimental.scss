@@ -81,8 +81,8 @@
 
       .rvo-card__image-container {
         flex: 0.4;
-        margin-block-end: -24px;
-        margin-inline-end: 24px;
+        margin-block-end: var(--rvo-card-image-sm-margin-block-end);
+        margin-inline-end: var(--rvo-card-image-sm-margin-inline-end);
       }
 
       .rvo-card__image {

@@ -1,17 +1,17 @@
 {
   "rvo": {
     "space": {
-      "3xs": { "value": "2px", "type": "dimension" },
-      "2xs": { "value": "4px", "type": "dimension" },
-      "xs": { "value": "8px", "type": "dimension" },
-      "sm": { "value": "12px", "type": "dimension" },
-      "md": { "value": "16px", "type": "dimension" },
-      "lg": { "value": "18px", "type": "dimension" },
-      "xl": { "value": "24px", "type": "dimension" },
-      "2xl": { "value": "32px", "type": "dimension" },
-      "3xl": { "value": "48px", "type": "dimension" },
-      "4xl": { "value": "64px", "type": "dimension" },
-      "5xl": { "value": "128px", "type": "dimension" }
+      "3xs": { "value": "clamp(0.1111rem, 0.0972rem + 0.0556vw, 0.1389rem)", "type": "dimension" },
+      "2xs": { "value": "clamp(0.2222rem, 0.1944rem + 0.1111vw, 0.2778rem)", "type": "dimension" },
+      "xs": { "value": "clamp(0.4444rem, 0.3889rem + 0.2222vw, 0.5556rem)", "type": "dimension" },
+      "sm": { "value": "clamp(0.6667rem, 0.5833rem + 0.3333vw, 0.8333rem)", "type": "dimension" },
+      "md": { "value": "clamp(0.8889rem, 0.7778rem + 0.4444vw, 1.1111rem)", "type": "dimension" },
+      "lg": { "value": "clamp(1rem, 0.875rem + 0.5vw, 1.25rem)", "type": "dimension" },
+      "xl": { "value": "clamp(1.3333rem, 1.1667rem + 0.6667vw, 1.6667rem)", "type": "dimension" },
+      "2xl": { "value": "clamp(1.7778rem, 1.5556rem + 0.8889vw, 2.2222rem)", "type": "dimension" },
+      "3xl": { "value": "clamp(2.6667rem, 2.3333rem + 1.3333vw, 3.3333rem)", "type": "dimension" },
+      "4xl": { "value": "clamp(3.5556rem, 3.1111rem + 1.7778vw, 4.4444rem)", "type": "dimension" },
+      "5xl": { "value": "clamp(7.1111rem, 6.2222rem + 3.5556vw, 8.8889rem)", "type": "dimension" }
     }
   }
 }

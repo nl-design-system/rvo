@@ -2,7 +2,12 @@
   background-color: var(--rvo-document-background-color);
   color: var(--rvo-document-color);
   font-family: var(--rvo-document-font-family);
-  font-size: var(--rvo-document-font-size);
   font-weight: var(--rvo-document-font-weight);
+}
+
+/* The font size tokens use `rem`, which is relative to the font size of the root element. A font size on the root element would scale them twice, so a root element with `rvo-theme` keeps the font size of the browser and its body gets the document font size. The line height is a percentage, which is inherited as a fixed length, so it is set together with the font size. */
+.rvo-theme:where(:not(:root)),
+.rvo-theme:where(:root) > body {
+  font-size: var(--rvo-document-font-size);
   line-height: var(--rvo-document-line-height);
 }

@@ -44,12 +44,12 @@
         "border-style": { "value": "solid" },
         "border-width": { "value": "1px" },
         "color": { "value": "{rvo.color.wit}" },
-        "font-size": { "value": "{rvo.font-size.lg}" },
+        "font-size": { "value": "{rvo.font-size.md}" },
         "font-weight": { "value": "{rvo.font-weight.bold}" },
         "icon": {
           "background-color": { "value": "{rvo.color.wit}" }
         },
-        "min-block-size": { "value": "48px" },
+        "min-block-size": { "value": "{rvo.size.3xl}" },
         "padding-block-end": { "value": "{rvo.space.xs}" },
         "padding-block-start": { "value": "{rvo.space.xs}" },
         "padding-inline-end": { "value": "{rvo.space.md}" },

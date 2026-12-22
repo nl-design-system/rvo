@@ -1,4 +1,5 @@
 import { item2title } from '../helpers';
+import { formatFluidValue } from './fluid';
 import { TokenBlock } from './TokenBlock';
 
 type FontSizeDesignTokensProps = {
@@ -16,7 +17,7 @@ const FontSizeDesignTokens = ({ tokens }: FontSizeDesignTokensProps) => {
             path={path}
             visual={<span style={{ fontSize: value, lineHeight: '1em' }}>Rijksdienst voor Ondernemend Nederland</span>}
             visualPosition="below"
-            rows={[{ label: 'Waarde', value: `${16 * parseFloat(value)}px / ${value}` }]}
+            rows={[{ label: 'Waarde', value: formatFluidValue(value) }]}
           />
         );
       })}

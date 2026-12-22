@@ -2,7 +2,7 @@
   "rvo": {
     "label": {
       "color": {},
-      "font-size": { "value": "{rvo.size.md}" },
+      "font-size": { "value": "{rvo.font-size.md}" },
       "font-weight": { "value": "{rvo.font-weight.bold}" },
       "sm": {
         "font-size": { "value": "{rvo.font-size.sm}" },

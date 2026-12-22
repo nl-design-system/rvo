@@ -1,6 +1,7 @@
 // @ts-ignore
 import * as designTokens from '@nl-rvo/design-tokens/dist/index.js';
 import { item2title } from '../helpers';
+import { formatFluidValue } from './fluid';
 import { TokenBlock } from './TokenBlock';
 
 type SpaceDesignTokensProps = {
@@ -27,7 +28,7 @@ export const SpaceDesignTokens = ({ tokens }: SpaceDesignTokensProps) => {
                 }}
               />
             }
-            rows={[{ label: 'Waarde', value }]}
+            rows={[{ label: 'Waarde', value: formatFluidValue(value) }]}
           />
         );
       })}

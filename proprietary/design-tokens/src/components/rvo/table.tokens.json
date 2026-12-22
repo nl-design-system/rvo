@@ -1,7 +1,7 @@
 {
   "rvo": {
     "caption": {
-      "font-size": { "value": "{rvo.font-size.lg}" },
+      "font-size": { "value": "{rvo.font-size.xl}" },
       "padding-block-end": { "value": "{rvo.space.md}" }
     },
     "table": {

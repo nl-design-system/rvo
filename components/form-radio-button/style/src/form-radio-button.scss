@@ -23,7 +23,7 @@
 // Overrides
 .utrecht-radio-button {
   align-self: flex-start;
-  flex: 24px 0 0;
+  flex: var(--rvo-radio-button-size) 0 0;
   margin-block-end: 0;
   margin-block-start: 0;
   margin-inline-end: 0;
