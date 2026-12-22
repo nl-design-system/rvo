@@ -9,6 +9,11 @@ export default {
   title: "Pagina's/Voorbeelden/Documentatie/Blog overzicht",
   component: BlogOverzicht,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van blogartikelen op de website van ROOS.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

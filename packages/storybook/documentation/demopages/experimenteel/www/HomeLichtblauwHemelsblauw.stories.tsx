@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/www/kleurvariaties/Home (Lichtblauw en Hemelsblauw)",
   component: HomeLichtblauwHemelsblauw,
   parameters: {
+    docs: {
+      description: {
+        component: 'De homepage van rvo.nl in een kleurvariant met lichtblauw en hemelblauw.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

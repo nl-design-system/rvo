@@ -32,6 +32,7 @@ export const en: Vertalingen = {
   },
 
   stappen: {
+    start: 'Steps',
     gegevens: 'Check your details',
     project: 'Project details',
     panden: 'Buildings',
@@ -39,6 +40,7 @@ export const en: Vertalingen = {
     controleren: 'Check and submit',
     pandToevoegen: 'Add building',
     pandWijzigen: 'Change building',
+    einde: 'Confirmation',
   },
 
   foutOverzicht: 'Some fields are missing or incorrect. Fix them to continue.',

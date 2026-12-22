@@ -9,6 +9,11 @@ export default {
   title: "Pagina's/Voorbeelden/Uitloggen/U bent uitgelogd",
   component: Uitloggen,
   parameters: {
+    docs: {
+      description: {
+        component: 'De pagina die de gebruiker ziet nadat hij zelf heeft uitgelogd.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

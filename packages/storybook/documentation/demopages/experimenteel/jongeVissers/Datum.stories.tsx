@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Datum",
   component: Datum,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'De stap in de aanvraag Jonge Vissers waarin de gebruiker de datum van het verlengingsverzoek invult.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

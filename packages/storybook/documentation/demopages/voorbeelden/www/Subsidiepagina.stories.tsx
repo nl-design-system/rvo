@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Voorbeelden/www/Subsidiepagina",
   component: Subsidiepagina,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Een pagina over een subsidieregeling, met de voorwaarden, het bedrag en ervaringen van andere bedrijven.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

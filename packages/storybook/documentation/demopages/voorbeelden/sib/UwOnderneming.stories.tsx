@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/SIB/Uw onderneming",
   component: UwOnderneming,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag SIB Coaching waarin de gebruiker de gegevens van zijn onderneming invult.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

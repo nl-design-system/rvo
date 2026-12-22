@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/Training/Training module test",
   component: TrainingModuleTest,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een toets aan het einde van een module van de training IMVO.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -1949,17 +1949,26 @@
               },
               "font-weight": {
                 "$value": "{rvo.font-weight.normal}"
+              },
+              "text-decoration-thickness": {
+                "$value": "{rvo.link.hover.text-decoration-thickness}"
+              },
+              "text-underline-offset": {
+                "$value": "{rvo.focus.text-underline-offset}"
               }
             },
             "focus": {
-              "background-color": {
-                "$value": "{rvo.color.donkerblauw}"
-              },
               "color": {
                 "$value": "{rvo.color.wit}"
               },
               "font-weight": {
                 "$value": "{rvo.font-weight.normal}"
+              },
+              "text-decoration-thickness": {
+                "$value": "{rvo.focus.text-decoration-thickness}"
+              },
+              "text-underline-offset": {
+                "$value": "{rvo.focus.text-underline-offset}"
               }
             }
           }

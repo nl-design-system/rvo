@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/de Regelmaat/Zoeken",
   component: Zoeken,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een zoekscherm in de Regelmaat om maatregelen te vinden.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

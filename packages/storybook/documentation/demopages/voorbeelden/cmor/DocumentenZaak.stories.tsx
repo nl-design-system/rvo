@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/CMOR/Zaak documenten",
   component: DocumentenZaak,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van alle documenten van één aanvraag.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Submenu grid",
   component: SubmenuGrid,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een menubalk met een submenu waarin de links in een raster staan.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

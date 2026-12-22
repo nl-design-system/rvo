@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Image lines",
   component: ImageLines,
   parameters: {
+    docs: {
+      description: {
+        component: 'De homepage van rvo.nl met lijnen als decoratie langs de afbeeldingen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

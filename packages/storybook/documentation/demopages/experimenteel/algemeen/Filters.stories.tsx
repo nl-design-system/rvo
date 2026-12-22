@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Filters (Energielijst)",
   component: Filters,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een zoekpagina voor de Milieu- en Energielijst met filters om bedrijfsmiddelen te vinden.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

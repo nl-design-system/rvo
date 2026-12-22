@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Footer",
   component: FooterDP,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een testpagina voor de footer met optionele extra lijsten met links.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/LinkBlocks",
   component: LinkBlocks,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een onderwerppagina over klimaat en energie, met blokken met links per doelgroep.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

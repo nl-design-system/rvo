@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Tabs",
   component: Tabs,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een pagina met tabs om te wisselen tussen tabellen en andere inhoud.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,12 @@ export default {
   title: "Pagina's/Experimenteel/Filter/Vertical filter clean",
   component: VerticalFilterClean,
   parameters: {
+    docs: {
+      description: {
+        component:
+          'Een eenvoudigere versie van de zoekpagina met filters in een kolom, opgebouwd met het Grid-component.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

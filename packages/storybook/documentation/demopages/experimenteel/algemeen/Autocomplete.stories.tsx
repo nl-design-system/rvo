@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Autocomplete",
   component: Autocomplete,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een zoekveld dat tijdens het typen suggesties toont en links om direct naar een pagina te gaan.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

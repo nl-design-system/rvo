@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Registerpagina",
   component: Registerpagina,
   parameters: {
+    docs: {
+      description: {
+        component: 'De pagina van een dier op de huis- en hobbydierenlijst, met de beoordeling per risico in tabellen.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

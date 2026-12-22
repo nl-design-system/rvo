@@ -171,7 +171,9 @@ components/<name>/
     src/
       <name>.scss       # BEM + design tokens
   package.json          # @nl-rvo/css-<name>
-  README.mdx
+  docs/
+    intro.mdx           # short introduction (lead paragraph)
+    documentation.mdx   # usage guidelines (anatomy, richtlijnen, sources)
   CHANGELOG.md
 ```
 
@@ -185,6 +187,14 @@ Docusaurus pages live in `packages/storybook/components/<Name>/<name>.docpage.md
 - Strict TypeScript; no implicit `any`, no implicit returns.
 - Named exports only — no default exports.
 - Props interfaces extend the matching HTML element: `interface IFooProps extends HTMLAttributes<HTMLDivElement>`
+- Do not redeclare props that the extended HTML interface already has, such as `children`.
+- Do not add JSDoc comments to props in `<Name>.types.ts`. Storybook documents the props.
+- Name boolean props so that they read as a question and make clear what `true` does, with a prefix such as `is`, `has` or `show`. Avoid vague words: `isStartUncertain`, not `previousUnknown`.
+- Type text props as `string`, not `ReactNode`, for example `title`. Use `ReactNode` only when the prop must hold other components. ROOS determines how text looks, not the user of the component.
+- Let ROOS format data. Accept one prop with the raw value, for example an ISO date in `dateTime`, and let the component format it. Do not add a second prop with free display text.
+- Do not add props for values that follow from other props. Derive them in the component, for example a status text from `state`.
+- Do not write `undefined` explicitly in JSX attributes or ternaries. Leave the attribute out with a conditional spread, or compute the value before the `return`.
+- Expose the child of a compound component as a subcomponent, for example `Accordion.Item` and `Timeline.Step`. Do not export the child component separately.
 - License header in every source file:
 
   ```ts
@@ -205,7 +215,7 @@ Docusaurus pages live in `packages/storybook/components/<Name>/<name>.docpage.md
 - Follow the [NL Design System token architecture](https://nldesignsystem.nl/handboek/huisstijl/design-tokens/): a component's SCSS only references its own component tokens (`--rvo-<component>-*`). Component tokens in turn reference common or brand tokens, and that mapping lives in the token files, not in the SCSS. Do not reference common tokens such as `--rvo-space-*` or `--rvo-font-size-*` directly in component SCSS. Create a component token instead, for example `--rvo-<component>-<size>-gap`.
 - Never add fallback values to `var()` for design tokens (`var(--rvo-tabs-gap, 8px)`). Component tokens are always defined by `@nl-rvo/design-tokens`; a fallback hides a missing or misnamed token.
 - No inline styles. No custom CSS outside the component's own `index.scss`.
-- BEM naming. Use SCSS nesting for BEM modifiers (`&--modifier`), pseudo-classes (`&:hover`), and child selectors — not for arbitrary descendants.
+- BEM naming. Nest all rules under the block: elements (`&__element`), modifiers (`&--modifier`), pseudo-classes and pseudo-elements (`&:hover`, `&::before`), selectors that combine elements (`.rvo-foo__item--active .rvo-foo__title` inside `&--active`), and media queries such as `@media (forced-colors: active)`.
 - Import `index.scss` inside `template.tsx`.
 
 ### Heading structure
@@ -323,7 +333,7 @@ Before creating a new changeset, check whether the branch already has one (`ls .
 
 - **First line**: follows [Conventional Commits](#conventional-commits), usually the same as the PR title.
 - **Bump type**: `patch` for fixes and small improvements, `minor` for new features, `major` for breaking changes. It matches the commit type, see [Conventional Commits](#conventional-commits).
-- Always include `@nl-rvo/component-library-css` and `@nl-rvo/component-library-react` in every changeset that touches a component.
+- Do not include `@nl-rvo/component-library-css` and `@nl-rvo/component-library-react` in a changeset. They depend on every component package through `workspace:*`, so Changesets bumps them automatically when a component package is released.
 - Always include `@nl-rvo/design-tokens` when any file under `proprietary/design-tokens/` is changed.
 - Always include every utility package (`@nl-rvo/utility-*`) whose `package.json` was modified.
 
@@ -356,6 +366,7 @@ Existing demopages as reference:
 - Use only ROOS helper classes (utility classes and layout classes like `rvo-max-width-layout--sm/md/lg`).
 - No inline `style={{}}` and no custom SCSS — use design tokens and utility classes only.
   - **Exception (experimental only):** inline styles / custom SCSS allowed when no token or utility class exists.
+  - A design with custom CSS is experimental, also when it is not in `experimenteel/`. Custom CSS is a CSS or SCSS file from `demopages/` or an inline `style` attribute, also in a file the design imports. The /design overview gives such a design the tag `Experimenteel` automatically. Stylesheets of ROOS packages, such as utility classes, do not count.
 - No hardcoded colour values — always use design tokens (e.g. `var(--rvo-color-...)`). Do not use tokens that don't exist in ROOS.
 - No interactive code (state, event handlers) unless explicitly requested.
 - Always use `Basispagina` (`templates/Basispagina.tsx`) as outer layout.
@@ -425,7 +436,7 @@ ItemList, LayoutFlow, Link, Loader, Logo, MaxWidthLayout,
 MenuBar, MenuBarItem, SubMenu, List,
 PageNumberNavigation, Pagination, Paragraph, ProgressTracker, Quote,
 ScrollableContent, SidebarLayout, Skeleton, SkipLink,
-StatusIcon, StatusIndicator, Table, Tabs, TabItem, Tag, Toggle,
+StatusIcon, StatusIndicator, Table, Tabs, TabItem, Tag, Timeline (+ Timeline.Step), Toggle,
 UtilityBackground, UtilityBorder, UtilityText, UtilityPadding, UtilityMargin, UtilityTextTypes,
 ThemeProvider
 ```
@@ -484,6 +495,17 @@ Use `Accordion.Item` as child — not the standalone `AccordionItem` component:
 <Accordion>
   <Accordion.Item label="Title">Content</Accordion.Item>
 </Accordion>
+```
+
+### Timeline
+
+Use `Timeline.Step` as child. There is no standalone `TimelineStep` export:
+
+```tsx
+<Timeline>
+  <Timeline.Step title="Aanvraag ingediend" state="completed" dateTime="2000-01-01" />
+  <Timeline.Step title="Aanvraag beoordelen" state="active" />
+</Timeline>
 ```
 
 ### MenuBar

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/SIB/Kosten",
   component: Kosten,
   parameters: {
+    docs: {
+      description: {
+        component: 'De stap in de aanvraag SIB Coaching waarin de gebruiker de kosten invult en een offerte uploadt.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

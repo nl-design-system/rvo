@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/Training/Training module detailpagina",
   component: TrainingModuleDetail,
   parameters: {
+    docs: {
+      description: {
+        component: 'De inhoud van een module van de training IMVO, met uitleg, hulpmiddelen en een huiswerkopdracht.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

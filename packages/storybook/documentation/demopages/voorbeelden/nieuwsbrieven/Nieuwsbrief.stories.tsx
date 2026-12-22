@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/nieuwsbrieven/Nieuwsbrief",
   component: Nieuwsbrief,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een nieuwsbrief over duurzaam ondernemen, met nieuwsberichten en een agenda.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/de Regelmaat/Profiel intro",
   component: ProfielIntro,
   parameters: {
+    docs: {
+      description: {
+        component: 'Het eerste scherm van het profiel in de Regelmaat, met een korte uitleg.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

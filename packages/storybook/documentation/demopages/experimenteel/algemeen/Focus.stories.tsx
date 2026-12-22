@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Focus",
   component: Focus,
   parameters: {
+    docs: {
+      description: {
+        component: 'Alle componenten op één pagina om te laten zien hoe de focusindicator eruitziet.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

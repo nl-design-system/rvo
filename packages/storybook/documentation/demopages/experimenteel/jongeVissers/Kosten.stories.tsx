@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Experimenteel/Jonge Vissers/Kosten",
   component: Kosten,
   parameters: {
+    docs: {
+      description: {
+        component: 'Een overzicht van de kosten en de berekende subsidie in de aanvraag Jonge Vissers.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },

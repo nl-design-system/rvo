@@ -5,6 +5,11 @@ export default {
   title: "Pagina's/Voorbeelden/www/Home paars",
   component: HomePaars,
   parameters: {
+    docs: {
+      description: {
+        component: 'De homepage van rvo.nl in een kleurvariant met paars.',
+      },
+    },
     status: {
       type: 'WORK IN PROGRESS',
     },
