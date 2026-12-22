@@ -1,0 +1,25 @@
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ */
+import type { HTMLAttributes, LiHTMLAttributes, ReactNode } from 'react';
+
+export interface ITimelineProps extends HTMLAttributes<HTMLOListElement> {
+  isStartUncertain?: boolean;
+  isEndUncertain?: boolean;
+}
+
+export interface ITimelineStepLink {
+  href: string;
+  label: string;
+}
+
+export interface ITimelineStepProps extends Omit<LiHTMLAttributes<HTMLLIElement>, 'title'> {
+  title: string;
+  state?: 'default' | 'active' | 'completed';
+  substep?: boolean;
+  dateTime?: string;
+  description?: string;
+  alert?: ReactNode;
+  link?: ITimelineStepLink;
+}
