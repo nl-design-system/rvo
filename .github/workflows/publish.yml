@@ -188,12 +188,28 @@ jobs:
         run: pnpm run --if-present build
 
       - name: Publish to Chromatic
+        id: chromatic
         uses: chromaui/action@0339f6f97355060461ac27b04ab50751420cedd2 # v18.15.4
         if: github.event.pull_request.draft == false
         with:
           autoAcceptChanges: master
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_NLDESIGNSYSTEM }}
           storybookBuildDir: packages/storybook/dist/
+
+      - name: Chromatic visual review approved
+        if: github.event.pull_request.draft == false
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHROMATIC_BUILD_OUTPUT: ${{ steps.chromatic.outputs.buildResult }}
+        run: |
+          # The job name shows up as the required status check "publish-chromatic".
+          # Chromatic reports unreviewed changes through the build result; fail the
+          # check when the PR has visual changes that were not accepted/approved.
+          echo "Chromatic build result: $CHROMATIC_BUILD_OUTPUT"
+          case "$CHROMATIC_BUILD_OUTPUT" in
+            *"accepted"*|*"unchanged"*|*"fixed"*) echo "No unreviewed visual changes." ;;
+            *) echo "::error::Chromatic found visual changes that still need review/approval in the Chromatic UI before this PR can merge."; exit 1 ;;
+          esac
 
   publish-website:
     runs-on: ubuntu-latest
