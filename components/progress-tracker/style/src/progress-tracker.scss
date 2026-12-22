@@ -9,11 +9,9 @@
   padding-inline-start: 0;
 }
 
+// Title above the list; reuses the step classes for the start dot and line.
 .rvo-progress-tracker__title {
-  font-size: var(--rvo-progress-tracker-step-start-font-size);
-  font-weight: var(--rvo-progress-tracker-step-start-font-weight);
   margin-block: 0;
-  max-inline-size: var(--rvo-progress-tracker-max-width);
 }
 
 .rvo-progress-tracker__step {
