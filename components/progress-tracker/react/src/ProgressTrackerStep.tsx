@@ -30,6 +30,31 @@ export const argTypes = {
   },
 };
 
+// The class names of a step, also used for the summary of a collapsible progress tracker
+export const getStepClassName = ({ state, line, size }: Pick<IProgressTrackerStepProps, 'state' | 'line' | 'size'>) => {
+  let stateImageCssClassname;
+  switch (state) {
+    case 'start':
+    case 'end':
+      stateImageCssClassname = 'start-end';
+      break;
+    case 'disabled':
+      stateImageCssClassname = 'incomplete';
+      break;
+    default:
+      stateImageCssClassname = state;
+  }
+
+  return clsx(
+    'rvo-progress-tracker__step',
+    `rvo-progress-tracker__step--${line !== 'substep-start' ? size : 'md'}`,
+    `rvo-progress-tracker__step--${state}`,
+    `rvo-image-bg-progress-tracker-${stateImageCssClassname}-${line !== 'substep-start' ? size : 'md'}--after`,
+    line !== 'none' && `rvo-progress-tracker__step--${line}`,
+    line !== 'none' && `rvo-image-bg-progress-tracker-line-${line}--before`,
+  );
+};
+
 export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
   state,
   line,
@@ -47,33 +72,7 @@ export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
     );
   }
 
-  let stateImageCssClassname;
-  switch (state) {
-    case 'start':
-    case 'end':
-      stateImageCssClassname = 'start-end';
-      break;
-    case 'disabled':
-      stateImageCssClassname = 'incomplete';
-      break;
-    default:
-      stateImageCssClassname = state;
-  }
-
-  return (
-    <div
-      className={clsx(
-        'rvo-progress-tracker__step',
-        `rvo-progress-tracker__step--${line !== 'substep-start' ? size : 'md'}`,
-        `rvo-progress-tracker__step--${state}`,
-        `rvo-image-bg-progress-tracker-${stateImageCssClassname}-${line !== 'substep-start' ? size : 'md'}--after`,
-        line !== 'none' && `rvo-progress-tracker__step--${line}`,
-        line !== 'none' && `rvo-image-bg-progress-tracker-line-${line}--before`,
-      )}
-    >
-      {labelMarkup}
-    </div>
-  );
+  return <div className={getStepClassName({ state, line, size })}>{labelMarkup}</div>;
 };
 
 export default ProgressTrackerStep;

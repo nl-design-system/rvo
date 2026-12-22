@@ -4,6 +4,28 @@
  */
 .rvo-progress-tracker {
   max-inline-size: var(--rvo-progress-tracker-max-width);
+
+  // The start step is the summary of a collapsible progress tracker
+  &__toggle {
+    cursor: pointer;
+    gap: var(--rvo-progress-tracker-toggle-gap);
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  // Show the chevron that matches the state, like the accordion does
+  &[open] &__toggle-icon--closed,
+  &:not([open]) &__toggle-icon--open {
+    display: none;
+  }
+
+  // Without the other steps, the line below the start step leads nowhere
+  &--collapsible:not([open]) > &__toggle::before {
+    content: none;
+  }
 }
 
 .rvo-progress-tracker__step {

@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@nl-rvo/css-progress-tracker": "workspace:*",
+    "@nl-rvo/react-icon": "workspace:*",
     "@nl-rvo/react-link": "workspace:*"
   }
 }
