@@ -35,12 +35,12 @@ export const ProgressTracker: React.FC<IProgressTrackerProps> = ({
 
   return (
     <div className="rvo-progress-tracker-wrapper">
-      <p
+      <span
         className="rvo-progress-tracker__title rvo-progress-tracker__step rvo-progress-tracker__step--md rvo-progress-tracker__step--start rvo-image-bg-progress-tracker-start-end-md--after rvo-progress-tracker__step--straight rvo-image-bg-progress-tracker-line-straight--before"
         id={titleId}
       >
         {title}
-      </p>
+      </span>
       {list}
     </div>
   );

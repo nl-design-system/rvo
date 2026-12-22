@@ -63,7 +63,7 @@ describe('ProgressTracker', () => {
     const list = screen.getByRole('list', { name: 'Aanvraag WBSO' });
     expect(list.tagName).toBe('OL');
     const title = screen.getByText('Aanvraag WBSO');
-    expect(title.tagName).not.toBe('LI');
+    expect(title.tagName).toBe('SPAN');
     expect(list).toHaveAttribute('aria-labelledby', title.id);
   });
 
