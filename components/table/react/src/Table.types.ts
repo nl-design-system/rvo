@@ -1,4 +1,4 @@
-import { HTMLAttributes } from 'react';
+import { HTMLAttributes, ReactNode } from 'react';
 
 export interface ITableColumnProps extends HTMLAttributes<HTMLDivElement> {
   label: string;
@@ -13,5 +13,6 @@ export interface ITableProps {
   description?: string;
   columns: ITableColumnProps[];
   rows: string[][];
+  rowDetails?: ReactNode[];
   onSort?: (columnIndex: number, direction: 'ASC' | 'DESC' | '') => void;
 }

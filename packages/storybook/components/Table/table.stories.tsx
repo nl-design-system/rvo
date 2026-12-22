@@ -1,4 +1,4 @@
-import { Table } from '@nl-rvo/component-library-react';
+import { DataList, Table } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 export default {
@@ -127,6 +127,35 @@ export const Numeric = {
       ['Title value 2', '2.75'],
       ['Title value 3', '3.25'],
       ['Title value 4', '4.80'],
+    ],
+  },
+};
+
+export const ExpandableRows: Story = {
+  name: 'Uitklapbare rijen',
+  args: {
+    description: 'Aanvragen',
+    columns: [
+      { label: 'Regeling', sortable: true },
+      { label: 'Status', sortable: true },
+      { label: 'Ingediend', sortable: true },
+    ],
+    rows: [
+      ['Eco-regeling 2023', 'In behandeling', '14 december 2023'],
+      ['ISDE 2023', 'Toegekend', '3 november 2023'],
+      ['WBSO 2024', 'Concept', '20 januari 2024'],
+    ],
+    rowDetails: [
+      <DataList key="eco">
+        <DataList.Item label="Referentienummer" value="ERTKV23-04546009" />
+        <DataList.Item label="Behandelaar" value="Team Eco-regeling" />
+        <DataList.Item label="Verwachte beslissing" value="Uiterlijk 1 maart 2024" />
+      </DataList>,
+      <DataList key="isde">
+        <DataList.Item label="Referentienummer" value="ISDE23-00012345" />
+        <DataList.Item label="Toegekend bedrag" value="€ 2.500" />
+      </DataList>,
+      null,
     ],
   },
 };

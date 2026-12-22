@@ -104,4 +104,22 @@
       text-align: end;
     }
   }
+
+  // The first column holds the button that expands the details of a row
+  &-header--expand,
+  &-cell--expand {
+    inline-size: var(--rvo-table-expand-inline-size);
+    padding-inline-end: var(--rvo-table-expand-padding-inline-end);
+  }
+
+  // An expanded row and its details read as one row
+  &-row--expanded > &-cell {
+    border-block-end-width: 0;
+  }
+
+  // The details start at the same position as the content of the row
+  &-row--details > &-cell {
+    padding-block-start: var(--rvo-table-details-padding-block-start);
+    padding-inline-start: var(--rvo-table-details-padding-inline-start);
+  }
 }
