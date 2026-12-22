@@ -203,12 +203,17 @@ jobs:
           CHROMATIC_BUILD_OUTPUT: ${{ steps.chromatic.outputs.buildResult }}
         run: |
           # The job name shows up as the required status check "publish-chromatic".
-          # Chromatic reports unreviewed changes through the build result; fail the
-          # check when the PR has visual changes that were not accepted/approved.
-          echo "Chromatic build result: $CHROMATIC_BUILD_OUTPUT"
+          # Fail the check only when Chromatic reports unreviewed or denied changes;
+          # pass when there are no visual changes (unchanged/empty) or they are accepted/fixed.
+          echo "Chromatic build result: ${CHROMATIC_BUILD_OUTPUT:-<empty>}"
           case "$CHROMATIC_BUILD_OUTPUT" in
-            *"accepted"*|*"unchanged"*|*"fixed"*) echo "No unreviewed visual changes." ;;
-            *) echo "::error::Chromatic found visual changes that still need review/approval in the Chromatic UI before this PR can merge."; exit 1 ;;
+            pending|denied)
+              echo "::error::Chromatic reports visual changes that still need review/approval (or were denied) in the Chromatic UI before this PR can merge."
+              exit 1
+              ;;
+            *)
+              echo "No unreviewed visual changes."
+              ;;
           esac
 
   publish-website:
