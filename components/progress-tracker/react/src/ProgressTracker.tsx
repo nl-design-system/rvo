@@ -3,7 +3,7 @@
  * Copyright (c) 2021 Community for NL Design System
  */
 import '@nl-rvo/css-progress-tracker/progress-tracker.css';
-import React from 'react';
+import React, { useId } from 'react';
 import { IProgressTrackerProps } from './ProgressTracker.types';
 import ProgressTrackerStep from './ProgressTrackerStep';
 
@@ -11,10 +11,13 @@ export const ProgressTracker: React.FC<IProgressTrackerProps> = ({
   children,
   steps,
   statusLabels,
+  title,
   ...rootElementProps
 }) => {
-  return (
-    <ol className="rvo-progress-tracker" {...rootElementProps}>
+  const titleId = useId();
+
+  const list = (
+    <ol className="rvo-progress-tracker" aria-labelledby={title ? titleId : undefined} {...rootElementProps}>
       {(children &&
         React.Children.map(children, (child, index) => (
           <ProgressTrackerStep key={index} statusLabels={statusLabels} {...(child as any).props} />
@@ -24,6 +27,19 @@ export const ProgressTracker: React.FC<IProgressTrackerProps> = ({
             <ProgressTrackerStep key={index} statusLabels={statusLabels} {...stepProps} />
           )))}
     </ol>
+  );
+
+  if (!title) {
+    return list;
+  }
+
+  return (
+    <div className="rvo-progress-tracker-wrapper">
+      <p className="rvo-progress-tracker__title" id={titleId}>
+        {title}
+      </p>
+      {list}
+    </div>
   );
 };
 

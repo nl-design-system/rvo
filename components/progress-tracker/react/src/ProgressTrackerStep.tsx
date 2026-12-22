@@ -52,16 +52,26 @@ export const ProgressTrackerStep: React.FC<IProgressTrackerStepProps> = ({
 
   let labelMarkup: string | React.ReactNode = label;
   if (state === 'incomplete' || state === 'doing' || state === 'completed') {
+    // The status is visually hidden text inside the link, so the visible label stays
+    // the accessible name (WCAG 2.5.3 Label in Name) and no aria-label duplication is
+    // needed. The current step is announced once via aria-current, not via extra text.
+    const hiddenStatus = state === 'doing' ? undefined : status;
     labelMarkup = (
       <Link
         href={link}
         className="rvo-progress-tracker__step-link"
         noUnderline
         onClick={onClick}
-        aria-label={status ? `${label}, ${status}` : undefined}
         aria-current={state === 'doing' ? 'step' : undefined}
       >
-        {label}
+        {hiddenStatus ? (
+          <>
+            {label}
+            <span className="rvo-progress-tracker__step-status">{`, ${hiddenStatus}`}</span>
+          </>
+        ) : (
+          label
+        )}
       </Link>
     );
   }

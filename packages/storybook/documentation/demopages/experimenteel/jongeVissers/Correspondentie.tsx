@@ -23,8 +23,8 @@ const Correspondentie = () => {
         <MaxWidthLayout size="md">
           <main className="rvo-progress-tracker-active">
             <ProgressTracker
+              title="JV 2020"
               steps={[
-                { state: 'start', label: 'JV 2020', link: '#', size: 'md', line: 'straight' },
                 {
                   state: 'completed',
                   label: 'Controleer uw gegevens',

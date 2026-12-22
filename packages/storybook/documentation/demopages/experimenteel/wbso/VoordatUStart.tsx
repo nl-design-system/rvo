@@ -21,8 +21,8 @@ const VoordatUStart = () => {
       <MaxWidthLayout size="md">
         <main className="rvo-progress-tracker-active">
           <ProgressTracker
+            title="Aanvraag WBSO"
             steps={[
-              { state: 'start', label: 'Aanvraag WBSO', link: '#', size: 'md', line: 'straight' },
               {
                 state: 'doing',
                 label: 'Voordat u start',
