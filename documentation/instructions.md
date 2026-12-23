@@ -71,6 +71,7 @@ Pull request: <link naar de PR>
 - Never commit directly to `master`.
 - Make every commit, push, and pull request on your own branch. Create a new branch for each separate change, and do not add unrelated changes to a branch that already has a pull request.
 - Name branches using the pattern `type/short-description` in lowercase kebab-case, using the types from [Conventional Commits](#conventional-commits). Add the Jira key when there is a ticket: `fix/ROOS-123-short-description`.
+- Always open a pull request as a draft, for example with `gh pr create --draft`. Chromatic skips draft PRs to save snapshot budget. Mark the PR as ready for review when it is finished, with **Ready for review** on GitHub or `gh pr ready <number>`. That starts the Chromatic check.
 - When the PR touches components, add the ROOS Core team developers as reviewers. PRs that only affect patterns or demopages do not require these reviewers.
 - The person who opens the pull request is responsible for all committed code in that PR. A commit or PR can never have a co-author.
 - Keep the PR title and the first line of every commit at 72 characters or fewer. GitHub fills the PR title from the first commit of a single-commit PR and moves anything beyond the limit into the description. Put the reason for the change in the commit body, not in the first line.
