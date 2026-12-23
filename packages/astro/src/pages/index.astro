@@ -1,0 +1,77 @@
+---
+/**
+ * @license CC0-1.0
+ * Copyright (c) 2022 Community for NL Design System
+ *
+ * Home page. Same content as `packages/docusaurus/src/pages/index.tsx`.
+ */
+import { Grid, Heading, Icon, LayoutFlow, Link, MaxWidthLayout } from '@nl-rvo/component-library-react';
+import { docsHref, SITE_TITLE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const STORYBOOK_HOME_URL = import.meta.env.DEV
+  ? 'http://localhost:6006'
+  : 'https://nl-design-system.github.io/rvo/';
+const FIGMA_URL =
+  'https://www.figma.com/file/Sj6myBL1Fvot5M1qGxzvEo/ROOS-(RVO-Design-System)?type=design&node-id=484-13305&t=vZTjQBvAiufxd5Qs-0';
+
+const cards = [
+  { title: 'Huisstijl', href: docsHref('design-tokens/kleuren'), external: false, text: 'De kleuren, lettertypes, de space en sizes die er beschikbaar zijn binnen ROOS.' },
+  { title: 'Componenten', href: docsHref('componenten/accordion'), external: false, text: 'Een collectie aan gebruiksvriendelijke, toegankelijke componenten die voldoen aan de Rijkshuisstijl.' },
+  { title: 'Patronen', href: docsHref('patronen/paginas/basispagina'), external: false, text: 'Een set van componenten die samen een patroon vormen van acties die een gebruiker moet uitvoeren.' },
+  { title: 'Figma', href: FIGMA_URL, external: true, text: 'Bekijk de ROOS componenten, patronen en templates in de Figma bibliotheek.' },
+  { title: 'Storybook', href: STORYBOOK_HOME_URL, external: true, text: 'Bekijk de code voorbeelden van de ROOS componenten, patronen en templates in Storybook.' },
+  { title: 'GitHub', href: 'https://github.com/nl-design-system/rvo', external: true, text: 'Werk mee aan ROOS in de GitHub repository.' },
+];
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_TITLE} path="">
+  <header class="roos-docs-home-hero">
+    <MaxWidthLayout size="md" className="rvo-layout-column rvo-layout-gap--md roos-docs-home-hero__inner">
+      <Heading type="h1" noMargins={true}>ROOS: Het design system van RVO</Heading>
+      <LayoutFlow gap="xs">
+        <p class="roos-docs-home-hero__paragraph">
+          ROOS (RVO Open Ontwerp Systeem) is het Design System van de Rijksdienst voor Ondernemend Nederland. ROOS is
+          een <strong>gebruiksvriendelijke</strong> en <strong>toegankelijke</strong> vertaling van de gemoderniseerde
+          Rijkshuisstijl.
+        </p>
+        <p class="roos-docs-home-hero__paragraph">
+          Heb je vragen over ROOS of heb je hulp nodig? Stuur dan een e-mail naar{' '}
+          <Link href="mailto:designsystem@rvo.nl">designsystem@rvo.nl</Link>.
+        </p>
+      </LayoutFlow>
+      <a class="rvo-link rvo-link--call-to-action roos-docs-home-hero__cta" href={docsHref('over-roos/introductie')}>
+        Aan de slag met ROOS
+      </a>
+    </MaxWidthLayout>
+  </header>
+  <main id="main">
+    <MaxWidthLayout size="md" className="rvo-layout-column rvo-layout-gap--md roos-docs-home-hero__inner">
+      <Grid columns="three" gap="xl">
+        {
+          cards.map((card) => (
+            <div class="rvo-card rvo-card--outline rvo-card--padding--lg">
+              <div class="rvo-card--with-link-indicator">
+                <div class="rvo-card__content">
+                  <Heading type="h2" noMargins={true}>
+                    <Link href={card.href} className="rvo-card__link rvo-card__full-card-link" noUnderline={true}>
+                      {card.external ? (
+                        <span class="rvo-layout-row rvo-layout-gap--sm">
+                          {card.title} <Icon size="md" icon="externe-link" color="hemelblauw" />
+                        </span>
+                      ) : (
+                        card.title
+                      )}
+                    </Link>
+                  </Heading>
+                  {card.text}
+                </div>
+                <Icon size="sm" icon="delta-naar-rechts" color="hemelblauw" className="rvo-card__link-indicator" />
+              </div>
+            </div>
+          ))
+        }
+      </Grid>
+    </MaxWidthLayout>
+  </main>
+</BaseLayout>
