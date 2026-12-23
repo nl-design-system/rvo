@@ -19,5 +19,4 @@ export const useDocusaurusContext = () => ({
 });
 
 // Docusaurus exports the hook as default export; shared components import it that way.
-// eslint-disable-next-line import/no-default-export
 export default useDocusaurusContext;

@@ -13,5 +13,4 @@ export const useBaseUrl = (url: string): string => (/^[a-z]+:|^\/\/|^#/i.test(ur
 export const useBaseUrlUtils = () => ({ withBaseUrl: useBaseUrl });
 
 // Docusaurus exports the hook as default export; MDX files import it that way.
-// eslint-disable-next-line import/no-default-export
 export default useBaseUrl;

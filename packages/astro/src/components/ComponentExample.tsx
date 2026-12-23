@@ -68,5 +68,4 @@ export const ComponentExample = ({ children, storyName, args, minHeight }: IComp
 };
 
 // MDX files import `@site/src/components/ComponentExample` as default export.
-// eslint-disable-next-line import/no-default-export
 export default ComponentExample;
