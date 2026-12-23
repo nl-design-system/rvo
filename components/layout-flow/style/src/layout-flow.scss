@@ -84,7 +84,11 @@ $alignments: (
 
 @each $prop, $map in $alignments {
   @each $key, $val in $map {
-    .rvo-layout-#{$prop}-#{$key} {
+    // Keep explicit alignment authoritative when minifiers merge direction selectors with form fields.
+    .rvo-layout-column.rvo-layout-column.rvo-layout-#{$prop}-#{$key},
+    .rvo-layout-column-inline.rvo-layout-column-inline.rvo-layout-#{$prop}-#{$key},
+    .rvo-layout-row.rvo-layout-row.rvo-layout-#{$prop}-#{$key},
+    .rvo-layout-row-inline.rvo-layout-row-inline.rvo-layout-#{$prop}-#{$key} {
       #{$prop}: #{$val};
     }
   }
