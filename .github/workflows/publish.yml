@@ -199,22 +199,20 @@ jobs:
       - name: Chromatic visual review approved
         if: github.event.pull_request.draft == false
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CHROMATIC_BUILD_OUTPUT: ${{ steps.chromatic.outputs.buildResult }}
+          CHROMATIC_EXIT_CODE: ${{ steps.chromatic.outputs.code }}
+          CHROMATIC_PENDING_COUNT: ${{ steps.chromatic.outputs.pendingCount }}
+          CHROMATIC_ERROR_COUNT: ${{ steps.chromatic.outputs.errorCount }}
         run: |
           # The job name shows up as the required status check "publish-chromatic".
-          # Fail the check only when Chromatic reports unreviewed or denied changes;
-          # pass when there are no visual changes (unchanged/empty) or they are accepted/fixed.
-          echo "Chromatic build result: ${CHROMATIC_BUILD_OUTPUT:-<empty>}"
-          case "$CHROMATIC_BUILD_OUTPUT" in
-            pending|denied)
-              echo "::error::Chromatic reports visual changes that still need review/approval (or were denied) in the Chromatic UI before this PR can merge."
-              exit 1
-              ;;
-            *)
-              echo "No unreviewed visual changes."
-              ;;
-          esac
+          # Pass only when Chromatic explicitly reports a successful build without unreviewed changes or errors.
+          # Any other result, including missing outputs, fails the check.
+          echo "Chromatic exit code: ${CHROMATIC_EXIT_CODE:-<empty>}, pending: ${CHROMATIC_PENDING_COUNT:-<empty>}, errors: ${CHROMATIC_ERROR_COUNT:-<empty>}"
+          if [ "$CHROMATIC_EXIT_CODE" = "0" ] && [ "$CHROMATIC_PENDING_COUNT" = "0" ] && [ "$CHROMATIC_ERROR_COUNT" = "0" ]; then
+            echo "Chromatic build passed without unreviewed visual changes."
+            exit 0
+          fi
+          echo "::error::Chromatic did not report a successful build. Review the visual changes in the Chromatic UI before this PR can merge."
+          exit 1
 
   publish-website:
     runs-on: ubuntu-latest
