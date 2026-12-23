@@ -18,6 +18,7 @@ const resolveHref = createDocsHref({ baseUrl, docusaurusBaseUrl: getDocusaurusBa
 
 const shim = (file: string) => fileURLToPath(new URL(`./src/shims/${file}`, import.meta.url));
 const componentExample = fileURLToPath(new URL('./src/components/ComponentExample.tsx', import.meta.url));
+const components = fileURLToPath(new URL('../../components', import.meta.url));
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -56,6 +57,8 @@ export default defineConfig({
         // Some component dependencies import CommonJS Babel helpers, which fail in `astro dev`.
         // Same fix as the Astro site of Gemeente Utrecht.
         { find: /^@babel\/runtime\/helpers\/(?!esm\/)(.*)$/, replacement: '@babel/runtime/helpers/esm/$1' },
+        // Same alias as in the Docusaurus config, for example `@components/button/docs/intro.mdx`.
+        { find: /^@components\//, replacement: `${components}/` },
         { find: '@docusaurus/useBaseUrl', replacement: shim('useBaseUrl.ts') },
         { find: '@docusaurus/useDocusaurusContext', replacement: shim('useDocusaurusContext.ts') },
         { find: /^@site\/src\/components\/ComponentExample$/, replacement: componentExample },
