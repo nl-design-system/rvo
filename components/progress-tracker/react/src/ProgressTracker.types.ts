@@ -5,6 +5,8 @@ export interface IProgressTrackerProps extends React.HTMLAttributes<HTMLOListEle
   children?: ReactNode | undefined;
   steps?: IProgressTrackerStepProps[];
   statusLabels?: IProgressTrackerStatusLabels;
+  /** Title of the tracker, rendered above the list and linked with aria-labelledby. */
+  title?: string;
 }
 
 export type IProgressTrackerStatusLabels = Partial<Record<'completed' | 'incomplete' | 'doing', string>>;

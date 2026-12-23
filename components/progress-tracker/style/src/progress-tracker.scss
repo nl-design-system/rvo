@@ -9,6 +9,11 @@
   padding-inline-start: 0;
 }
 
+// Title above the list; reuses the step classes for the start dot and line.
+.rvo-progress-tracker__title {
+  margin-block: 0;
+}
+
 .rvo-progress-tracker__step {
   list-style: none;
   min-block-size: var(--rvo-progress-tracker-step-height);
@@ -72,6 +77,16 @@
 .rvo-progress-tracker__step-link {
   padding-block-end: var(--rvo-progress-tracker-step-link-padding-block-end);
   padding-block-start: var(--rvo-progress-tracker-step-link-padding-block-start);
+}
+
+// Status text for screen readers only; the visible step label stays unchanged.
+.rvo-progress-tracker__step-status {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
 }
 
 .rvo-progress-tracker__step--start {

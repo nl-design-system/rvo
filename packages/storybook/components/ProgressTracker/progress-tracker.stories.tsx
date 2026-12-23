@@ -2,7 +2,6 @@ import { ProgressTracker } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 export const defaultSteps = [
-  { state: 'start' as const, label: 'Progress Tracker', link: '#', size: 'md' as const, line: 'straight' as const },
   { state: 'completed' as const, label: 'Step completed', link: '#', size: 'md' as const, line: 'straight' as const },
   { state: 'doing' as const, label: 'Step doing', link: '#', size: 'md' as const, line: 'straight' as const },
   {
@@ -64,6 +63,7 @@ type Story = StoryObj<typeof ProgressTracker>;
 
 export const Base: Story = {
   args: {
+    title: 'Progress Tracker',
     steps: defaultSteps,
   },
   name: 'Basis Component',

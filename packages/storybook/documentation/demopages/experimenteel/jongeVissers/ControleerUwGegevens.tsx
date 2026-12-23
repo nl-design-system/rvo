@@ -21,8 +21,8 @@ const ControleerGegevens = () => {
         <MaxWidthLayout size="md">
           <main className="rvo-progress-tracker-active">
             <ProgressTracker
+              title="JV 2020"
               steps={[
-                { state: 'start', label: 'JV 2020', link: '#', size: 'md', line: 'straight' },
                 {
                   state: 'doing',
                   label: 'Controleer uw gegevens',

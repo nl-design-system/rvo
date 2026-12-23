@@ -57,8 +57,8 @@ export default function SibStartpaginaPage(): ReactElement {
             >
               <aside>
                 <ProgressTracker
+                  title="SIB 2024: Coaching"
                   steps={[
-                    { state: 'start', label: 'SIB 2024: Coaching', link: '#', size: 'md', line: 'straight' },
                     {
                       state: 'doing',
                       label: 'Startpagina',
