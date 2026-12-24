@@ -1,5 +1,17 @@
 # `@nl-rvo/css-progress-tracker`
 
+## 1.4.4
+
+### Patch Changes
+
+- 76b1e09: a11y(progress-tracker): render steps as a list and announce the status of each step
+
+  The progress tracker now renders an `ol` with an `li` per step, so assistive technology announces the number of steps and the position in the list. Steps with a link get an `aria-label` that adds the status after the label, for example "Gebouwen, huidige stap", "Projectgegevens, afgerond" or "Documenten, nog open". The current step also gets `aria-current="step"`. Use the new optional `statusLabels` prop on the progress tracker to translate the status texts, for example to English, or `statusLabel` on a single step to override its text. The look of the tracker does not change.
+
+- 6c75c43: fix(progress-tracker): run the line to the next step when a label wraps
+
+  When the label of a step wrapped to more lines, the step got higher while the straight line kept its fixed height, so the line stopped before the bullet of the next step. Below the small bullet of the end step, the line also stuck out. The straight line now grows with the step and stops at the centre of the bullet of the next step.
+
 ## 1.4.3
 
 ### Patch Changes

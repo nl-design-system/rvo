@@ -1,5 +1,25 @@
 # @nl-rvo/component-library-react
 
+## 8.2.2
+
+### Patch Changes
+
+- 76b1e09: a11y(progress-tracker): render steps as a list and announce the status of each step
+
+  The progress tracker now renders an `ol` with an `li` per step, so assistive technology announces the number of steps and the position in the list. Steps with a link get an `aria-label` that adds the status after the label, for example "Gebouwen, huidige stap", "Projectgegevens, afgerond" or "Documenten, nog open". The current step also gets `aria-current="step"`. Use the new optional `statusLabels` prop on the progress tracker to translate the status texts, for example to English, or `statusLabel` on a single step to override its text. The look of the tracker does not change.
+
+- d9265aa: a11y(table): announce the sort state to screen readers
+
+  Every column header always had `aria-sort="descending"` unless the column was sorted ascending, so screen readers such as VoiceOver announced a wrong state. Now only the sorted column has `aria-sort`, set to `ascending` or `descending`, and all other columns have none. Columns that are not sortable no longer render a button, and the sort icons are hidden from assistive technology.
+
+- Updated dependencies [c55a387]
+- Updated dependencies [76b1e09]
+- Updated dependencies [d9265aa]
+  - @nl-rvo/react-timeline@0.1.0
+  - @nl-rvo/react-progress-tracker@1.0.6
+  - @nl-rvo/component-library-css@5.2.2
+  - @nl-rvo/react-table@1.0.3
+
 ## 8.2.1
 
 ### Patch Changes
