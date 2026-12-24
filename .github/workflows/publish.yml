@@ -5,6 +5,13 @@ on:
     branches:
       - master
   pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      # opened, synchronize, reopened are default; ready_for_review is needed to
+      # run steps that are skipped in draft PRs.
+      - ready_for_review
 
 permissions: {}
 
@@ -188,12 +195,31 @@ jobs:
         run: pnpm run --if-present build
 
       - name: Publish to Chromatic
+        id: chromatic
         uses: chromaui/action@0339f6f97355060461ac27b04ab50751420cedd2 # v18.15.4
         if: github.event.pull_request.draft == false
         with:
           autoAcceptChanges: master
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN_NLDESIGNSYSTEM }}
           storybookBuildDir: packages/storybook/dist/
+
+      - name: Chromatic visual review approved
+        if: github.event.pull_request.draft == false
+        env:
+          CHROMATIC_EXIT_CODE: ${{ steps.chromatic.outputs.code }}
+          CHROMATIC_PENDING_COUNT: ${{ steps.chromatic.outputs.pendingCount }}
+          CHROMATIC_ERROR_COUNT: ${{ steps.chromatic.outputs.errorCount }}
+        run: |
+          # The job name shows up as the required status check "publish-chromatic".
+          # Pass only when Chromatic explicitly reports a successful build without unreviewed changes or errors.
+          # Any other result, including missing outputs, fails the check.
+          echo "Chromatic exit code: ${CHROMATIC_EXIT_CODE:-<empty>}, pending: ${CHROMATIC_PENDING_COUNT:-<empty>}, errors: ${CHROMATIC_ERROR_COUNT:-<empty>}"
+          if [ "$CHROMATIC_EXIT_CODE" = "0" ] && [ "$CHROMATIC_PENDING_COUNT" = "0" ] && [ "$CHROMATIC_ERROR_COUNT" = "0" ]; then
+            echo "Chromatic build passed without unreviewed visual changes."
+            exit 0
+          fi
+          echo "::error::Chromatic did not report a successful build. Review the visual changes in the Chromatic UI before this PR can merge."
+          exit 1
 
   publish-website:
     runs-on: ubuntu-latest
