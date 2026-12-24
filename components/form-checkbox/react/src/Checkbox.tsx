@@ -52,7 +52,7 @@ export const Checkbox: React.FC<ICheckboxProps> = ({
         onUpdateGroup?.(event);
       }}
       {...otherProps}
-      aria-describedby={helperTextId?.length ? helperTextId : undefined}
+      aria-describedby={[otherProps['aria-describedby'], helperTextId].filter(Boolean).join(' ') || undefined}
     />
     {label}
   </label>

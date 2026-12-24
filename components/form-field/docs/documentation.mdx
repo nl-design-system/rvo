@@ -1,0 +1,47 @@
+## Toegankelijkheid
+
+### Helptekst en meldingen
+
+De helptekst, de foutmelding en de waarschuwing zijn met `aria-describedby` aan het invoerveld gekoppeld. Een schermlezer leest ze voor zodra de gebruiker op het veld komt. Geef Formfield daarom altijd een `id` mee. Zonder `id` kan Formfield de koppeling niet maken.
+
+### Uitklapbare helptekst
+
+Is de uitleg lang? Gebruik dan `expandableHelperText`. De uitleg staat dan in een `<details>`-element. De gebruiker opent en sluit de uitleg met de muis, het toetsenbord of een schermlezer.
+
+Doe dit niet:
+
+- Zet geen uitleg in het label. Houd het label kort, zodat het snel te lezen is en een schermlezer het kort voorleest.
+- Gebruik geen tooltip voor uitleg. Een tooltip verschijnt alleen als de gebruiker met de muis over een icoon gaat of het icoon selecteert. Hij dekt andere inhoud af en werkt slecht op een touchscreen en bij vergroting. Ook moet de gebruiker een extra handeling doen om de uitleg te lezen.
+
+Gebruik je toch een icoon om uitleg te openen? Let dan op deze punten:
+
+- Het aanklikbare gebied is minstens 24 bij 24 pixels.
+- Het icoon heeft een contrast van minstens 3:1 met de achtergrond.
+- Het icoon heeft een naam die zegt waar de uitleg over gaat, bijvoorbeeld "Uitleg over het KVK-nummer". Geef niet elk icoon dezelfde naam, zoals "Help".
+
+### Groepen
+
+Bij Checkbox group en Radio button group krijgt het formulierveld `role="group"`. De groep krijgt de naam van het label. Zo weet een schermlezer bij welke vraag de opties horen.
+
+Bij één invoerveld is dat niet nodig. Het label is dan met `for` en `id` aan het veld gekoppeld. Een extra `role="group"` zou de naam twee keer laten voorlezen. Wil je meerdere formuliervelden groeperen? Gebruik dan Fieldset.
+
+### Richtlijnen
+
+- <a href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships" className="rvo-link">
+    WCAG 1.3.1 Info en relaties
+  </a>
+- <a href="https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions" className="rvo-link">
+    WCAG 3.3.2 Labels of instructies
+  </a>
+- <a href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value" className="rvo-link">
+    WCAG 4.1.2 Naam, rol, waarde
+  </a>
+- <a href="https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus" className="rvo-link">
+    WCAG 1.4.13 Content bij hover of focus
+  </a>
+- <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast" className="rvo-link">
+    WCAG 1.4.11 Contrast van niet-tekstuele content
+  </a>
+- <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum" className="rvo-link">
+    WCAG 2.5.8 Minimale doelgrootte
+  </a>

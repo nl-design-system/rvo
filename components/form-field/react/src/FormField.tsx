@@ -45,16 +45,23 @@ const FormField: React.FC<PropsWithChildren<IFieldProps>> & FormFieldInputField 
   ...rootElementProps
 }) => {
   const child = React.Children.only(children);
-  const childWithId = React.cloneElement(child, { id });
   const labelId = `${id}-label`;
 
+  // Screen readers announce the helper text and feedback together with the field.
+  const descriptionId = helperText || expandableHelperText ? (helperTextId ?? (id && `${id}-description`)) : undefined;
+  const errorId = errorText && id ? `${id}-error` : undefined;
+  const warningId = warningText && id ? `${id}-warning` : undefined;
+  const childDescribedBy = (child.props as { 'aria-describedby'?: string })['aria-describedby'];
+  const describedBy = [childDescribedBy, descriptionId, errorId, warningId].filter(Boolean).join(' ') || undefined;
+
+  // A group of checkboxes or radio buttons has no single control for the label, so the group gets the name.
+  // A single control is already named by the label through for and id.
+  const isGroup = child.type === CheckboxGroup || child.type === RadioButtonGroup;
+  const groupProps = isGroup ? { role: 'group', 'aria-labelledby': labelId, 'aria-describedby': describedBy } : {};
+  const childWithId = React.cloneElement(child, isGroup ? { id } : { id, 'aria-describedby': describedBy });
+
   return (
-    <div
-      className="utrecht-form-field utrecht-form-field--text rvo-form-field"
-      role="group"
-      aria-labelledby={labelId}
-      {...rootElementProps}
-    >
+    <div className="utrecht-form-field utrecht-form-field--text rvo-form-field" {...groupProps} {...rootElementProps}>
       <div className="rvo-form-field__label">
         <label
           className={clsx(
@@ -69,7 +76,7 @@ const FormField: React.FC<PropsWithChildren<IFieldProps>> & FormFieldInputField 
           {label}
         </label>
         {(helperText || expandableHelperText) && (
-          <div className="utrecht-form-field-description" id={helperTextId}>
+          <div className="utrecht-form-field-description" id={descriptionId}>
             {expandableHelperText ? (
               <ExpandableContent title={expandableHelperText.title ?? ''}>
                 {parseContentMarkup(helperText)}
@@ -79,8 +86,16 @@ const FormField: React.FC<PropsWithChildren<IFieldProps>> & FormFieldInputField 
             )}
           </div>
         )}
-        {errorText && <Feedback type="foutmelding">{errorText}</Feedback>}
-        {warningText && <Feedback type="waarschuwing">{warningText}</Feedback>}
+        {errorText && (
+          <Feedback type="foutmelding" id={errorId}>
+            {errorText}
+          </Feedback>
+        )}
+        {warningText && (
+          <Feedback type="waarschuwing" id={warningId}>
+            {warningText}
+          </Feedback>
+        )}
       </div>
       {(className && <div className={className}>{childWithId}</div>) || childWithId}
     </div>
