@@ -1,6 +1,6 @@
 import { Link } from '@nl-rvo/component-library-react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
-import { iconColors, iconNames as iconOptions } from '@nl-rvo/component-library-react';
+import iconNames from '../../reusableData/iconNames.tsx';
 
 export default {
   title: 'Componenten/Link',
@@ -47,14 +47,14 @@ export default {
     },
     icon: {
       control: { type: 'select' },
-      options: iconOptions,
+      options: iconNames.iconNames,
     },
     iconSize: {
       options: ['sm', 'md'],
       control: { type: 'radio' },
     },
     iconColor: {
-      options: iconColors,
+      options: ['', 'hemelblauw', 'donkerblauw', 'wit', 'zwart', 'grijs-700', 'lintblauw'],
       control: { type: 'radio' },
     },
     iconAriaLabel: { control: 'text' },

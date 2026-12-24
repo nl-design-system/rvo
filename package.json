@@ -61,10 +61,13 @@
     "tsup": "8.5.1",
     "typescript": "5.5.2",
     "vitest": "5.0.5",
-    "webpack": "5.96.1"
+    "webpack": "5.96.1",
+    "@types/mdx": "2.0.11",
+    "clsx": "2.1.0",
+    "glob": "14.0.8"
   },
   "scripts": {
-    "build": "pnpm --filter ./proprietary/**... run build && pnpm --filter ./utilities/**... run --recursive --sequential --config.ignore-workspace-cycles=true build && pnpm --filter ./components/**/style... run build && pnpm --filter ./components/**/react... run --recursive --sequential build && pnpm --filter ./packages/component-library-css... run build && pnpm --filter ./packages/component-library-react... run build && pnpm --filter ./packages/docusaurus run build && pnpm --filter ./packages/storybook run build",
+    "build": "pnpm --filter ./proprietary/**... run build && pnpm --filter ./utilities/**... run --recursive --sequential --config.ignore-workspace-cycles=true build && pnpm --filter ./components/**/style... run build && pnpm --filter ./components/**/react... run --recursive --sequential --config.ignore-workspace-cycles=true build && pnpm --filter ./packages/component-library-css... run build && pnpm --filter ./packages/component-library-react... run build && pnpm --filter ./packages/docusaurus run build && pnpm --filter ./packages/storybook run build",
     "clean": "pnpm run --recursive --parallel clean",
     "docs": "pnpm run --filter @nl-rvo/docusaurus start",
     "find-undocumented-tokens": "npm run --workspace proprietary/design-tokens/ build:stylelint && npm run lint:css -- --config ./.tokens.stylelintrc.json",
@@ -92,9 +95,9 @@
     "update-patch": "npm-check-updates --configFileName .ncurc.patch.mjs",
     "update-minor": "npm-check-updates --configFileName .ncurc.minor.mjs",
     "update-major": "npm-check-updates --configFileName .ncurc.major.mjs",
-    "test": "pnpm --filter './components/**' --if-present test",
-    "test:watch": "pnpm --filter './components/**' --parallel --if-present test:watch",
-    "test:coverage": "pnpm --filter './components/**' --if-present coverage"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
   },
   "dependencies": {
     "http-server": "14.1.1"
