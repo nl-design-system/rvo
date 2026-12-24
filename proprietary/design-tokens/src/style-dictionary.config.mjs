@@ -1,10 +1,10 @@
-const StyleDictionary = require('style-dictionary');
-const jsonListFormat = require('./json-list-formatter.js');
-const scssColorsMapFormat = require('./scss-colors-map-formatter.js');
+import StyleDictionary from 'style-dictionary';
+import jsonListFormat from './json-list-formatter.js';
+import scssColorsMapFormat from './scss-colors-map-formatter.js';
 
 StyleDictionary.registerFormat({
   name: 'javascript/color-token-array',
-  formatter: ({ dictionary }) => {
+  format: ({ dictionary }) => {
     const entries = dictionary.allTokens
       .filter((token) => token.type === 'color')
       .map((token) => {
@@ -13,34 +13,43 @@ StyleDictionary.registerFormat({
       });
 
     return `// AUTO-GENERATED — DO NOT EDIT.
-export const colorTokens = [
-${entries.join(',\n')}
-];
-`;
+      export const colorTokens = [
+      ${entries.join(',\n')}
+      ];
+      `;
   },
 });
 
 StyleDictionary.registerFormat({
   name: 'typescript/color-token-array-dts',
-  formatter: () => {
+  format: () => {
     return `// AUTO-GENERATED — DO NOT EDIT.
 export declare const colorTokens: readonly (readonly [string, string])[];
 `;
   },
 });
 
+StyleDictionary.registerFormat({
+  name: 'json/list',
+  format: jsonListFormat['json/list'],
+});
+
+StyleDictionary.registerFormat({
+  name: 'scss/colors-map',
+  format: scssColorsMapFormat['scss/colors-map'],
+});
+
 const stringSort = (a, b) => (a === b ? 0 : a > b ? 1 : -1);
 const destinationSort = (a, b) => stringSort(a.destination, b.destination);
 
-module.exports = {
-  format: {
-    ...jsonListFormat,
-    ...scssColorsMapFormat,
+export default {
+  log: {
+    verbosity: 'verbose',
   },
   source: ['../../components/**/*.tokens.json', './src/**/*.tokens.json'],
   platforms: {
     js: {
-      transforms: ['attribute/cti', 'name/cti/camel', 'color/hsl-4'],
+      transforms: ['attribute/cti', 'name/camel', 'color/hsl-4'],
       buildPath: 'dist/',
       files: [
         {
@@ -59,7 +68,7 @@ module.exports = {
       ],
     },
     css: {
-      transforms: ['attribute/cti', 'name/cti/kebab', 'color/hsl-4'],
+      transforms: ['attribute/cti', 'name/kebab', 'color/hsl-4'],
       buildPath: 'dist/',
       files: [
         {
@@ -73,7 +82,7 @@ module.exports = {
       ].sort(destinationSort),
     },
     json: {
-      transforms: ['attribute/cti', 'name/cti/camel', 'color/hsl-4'],
+      transforms: ['attribute/cti', 'name/camel', 'color/hsl-4'],
       buildPath: 'dist/',
       files: [
         {
@@ -88,7 +97,7 @@ module.exports = {
     },
 
     scss: {
-      transforms: ['attribute/cti', 'name/cti/kebab', 'color/hsl-4'],
+      transforms: ['attribute/cti', 'name/kebab', 'color/hsl-4'],
       buildPath: 'dist/',
       files: [
         {
@@ -106,7 +115,7 @@ module.exports = {
       ].sort(destinationSort),
     },
     less: {
-      transforms: ['attribute/cti', 'name/cti/kebab', 'color/hsl-4'],
+      transforms: ['attribute/cti', 'name/kebab', 'color/hsl-4'],
       buildPath: 'dist/',
       files: [
         {
