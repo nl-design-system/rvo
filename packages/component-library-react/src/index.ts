@@ -62,6 +62,7 @@ export { StatusIndicator } from '@nl-rvo/react-status-indicator';
 export { Table } from '@nl-rvo/react-table';
 export { Tabs, TabItem } from '@nl-rvo/react-tabs';
 export { Tag } from '@nl-rvo/react-tag';
+export { Timeline } from '@nl-rvo/react-timeline';
 export { Toggle } from '@nl-rvo/react-toggle';
 
 // // utilities
@@ -132,6 +133,7 @@ export type { IStatusIndicatorProps } from '@nl-rvo/react-status-indicator';
 export type { ITableColumnProps, ITableProps } from '@nl-rvo/react-table';
 export type { TabsItem, TabItemProps } from '@nl-rvo/react-tabs';
 export type { ITagProps } from '@nl-rvo/react-tag';
+export type { ITimelineProps, ITimelineStepLink, ITimelineStepProps } from '@nl-rvo/react-timeline';
 export type { IToggleProps } from '@nl-rvo/react-toggle';
 
 // // ThemeProvider

@@ -132,6 +132,7 @@
     "@nl-rvo/react-table": "workspace:*",
     "@nl-rvo/react-tabs": "workspace:*",
     "@nl-rvo/react-tag": "workspace:*",
+    "@nl-rvo/react-timeline": "workspace:*",
     "@nl-rvo/react-toggle": "workspace:*"
   },
   "peerDependencies": {

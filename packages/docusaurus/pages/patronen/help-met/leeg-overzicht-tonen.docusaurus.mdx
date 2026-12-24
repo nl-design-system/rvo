@@ -1,0 +1,28 @@
+---
+title: Leeg overzicht tonen
+hide_title: true
+hide_table_of_contents: true
+slug: leeg-overzicht-tonen
+sidebar_position: 116
+---
+
+import ComponentExample from "../../../src/components/ComponentExample";
+
+# Leeg overzicht tonen
+
+<ComponentExample>
+  <div>
+    <h2 className="utrecht-heading-2 rvo-heading rvo-heading--margin-2 rvo-heading--gap-sm">
+      <div className="rvo-heading__content">Lopende aanvragen</div>
+    </h2>
+    <div className="rvo-card rvo-card--outline rvo-card--padding--xl">
+      <div className="rvo-bg--grijs-050 rvo-layout-column rvo-layout-align-items-center rvo-layout-align-content-start rvo-layout-gap--xs rvo-padding--lg">
+        <span
+          className="utrecht-icon rvo-icon rvo-icon--3xl rvo-icon--grijs-700 rvo-icon-document-met-lijnen"
+          aria-hidden="true"
+        ></span>
+        <div className="rvo-paragraph rvo-paragraph--grijs-500 rvo-paragraph--md">U heeft geen lopende aanvragen</div>
+      </div>
+    </div>
+  </div>
+</ComponentExample>
