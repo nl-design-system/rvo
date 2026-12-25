@@ -6,7 +6,7 @@ module.exports = {
       return String(cat).toLowerCase() === 'rvo' && String(type).toLowerCase() === 'color';
     };
 
-    const colorTokens = dictionary.allProperties.filter((t) => isColor(t) && String(t.value).length > 0);
+    const colorTokens = dictionary.allTokens.filter((t) => isColor(t) && String(t.value).length > 0);
 
     if (!colorTokens.length) {
       return `// No color tokens found`;
