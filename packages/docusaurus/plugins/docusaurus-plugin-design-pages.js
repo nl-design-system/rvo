@@ -15,6 +15,7 @@ const dirtyFiles = (() => {
       .filter(Boolean)
       .map((line) => path.resolve(root, line.slice(3).replace(/^"|"$/g, '')));
   } catch (_error) {
+    console.log(_error);
     return [];
   }
 })();

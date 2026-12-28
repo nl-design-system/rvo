@@ -64,7 +64,7 @@ ThemeProvider
 ## Heading
 
 ```tsx
-<Heading type="h1|h2|h3|h4|h5|h6" noMargins? fontWeightNormal? showIcon="before|after" icon={IconType}>
+<Heading type="h1|h2|h3|h4|h5|h6" noMargins fontWeightNormal showIcon="before|after" icon={IconType} />
 ```
 
 Gebruik `noMargins` wanneer je zelf de ruimte bepaalt via `LayoutFlow`.
@@ -72,7 +72,7 @@ Gebruik `noMargins` wanneer je zelf de ruimte bepaalt via `LayoutFlow`.
 ## LayoutFlow
 
 ```tsx
-<LayoutFlow gap="0|3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl" direction="column|column-inline|row|row-inline">
+<LayoutFlow gap="0|3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl" direction="column|column-inline|row|row-inline" />
 ```
 
 Spacing-schaal in px: `3xs`=2, `2xs`=4, `xs`=8, `sm`=12, `md`=16, `lg`=18, `xl`=24, `2xl`=32, `3xl`=48, `4xl`=64, `5xl`=128.

@@ -390,17 +390,18 @@ Wrap header + content + footer in `<LayoutFlow gap="3xl">` to stack them correct
 Apply inline padding to the **first child**, not to `MaxWidthLayout` itself:
 
 ```tsx
-// Correct
-<MaxWidthLayout size="md" className="rvo-padding-block-start--xl">
-  <Grid columns="three" gap="xl" className="rvo-padding-inline-start--md rvo-padding-inline-end--md">
-    ...
-  </Grid>
-</MaxWidthLayout>
+// First definition is correct, second is incorrect
+<>
+  <MaxWidthLayout size="md" className="rvo-padding-block-start--xl">
+    <Grid columns="three" gap="xl" className="rvo-padding-inline-start--md rvo-padding-inline-end--md">
+      ...
+    </Grid>
+  </MaxWidthLayout>
 
-// Wrong
-<MaxWidthLayout size="md" className="rvo-padding-inline-start--md rvo-padding-inline-end--md">
-  ...
-</MaxWidthLayout>
+  <MaxWidthLayout size="md" className="rvo-padding-inline-start--md rvo-padding-inline-end--md">
+    ...
+  </MaxWidthLayout>
+</>
 ```
 
 ### Cards with link titles
@@ -445,7 +446,7 @@ ThemeProvider
 ## Heading
 
 ```tsx
-<Heading type="h1|h2|h3|h4|h5|h6" noMargins? fontWeightNormal? iconPlacement="left|right" icon={IconType}>
+<Heading type="h1|h2|h3|h4|h5|h6" noMargins fontWeightNormal iconPlacement="left|right" icon={IconType} />
 ```
 
 Use `noMargins` when managing spacing yourself via `LayoutFlow`.
@@ -453,7 +454,7 @@ Use `noMargins` when managing spacing yourself via `LayoutFlow`.
 ## LayoutFlow
 
 ```tsx
-<LayoutFlow gap="0|3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl" direction="column|column-inline|row|row-inline">
+<LayoutFlow gap="0|3xs|2xs|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl" direction="column|column-inline|row|row-inline" />
 ```
 
 Spacing scale in px: `3xs`=2, `2xs`=4, `xs`=8, `sm`=12, `md`=16, `lg`=18, `xl`=24, `2xl`=32, `3xl`=48, `4xl`=64, `5xl`=128.

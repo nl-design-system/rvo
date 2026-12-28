@@ -68,7 +68,7 @@ const webpackStyleImporter = {
         const resolvedPath = path.join(basePath, 'node_modules', normalizedUrl);
         return new URL(`file://${resolvedPath}`);
       } catch (error) {
-        console.warn(`Warning: Could not resolve ${url}`);
+        console.warn(`Warning: Could not resolve ${url}`, error);
         return null;
       }
     }
