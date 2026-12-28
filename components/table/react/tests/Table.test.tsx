@@ -7,7 +7,7 @@ import { Table } from '../src/Table';
 import { describe, it, expect } from 'vitest';
 
 describe('Table', () => {
-  it('render with 4 rows and 4 columns', () => {
+  it('Default Render', () => {
     render(
       <Table
         data-testid="table-test"

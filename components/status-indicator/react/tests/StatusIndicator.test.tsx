@@ -12,5 +12,6 @@ describe('StatusIndicator', () => {
 
     const element = screen.getByTestId('status-indicator-test');
     expect(element).toHaveClass('rvo-status-indicator');
+    expect(element).toHaveClass('rvo-status-indicator--groen');
   });
 });

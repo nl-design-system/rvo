@@ -7,7 +7,7 @@ import { ItemList } from '../src/ItemList';
 import { describe, it, expect } from 'vitest';
 
 describe('ItemList', () => {
-  it('with 3 items', () => {
+  it('Default Render', () => {
     render(<ItemList data-testid="item-list-test" items={['List item', 'List item', 'List item']} />);
 
     const element = screen.getByTestId('item-list-test');

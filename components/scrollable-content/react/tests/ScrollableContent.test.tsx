@@ -7,7 +7,7 @@ import { ScrollableContent } from '../src/ScrollableContent';
 import { describe, it, expect } from 'vitest';
 
 describe('ScrollableContent', () => {
-  it('Render simple  with 5 children', () => {
+  it('Default Render', () => {
     render(<ScrollableContent data-testid="scrollable-content-test">Content</ScrollableContent>);
 
     const element = screen.getByTestId('scrollable-content-test');

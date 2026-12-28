@@ -7,12 +7,13 @@ import { DataList } from '../src/DataList';
 import { describe, it, expect } from 'vitest';
 
 describe('DataList', () => {
-  it('Render with 3 items', () => {
+  it('Default Render', () => {
     render(
       <DataList data-testid="data-list-test">
-        <DataList.Item label="Voornaam" value="Mees" />
-        <DataList.Item label="Achternaam" value="de Vos" />
+        <DataList.Item data-testid="data-list-item-test" label="Voornaam" value="Mees" />
+        <DataList.Item data-testid="data-list-item-test" label="Achternaam" value="de Vos" />
         <DataList.Item
+          data-testid="data-list-item-test"
           label="Adres"
           value={
             <>

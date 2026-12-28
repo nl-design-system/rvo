@@ -12,5 +12,6 @@ describe('CounterBadge', () => {
 
     const element = screen.getByTestId('counter-badge-test');
     expect(element).toHaveClass('rvo-badge');
+    expect(element).toHaveTextContent('5');
   });
 });

@@ -7,7 +7,7 @@ import { Tabs } from '../src/Tabs';
 import { describe, it, expect } from 'vitest';
 
 describe('Tabs', () => {
-  it('with 3 tabs', () => {
+  it('Default Render', () => {
     render(
       <Tabs
         data-testid="tabs-test"

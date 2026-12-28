@@ -21,5 +21,6 @@ describe('SidebarLayout', () => {
 
     const element = screen.getByTestId('sidebar-layout-test');
     expect(element).toHaveClass('rvo-sidebar-layout');
+    expect(element).toHaveClass('rvo-sidebar-layout--left');
   });
 });

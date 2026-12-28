@@ -7,7 +7,7 @@ import { CheckBoxFilter } from '../src/CheckboxFilter';
 import { describe, it, expect } from 'vitest';
 
 describe('CheckboxFilter', () => {
-  it('Render simple  with 5 children', () => {
+  it('render with 11 options', () => {
     render(
       <CheckBoxFilter
         data-testid="checkbox-filter-test"
