@@ -1,5 +1,5 @@
 import React from 'react';
-import { IExpandableContentProps } from '@nl-rvo/components/expandable-content/react/src';
+import { IExpandableContentProps } from '@nl-rvo/react-expandable-content';
 import { ReactNode } from 'react';
 
 export interface IFieldProps extends React.HTMLAttributes<HTMLDivElement> {

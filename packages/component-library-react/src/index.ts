@@ -39,7 +39,7 @@ export { Header } from '@nl-rvo/react-header';
 export { Heading } from '@nl-rvo/react-heading';
 export { Hero } from '@nl-rvo/react-hero';
 export { Hr } from '@nl-rvo/react-horizontal-rule';
-export { Icon, iconColors, iconNames, iconOptions } from '@nl-rvo/react-icon';
+export { Icon } from '@nl-rvo/react-icon';
 export { Image } from '@nl-rvo/react-image';
 export { ItemList } from '@nl-rvo/react-item-list';
 export { LayoutFlow } from '@nl-rvo/react-layout-flow';
@@ -65,7 +65,7 @@ export { Tag } from '@nl-rvo/react-tag';
 export { Timeline } from '@nl-rvo/react-timeline';
 export { Toggle } from '@nl-rvo/react-toggle';
 
-// // utilities
+// utilities
 export { UtilityBackground } from './utilities/utility-background';
 export { UtilityBorder } from './utilities/utility-border';
 export { UtilityText } from './utilities/utility-text';
@@ -136,5 +136,5 @@ export type { ITagProps } from '@nl-rvo/react-tag';
 export type { ITimelineProps, ITimelineStepLink, ITimelineStepProps } from '@nl-rvo/react-timeline';
 export type { IToggleProps } from '@nl-rvo/react-toggle';
 
-// // ThemeProvider
-export { ThemeProvider } from './ThemeProvider';
+// ThemeProvider
+export { ThemeProvider } from './ThemeProvider/index';

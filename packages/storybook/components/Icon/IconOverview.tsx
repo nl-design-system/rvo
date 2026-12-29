@@ -4,7 +4,6 @@
  */
 import iconList from '@nl-rvo/assets/icons/index.js';
 import { Icon } from '@nl-rvo/component-library-react';
-import { iconColors } from '@nl-rvo/component-library-react';
 import React from 'react';
 
 export const IconOverview: React.FC = ({
@@ -88,7 +87,7 @@ export const IconOverview: React.FC = ({
                       color: 'var(--utrecht-icon-color)',
                     }}
                   >
-                    <Icon icon={parsedIconName as any} size="3xl" color={iconColors[0] as any} />
+                    <Icon icon={parsedIconName as any} size="3xl" color={''} />
                     <span>{parsedIconName}</span>
                   </a>
                 );

@@ -125,7 +125,7 @@ export default defineConfig([
       parserOptions: {
         project: [
           'utilities/tsconfig.json',
-          'components/tsconfig.json',
+          'tsconfig.json',
           'documentation/tsconfig.json',
           'packages/component-library-react/tsconfig.json',
           'packages/component-library-react/tsconfig.test.json',

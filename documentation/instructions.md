@@ -23,7 +23,7 @@ Last updated: 2026-11-25
 - [ ] Commit message follows `type(scope): description` and states the problem the change solves
 - [ ] Commit message, code comments, and changeset are in English
 - [ ] If any component was touched: changeset is present and covers all affected packages
-- [ ] If a component changes visually, or is added, removed or deprecated: a Figma issue for the lead is created (see [Figma issues](#figma-issues))
+- [ ] If a component changes visually, or is added, removed or deprecated: Figma is updated on a separate Figma branch (see [Figma updates](#figma-updates))
 
 ## Language
 
@@ -31,39 +31,28 @@ Last updated: 2026-11-25
 - Write documentation pages in Dutch, at B1 language level, in a clear business-like style.
 - Consult the schrijfwijzer in `packages/docusaurus/pages/schrijfwijzer/` for all writing decisions.
 
-## Figma issues
+## Figma updates
 
-Code is the source of truth. Figma must match the code. Create a GitHub issue for the lead when a PR:
+Code is the source of truth. Figma must match the code. Update Figma directly on a separate Figma branch when a PR:
 
 - changes a component visually, for example through the CSS packages or design tokens;
 - adds a component;
 - removes or deprecates a component.
 
-Rules for the issue:
+Do not create a GitHub issue for the change. The `JIRA chore` issues are no longer used.
 
-- Write the issue in Dutch, unlike the rest of these instructions.
-- Assign the issue to the lead.
-- Leave out focus and hover states. Figma does not show them. Do not create an issue when a change only affects focus or hover states.
-- Use short, clear sentences. Keep the issue concise and business-like.
-- Add no other comments or context. The only links are the Figma link, the Storybook link and the PR link.
-- Figma link: add one line per component, `Figma <Component>: <url>`. Take the URL from the `figma.com` link in the component's story or docusaurus page. Write the URL as plain text, not as Markdown link, so it stays clickable when copied to Jira. Leave the line out when there is no Figma link.
-- Storybook link: add one line per component, directly below the Figma lines, `Storybook <Component>: <url>`, so the lead can compare Figma with the code. Use the format `https://nl-design-system.github.io/rvo/?path=/docs/componenten-<component>--documentatie`. Write it as plain text too.
-- PR link: last line of the description.
-- Title: `Toevoegen aan ROOS JIRA bord: <original title>`. The original title is a clear description of what must change in Figma, for example `Button Secondary: achtergrondkleur aanpassen in Figma`.
-- Label: add the label `JIRA chore`. The label description says: "Herinnering om een JIRA ticket te maken. Gesloten betekent overgenomen in JIRA, niet afgerond." These issues are only a reminder to create a Jira ticket for changes that also affect Figma. The content is handled further in the Jira ticket. A closed issue with this label only means the issue was taken over as a Jira ticket. It says nothing about the status of the content.
-- Description: use the template below. Start with the original title as the first line, without a label, so it is easy to copy to Jira. Add no introductory sentence. List per component what must change, as bullets, for example `Button Secondary: achtergrondkleur naar wit`.
-- The lead creates a Jira ticket on the ROOS board for the issue.
+Rules for the Figma branch:
 
-```markdown
-<original title>
-
-- <Component>: <wat er aangepast moet worden>
-
-Figma <Component>: <url>
-Storybook <Component>: <url>
-
-Pull request: <link naar de PR>
-```
+- Create one Figma branch per change, from the main ROOS file (`https://www.figma.com/design/Sj6myBL1Fvot5M1qGxzvEo`). Do not edit the main file directly.
+- Name the branch in Dutch after the change, for example `Link Call to action: iconkleur wit`.
+- Take every value from the code: the component SCSS and the design tokens in `proprietary/design-tokens/dist/index.css`. Bind colours and spacing to the Figma variables, and use existing Figma components instead of copies.
+- Apply the change to all variants of the component, not only to one example.
+- Leave out focus states. Figma does not show them.
+- Check the result in Figma before handing it over, for example with a rendered screenshot of the component.
+- Report other differences between Figma and the code that you find, and fix them only when the lead agrees.
+- Do not merge the branch and do not publish the library. The lead reviews the branch, merges it and publishes the library.
+- Add the link to the Figma branch to the PR description.
+- Give the lead a merge description in Dutch: a bullet list with one sentence per change and an empty line between the bullets, without a title line.
 
 ## Git workflow
 
@@ -125,17 +114,6 @@ Issue titles describe the problem instead of the solution, so they use `bug` ins
 - Before every change, consult the documentation of existing components and patterns.
 - Use the available templates for new components, documentation pages, changesets, and test files.
 - Do not design visual solutions on your own initiative. Visual design is the responsibility of the designer, not the developer.
-
-## GitHub issues (`JIRA chore`)
-
-Issues with the label `JIRA chore` are reminders to create a Jira ticket. The issue body is copied to Jira, so write it as a self-contained task. Write these issues in Dutch.
-
-- Title: `Toevoegen aan ROOS JIRA bord: <Component>: <wijziging> in Figma`.
-- Describe what must be changed, not the current state. Write "Pas in Figma het Link-component aan: geef de tekst-onderstreping een offset van 25%", not "Link heeft een offset van 25%". Name the component and the tool where the change is made.
-- Use one bullet per change.
-- Write the Figma, Storybook, and pull request links out in full as plain URLs, one per line: `Figma <Component>: https://…`, `Storybook <Component>: https://…`, `Pull request: https://www.github.com/nl-design-system/rvo/pull/<number>`.
-- Do not use markdown link syntax. Jira does not render it, so the link is not clickable.
-- Write the pull request URL with `www.`. GitHub shortens `https://github.com/…/pull/<number>` to `#<number>` in the rendered issue, and the `www.` form stays fully visible and clickable.
 
 ## Tech stack
 

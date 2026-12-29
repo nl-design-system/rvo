@@ -60,7 +60,7 @@ export default [
       }),
       peerDepsExternal({ includeDependencies: true }),
       nodeExternal(),
-      resolve({ browser: true }),
+      resolve({ browser: true, extensions: ['.mjs', '.js', '.jsx', '.ts', '.tsx', '.json'] }),
       commonjs({
         include: /node_modules/,
       }),
@@ -73,7 +73,7 @@ export default [
         presets: ['@babel/preset-react'],
         babelHelpers: 'runtime',
         exclude: ['node_modules/**', 'dist/**'],
-        extensions: ['.ts', '.tsx'],
+        extensions: ['.js', '.jsx', '.ts', '.tsx'],
         inputSourceMap: true,
         plugins: ['@babel/plugin-transform-runtime'],
       }),
