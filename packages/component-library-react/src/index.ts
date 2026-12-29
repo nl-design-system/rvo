@@ -137,4 +137,4 @@ export type { ITimelineProps, ITimelineStepLink, ITimelineStepProps } from '@nl-
 export type { IToggleProps } from '@nl-rvo/react-toggle';
 
 // ThemeProvider
-export { ThemeProvider } from './ThemeProvider/index';
+export { ThemeProvider } from './ThemeProvider';
