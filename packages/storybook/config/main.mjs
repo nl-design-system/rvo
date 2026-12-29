@@ -2,28 +2,11 @@
 import path, { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import remarkGfm from 'remark-gfm';
-import tsconfigPaths from 'vite-tsconfig-paths';
 
 /** @type {import('@storybook/react-webpack5').StorybookConfig} */
 const config = (() => {
   const __filename = fileURLToPath(import.meta.url);
   const __dirname = dirname(__filename);
-
-  // // Custom Sass Importer to handle legacy tilde (~) dependencies cleanly
-  // const webpackStyleImporter = {
-  //   findFileUrl(url, { _containingUrl }) {
-  //     if (url.startsWith('~')) {
-  //       const normalizedUrl = url.slice(1);
-  //       try {
-  //         const basePath = _containingUrl.pathname.split('/src')[0];
-  //         return new URL(`file://${path.join(basePath, 'node_modules', normalizedUrl)}`);
-  //       } catch {
-  //         return null;
-  //       }
-  //     }
-  //     return null;
-  //   },
-  // };
 
   return {
     framework: { name: '@storybook/react-vite', options: {} },
