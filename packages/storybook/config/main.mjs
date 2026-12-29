@@ -92,6 +92,7 @@ const config = (() => {
             // Replaces your old Webpack tilde (~) resolution logic natively
             '~': path.resolve(__dirname, '../node_modules'),
             '@components': path.resolve(__dirname, '../../../components'),
+            '@documentation': path.resolve(__dirname, '../../../documentation'),
           },
         },
       };
