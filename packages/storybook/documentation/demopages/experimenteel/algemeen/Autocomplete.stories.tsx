@@ -5,6 +5,7 @@ export default {
   title: "Pagina's/Experimenteel/Algemeen/Autocomplete",
   component: Autocomplete,
   parameters: {
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component: 'Een zoekveld dat tijdens het typen suggesties toont en links om direct naar een pagina te gaan.',

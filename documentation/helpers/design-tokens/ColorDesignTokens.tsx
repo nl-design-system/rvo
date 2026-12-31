@@ -9,10 +9,15 @@ type ColorDesignTokensProps = {
 export const ColorDesignTokens = ({ tokens }: ColorDesignTokensProps) => {
   return (
     <div className="rvo-design-tokens__container">
-      {tokens.map(({ path, attributes, value, name }) => {
-        const rgbCode = hexToRgb(value);
+      {tokens.map(({ path, attributes, original, name }) => {
+        const rgbCode = hexToRgb(original.value);
+
+        if (!rgbCode) {
+          console.warn('Not a hex color:', path, original.value);
+        }
+
         const colorExampleStyle = {
-          backgroundColor: value,
+          backgroundColor: original.value,
           borderRadius: `${3 / 2}em`,
           flexShrink: 0,
           height: '3em',
@@ -26,8 +31,8 @@ export const ColorDesignTokens = ({ tokens }: ColorDesignTokensProps) => {
             path={path}
             visual={<div style={colorExampleStyle} />}
             rows={[
-              { label: 'Hex', value },
-              { label: 'RGB', value: `${rgbCode.r}-${rgbCode.g}-${rgbCode.b}` },
+              { label: 'Hex', value: original.value },
+              { label: 'RGB', value: rgbCode ? `${rgbCode.r}-${rgbCode.g}-${rgbCode.b}` : '-' },
             ]}
           />
         );

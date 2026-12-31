@@ -65,7 +65,7 @@ export { Tag } from '@nl-rvo/react-tag';
 export { Timeline } from '@nl-rvo/react-timeline';
 export { Toggle } from '@nl-rvo/react-toggle';
 
-// // utilities
+// utilities
 export { UtilityBackground } from './utilities/utility-background';
 export { UtilityBorder } from './utilities/utility-border';
 export { UtilityText } from './utilities/utility-text';
@@ -136,5 +136,5 @@ export type { ITagProps } from '@nl-rvo/react-tag';
 export type { ITimelineProps, ITimelineStepLink, ITimelineStepProps } from '@nl-rvo/react-timeline';
 export type { IToggleProps } from '@nl-rvo/react-toggle';
 
-// // ThemeProvider
+// ThemeProvider
 export { ThemeProvider } from './ThemeProvider';

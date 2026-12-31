@@ -114,6 +114,7 @@ const readDates = () => {
     const dates = JSON.parse(fs.readFileSync(DATES_FILE, 'utf8'));
     return { designs: dates.designs || {}, folders: dates.folders || {} };
   } catch (_error) {
+    console.log(_error);
     return { designs: {}, folders: {} };
   }
 };

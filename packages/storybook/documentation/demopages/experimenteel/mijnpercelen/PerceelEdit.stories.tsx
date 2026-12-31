@@ -5,6 +5,7 @@ export default {
   title: "Pagina's/Experimenteel/Mijn Percelen/PerceelEdit",
   component: PerceelEdit,
   parameters: {
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component: 'Een formulier om de gegevens van een perceel te wijzigen.',

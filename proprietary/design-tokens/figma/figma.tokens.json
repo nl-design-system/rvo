@@ -2907,10 +2907,10 @@
         "header": {
           "font-weight": {},
           "background-color": {
-            "$value": "{rvo.color.grijs-100.value}"
+            "$value": "{rvo.color.grijs-100}"
           },
           "color": {
-            "$value": "{rvo.color.grijs-700.value}"
+            "$value": "{rvo.color.grijs-700}"
           },
           "text-transform": {},
           "border-block-end-color": {},
@@ -2943,7 +2943,7 @@
         },
         "row": {
           "border-block-end-color": {
-            "$value": "{rvo.color.grijs-100.value}"
+            "$value": "{rvo.color.grijs-100}"
           },
           "border-block-end-width": {
             "$value": "1px"

@@ -1,11 +1,13 @@
 import type { Decorator, Preview } from '@storybook/react-webpack5';
-import prettierBabel from 'prettier/parser-babel';
-import prettier from 'prettier/standalone';
+import { format } from 'prettier/standalone';
+import * as prettierBabel from 'prettier/plugins/babel';
+import * as prettierEstree from 'prettier/plugins/estree';
 import * as ReactDOMServer from 'react-dom/server';
 import { useEffect } from 'react';
 import { useArgs } from 'storybook/preview-api';
 import './preview.scss';
 import theme from './theme';
+import * as React from 'react';
 
 import '@nl-rvo/assets/fonts/index.css';
 import '@nl-rvo/assets/icons/index.css';
@@ -18,6 +20,8 @@ import '@nl-rvo/utility-text/dist/index.css';
 import '@nl-rvo/utility-text-types/dist/index.css';
 import '@nl-rvo/utility-margin/dist/index.css';
 import '@nl-rvo/utility-padding/dist/index.css';
+
+(globalThis as typeof globalThis & { React: typeof React }).React = React;
 
 // Configure @etchteam/storybook-addon-status
 const addonStatus = {
@@ -94,19 +98,23 @@ const parameters = {
     source: {
       state: 'open',
       language: 'html',
-      transform: (src: any, storyContext: { args: any; originalStoryFn: (arg0: any, arg1: any) => any }) => {
-        // Ensure valid HTML in the Preview source
-        let currentStoryArgs = storyContext.args;
-        if (storyContext.originalStoryFn) {
-          return prettier
-            .format(ReactDOMServer.renderToStaticMarkup(storyContext.originalStoryFn(currentStoryArgs, storyContext)), {
-              parser: 'babel',
-              plugins: [prettierBabel],
-            })
-            .replace(/\{" "\}/gm, ' ')
-            .replace(/(;)[^;]*$/g, '');
+      transform: async (src: string, storyContext: any) => {
+        if (!storyContext.originalStoryFn) return src;
+
+        try {
+          const markup = ReactDOMServer.renderToStaticMarkup(
+            storyContext.originalStoryFn(storyContext.args, storyContext),
+          );
+          const formatted = await format(markup, {
+            parser: 'babel',
+            plugins: [prettierBabel, prettierEstree],
+          });
+
+          return formatted.replace(/\{" "\}/gm, ' ').replace(/(;)[^;]*$/g, '');
+        } catch (error) {
+          console.warn('Could not format the story source', error);
+          return src;
         }
-        return src;
       },
     },
   },

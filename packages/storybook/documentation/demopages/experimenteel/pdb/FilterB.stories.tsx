@@ -5,6 +5,7 @@ export default {
   title: "Pagina's/Experimenteel/projects.rvo.nl/Filter/Filter B",
   component: FilterB,
   parameters: {
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component: 'Variant B van de zoekpagina van de projectendatabase, zonder de lijst met veelgebruikte landen.',

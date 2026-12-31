@@ -83,6 +83,7 @@ const config: Config = {
             resolve: {
               alias: {
                 '@components': path.resolve(__dirname, '../../components'),
+                '@documentation': path.resolve(__dirname, '../../documentation'),
               },
             },
           };

@@ -33,7 +33,6 @@ export default function SkipToContent(): ReactNode {
 
   return (
     <div ref={containerRef} role="region" aria-label={label}>
-      {/* eslint-disable-next-line @docusaurus/no-html-links */}
       <a href="#main" className="rvo-skip-link">
         {label}
       </a>

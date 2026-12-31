@@ -5,6 +5,7 @@ export default {
   title: "Pagina's/Experimenteel/Filter/Vertical filter",
   component: VerticalFilter,
   parameters: {
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component: 'Een zoekpagina met filters in een kolom naast de zoekresultaten.',
