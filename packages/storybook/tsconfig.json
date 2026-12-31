@@ -6,7 +6,7 @@
     "declaration": false,
     "experimentalDecorators": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
+    "module": "NodeNext",
     "moduleResolution": "bundler",
     "target": "ES2022",
     "jsx": "react-jsx",
