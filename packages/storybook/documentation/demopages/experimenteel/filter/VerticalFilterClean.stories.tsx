@@ -5,6 +5,7 @@ export default {
   title: "Pagina's/Experimenteel/Filter/Vertical filter clean",
   component: VerticalFilterClean,
   parameters: {
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component:

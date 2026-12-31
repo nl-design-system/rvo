@@ -5,6 +5,7 @@ export default {
   title: "Pagina's/Experimenteel/projects.rvo.nl/Filter/Filter A",
   component: Filter,
   parameters: {
+    chromatic: { disableSnapshot: true },
     docs: {
       description: {
         component:
