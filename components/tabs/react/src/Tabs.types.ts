@@ -2,6 +2,7 @@ import React from 'react';
 import { TabActivationMode } from './keyboard';
 
 export type TabsSize = 'sm' | 'md' | 'lg';
+export type TabsPanelPadding = 'none' | 'sm' | 'md' | 'lg' | 'xl';
 
 export interface TabsItem {
   label: React.ReactNode;
@@ -35,7 +36,11 @@ export interface TabsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
   ariaLabel?: string;
   activationMode?: TabActivationMode;
   size?: TabsSize;
-  panelPadding?: boolean;
+  panelPadding?: TabsPanelPadding;
+  panelPaddingTop?: TabsPanelPadding;
+  panelPaddingRight?: TabsPanelPadding;
+  panelPaddingBottom?: TabsPanelPadding;
+  panelPaddingLeft?: TabsPanelPadding;
   panelBorder?: boolean;
   children?: React.ReactNode;
 }

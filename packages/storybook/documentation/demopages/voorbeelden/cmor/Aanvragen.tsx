@@ -125,7 +125,7 @@ const Aanvragen = () => {
               </p>
               <div>
                 <LayoutFlow gap="xl">
-                  <Tabs ariaLabel="Aanvragen tabs" defaultActiveTab={0} panelBorder={false} panelPadding={false}>
+                  <Tabs ariaLabel="Aanvragen tabs" defaultActiveTab={0} panelBorder={false} panelPadding="none">
                     <TabItem label="Lopende aanvragen">
                       <LayoutFlow gap="xl">
                         <div className="rvo-table--responsive">

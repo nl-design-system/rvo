@@ -79,7 +79,7 @@ const DocumentenZaak = () => {
                             ariaLabel="Documenten tabs"
                             defaultActiveTab={0}
                             panelBorder={false}
-                            panelPadding={false}
+                            panelPadding="none"
                           >
                             <TabItem label="Mijn ontvangen documenten">
                               <LayoutFlow>
