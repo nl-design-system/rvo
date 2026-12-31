@@ -1,5 +1,17 @@
 # @nl-rvo/react-menubar
 
+## 1.1.1
+
+### Patch Changes
+
+- 49d8fe5: Update imports and removed unnecessary code
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-icon@1.0.4
+  - @nl-rvo/react-link@1.0.6
+  - @nl-rvo/react-max-width-layout@1.0.4
+  - @nl-rvo/react-button@1.0.6
+  - @nl-rvo/react-dialog@1.0.6
+
 ## 1.1.0
 
 ### Minor Changes

@@ -1,5 +1,14 @@
 # @nl-rvo/react-form-field
 
+## 1.0.7
+
+### Patch Changes
+
+- 49d8fe5: Update imports and removed unnecessary code
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-form-textarea@1.0.5
+  - @nl-rvo/react-expandable-content@1.0.4
+
 ## 1.0.6
 
 ### Patch Changes

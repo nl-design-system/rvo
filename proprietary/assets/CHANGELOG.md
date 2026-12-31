@@ -1,5 +1,11 @@
 # @nl-rvo/assets
 
+## 1.2.2
+
+### Patch Changes
+
+- 49d8fe5: Update imports and removed unnecessary code
+
 ## 1.2.1
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @nl-rvo/react-footer
 
+## 1.0.7
+
+### Patch Changes
+
+- 49d8fe5: Update imports and removed unnecessary code
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-link@1.0.6
+  - @nl-rvo/react-max-width-layout@1.0.4
+
 ## 1.0.6
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @nl-rvo/react-logo
 
+## 1.0.6
+
+### Patch Changes
+
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-link@1.0.6
+
 ## 1.0.5
 
 ### Patch Changes
