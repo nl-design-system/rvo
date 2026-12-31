@@ -1,5 +1,13 @@
 # @nl-rvo/react-heading
 
+## 1.0.5
+
+### Patch Changes
+
+- 49d8fe5: Update imports and removed unnecessary code
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-icon@1.0.4
+
 ## 1.0.4
 
 ### Patch Changes

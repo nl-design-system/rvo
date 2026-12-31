@@ -1,5 +1,11 @@
 # @nl-rvo/react-alert
 
+## 1.0.7
+
+### Patch Changes
+
+- @nl-rvo/react-button@1.0.6
+
 ## 1.0.6
 
 ### Patch Changes

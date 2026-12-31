@@ -1,5 +1,12 @@
 # @nl-rvo/react-tag
 
+## 1.0.4
+
+### Patch Changes
+
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-icon@1.0.4
+
 ## 1.0.3
 
 ### Patch Changes

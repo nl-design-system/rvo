@@ -1,5 +1,13 @@
 # @nl-rvo/react-hero
 
+## 1.0.5
+
+### Patch Changes
+
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-heading@1.0.5
+  - @nl-rvo/react-max-width-layout@1.0.4
+
 ## 1.0.4
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @nl-rvo/react-form-textarea
 
+## 1.0.5
+
+### Patch Changes
+
+- 49d8fe5: Update imports and removed unnecessary code
+
 ## 1.0.4
 
 ### Patch Changes

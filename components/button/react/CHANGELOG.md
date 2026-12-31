@@ -1,5 +1,12 @@
 # @nl-rvo/react-button
 
+## 1.0.6
+
+### Patch Changes
+
+- Updated dependencies [49d8fe5]
+  - @nl-rvo/react-icon@1.0.4
+
 ## 1.0.5
 
 ### Patch Changes
