@@ -1763,9 +1763,6 @@ importers:
       '@storybook/addon-themes':
         specifier: 10.6.3
         version: 10.6.3(storybook@10.6.3(@types/react@18.3.1)(prettier@3.8.1)(react@19.2.1))
-      '@storybook/addon-webpack5-compiler-babel':
-        specifier: 4.0.1
-        version: 4.0.1(@rspack/core@1.7.12(@swc/helpers@0.5.24))(supports-color@9.4.0)(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34))
       '@storybook/cli':
         specifier: 10.6.3
         version: 10.6.3(@babel/preset-env@7.24.0(@babel/core@7.29.17(supports-color@9.4.0))(supports-color@9.4.0))(@types/react@18.3.1)(prettier@3.8.1)(react@19.2.1)(supports-color@9.4.0)
@@ -1775,9 +1772,6 @@ importers:
       '@storybook/mdx2-csf':
         specifier: 1.1.0
         version: 1.1.0
-      '@storybook/preset-scss':
-        specifier: 1.0.3
-        version: 1.0.3(css-loader@6.10.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)))(sass-loader@16.0.3(@rspack/core@1.7.12(@swc/helpers@0.5.24))(sass-embedded@1.81.0)(sass@1.103.1)(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)))(style-loader@3.3.4(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)))
       '@storybook/react-vite':
         specifier: 10.6.3
         version: 10.6.3(@types/react-dom@18.3.1)(@types/react@18.3.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(rollup@4.69.3)(storybook@10.6.3(@types/react@18.3.1)(prettier@3.8.1)(react@19.2.1))(supports-color@9.4.0)(typescript@5.4.5)(vite@8.3.7(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(sass-embedded@1.81.0)(sass@1.103.1)(terser@5.51.4)(yaml@2.9.1))
@@ -5553,9 +5547,6 @@ packages:
     peerDependencies:
       storybook: ^10.6.3
 
-  '@storybook/addon-webpack5-compiler-babel@4.0.1':
-    resolution: {integrity: sha512-1oTh6264hFGl40D5YCPhnpuirXeBSNo+7L8MZ4pKMLRLOsnK8CKC3Yp4L+tGySsJFsem8RXau8eZAQskf2Re/g==}
-
   '@storybook/builder-vite@10.6.3':
     resolution: {integrity: sha512-1+WCZZg/fPxxyHDB5sFKniFt9/4RFUIzoNqMujv+BLRROM+gQeyUHvdvoyZOZ51+P8ee+/PgnNKHjsTupV+nOA==}
     peerDependencies:
@@ -5604,13 +5595,6 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
-
-  '@storybook/preset-scss@1.0.3':
-    resolution: {integrity: sha512-o9Iz6wxPeNENrQa2mKlsDKynBfqU2uWaRP80HeWp4TkGgf7/x3DVF2O7yi9N0x/PI1qzzTTpxlQ90D62XmpiTw==}
-    peerDependencies:
-      css-loader: '*'
-      sass-loader: '*'
-      style-loader: '*'
 
   '@storybook/react-docgen-typescript-plugin@1.0.6--canary.9.0c3f3b7.0':
     resolution: {integrity: sha512-KUqXC3oa9JuQ0kZJLBhVdS4lOneKTOopnNBK4tUAgoxWQ3u/IjzdueZjFr7gyBrXMoU6duutk3RQR9u8ZpYJ4Q==}
@@ -20383,15 +20367,6 @@ snapshots:
       storybook: 10.6.3(@types/react@18.3.1)(prettier@3.8.1)(react@19.2.1)
       ts-dedent: 2.3.0
 
-  '@storybook/addon-webpack5-compiler-babel@4.0.1(@rspack/core@1.7.12(@swc/helpers@0.5.24))(supports-color@9.4.0)(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34))':
-    dependencies:
-      '@babel/core': 7.29.17(supports-color@9.4.0)
-      babel-loader: 10.1.1(@babel/core@7.29.17(supports-color@9.4.0))(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34))
-    transitivePeerDependencies:
-      - '@rspack/core'
-      - supports-color
-      - webpack
-
   '@storybook/builder-vite@10.6.3(storybook@10.6.3(@types/react@18.3.1)(prettier@3.8.1)(react@19.2.1))(vite@8.3.7(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(sass-embedded@1.81.0)(sass@1.103.1)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       storybook: 10.6.3(@types/react@18.3.1)(prettier@3.8.1)(react@19.2.1)
@@ -20517,12 +20492,6 @@ snapshots:
       - supports-color
       - uglify-js
       - webpack-cli
-
-  '@storybook/preset-scss@1.0.3(css-loader@6.10.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)))(sass-loader@16.0.3(@rspack/core@1.7.12(@swc/helpers@0.5.24))(sass-embedded@1.81.0)(sass@1.103.1)(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)))(style-loader@3.3.4(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34)))':
-    dependencies:
-      css-loader: 6.10.0(@rspack/core@1.7.12(@swc/helpers@0.5.24))(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34))
-      sass-loader: 16.0.3(@rspack/core@1.7.12(@swc/helpers@0.5.24))(sass-embedded@1.81.0)(sass@1.103.1)(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34))
-      style-loader: 3.3.4(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34))
 
   '@storybook/react-docgen-typescript-plugin@1.0.6--canary.9.0c3f3b7.0(supports-color@9.4.0)(typescript@5.4.5)(webpack@5.105.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/html@1.16.32)(clean-css@5.3.3)(cssnano@7.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.34))':
     dependencies:
